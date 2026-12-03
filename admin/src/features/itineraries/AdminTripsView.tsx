@@ -56,8 +56,8 @@ export function AdminTripsView() {
     </table></div>}
     <nav aria-label={t("Phân trang lịch trình")}>
       <button type="button" disabled={loading || page === 0} onClick={() => setPage(page - 1)}>{t("Trang trước")}</button>
-      <span>Trang {page + 1}</span>
-      <button type="button" disabled={loading || !result?.hasNext} onClick={() => setPage(page + 1)}>Trang sau</button>
+      <span>{t('Trang {page}', { page: page + 1 })}</span>
+      <button type="button" disabled={loading || !result?.hasNext} onClick={() => setPage(page + 1)}>{t('Trang sau')}</button>
     </nav>
   </section>;
 }

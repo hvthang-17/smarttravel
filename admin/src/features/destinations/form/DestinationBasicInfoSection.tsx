@@ -4,7 +4,7 @@ import type { Category } from '../../../core/categoryApi';
 
 interface Props {
   name: string; nameEn: string; category: string; status: 'ACTIVE' | 'INACTIVE';
-  description: string; descriptionEn: string; categoriesList: Category[];
+  description: string; descriptionEn: string; featuredReason: string; onChangeFeaturedReason: (value: string) => void; categoriesList: Category[];
   onChangeName: (value: string) => void; onChangeNameEn: (value: string) => void;
   onChangeCategory: (value: string) => void; onChangeStatus: (value: 'ACTIVE' | 'INACTIVE') => void;
   onChangeDescription: (value: string) => void; onChangeDescriptionEn: (value: string) => void;
@@ -38,6 +38,13 @@ export const DestinationBasicInfoSection: React.FC<Props> = (props) => (
           <option value="ACTIVE">{t("Hoạt động (Hiển thị)")}</option><option value="INACTIVE">{t("Tạm ẩn")}</option>
         </select>
       </div>
+    </div>
+    <div className="user-form-group" style={{ marginBottom: 0 }}>
+      <label className="user-form-label" htmlFor="destination-featured-reason">{t('Lý do chọn làm điểm tiêu biểu')}</label>
+      <textarea id="destination-featured-reason" value={props.featuredReason} maxLength={240} rows={3}
+        className="user-form-textarea" disabled={props.disabled} aria-describedby="destination-featured-help"
+        onChange={event => props.onChangeFeaturedReason(event.target.value)} />
+      <small id="destination-featured-help">{t('Để trống nếu không chọn. Chuyến một ngày chỉ ưu tiên điểm này khi phù hợp giờ, sở thích và ngân sách.')} {props.featuredReason.length}/240</small>
     </div>
     {([{ id: 'description', label: t('Mô tả tiếng Việt'), value: props.description, onChange: props.onChangeDescription },
       { id: 'description-en', label: t('Mô tả tiếng Anh (tùy chọn)'), value: props.descriptionEn, onChange: props.onChangeDescriptionEn }]).map(field => (

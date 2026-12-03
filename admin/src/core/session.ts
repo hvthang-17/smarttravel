@@ -47,9 +47,20 @@ export async function apiFetch(input: string, options: RequestInit = {}): Promis
   options.signal?.addEventListener('abort', cancel, { once: true });
   if (options.signal?.aborted) controller.abort();
   const timer = window.setTimeout(cancel, 20000);
+  const aborted = new Promise<never>((_resolve, reject) => {
+    const fail = () => reject(controller.signal.reason);
+    if (controller.signal.aborted) fail();
+    else controller.signal.addEventListener('abort', fail, { once: true });
+  });
   let response: Response;
   try {
-    response = await fetch(input, { ...options, headers, signal: controller.signal });
+    response = await Promise.race([
+      fetch(input, { ...options, headers, signal: controller.signal }), aborted,
+    ]);
+    const body = await Promise.race([response.arrayBuffer(), aborted]);
+    response = new Response(body.byteLength ? body : null, {
+      status: response.status, statusText: response.statusText, headers: response.headers,
+    });
   } catch (error) {
     if (controller.signal.aborted && !options.signal?.aborted) {
       throw new Error('Kết nối quá thời gian. Hãy thử lại. / Connection timed out. Please retry.');

@@ -7,11 +7,11 @@ export const DAY_LABELS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
 export type DayMode = 'unknown' | 'closed' | 'allDay' | 'custom';
 export interface DayDraft { mode: DayMode; periods: { start: string; end: string }[] }
 export interface DestinationDraft {
-  name: string; nameEn: string; description: string; descriptionEn: string;
+  name: string; nameEn: string; featuredReason: string; description: string; descriptionEn: string;
   category: string; address: string; latitude: string; longitude: string; osmId: string;
   phone: string; website: string; priceMinVnd: string; priceMaxVnd: string;
   rating: string; reviewCount: string; visitDurationMinutes: string;
-  imageUrl: string; subImages: string[]; status: 'ACTIVE' | 'INACTIVE';
+  imageUrl: string; subImages: string[] | null; status: 'ACTIVE' | 'INACTIVE';
 }
 export const durationDefaults: Record<string, number> = {
   BEACH: 90, FOOD: 60, CULTURE: 90, CHECKIN: 45, CAFE: 60, NIGHTLIFE: 120,
@@ -60,13 +60,13 @@ export function initialDraft(destination: Destination | undefined | null, catego
     : categories[0];
   const value = (number?: number | null): string => number == null ? '' : String(number);
   return {
-    name: destination?.name ?? '', nameEn: destination?.nameEn ?? '', description: destination?.description ?? '', descriptionEn: destination?.descriptionEn ?? '',
+    featuredReason: destination?.featuredReason ?? '', name: destination?.name ?? '', nameEn: destination?.nameEn ?? '', description: destination?.description ?? '', descriptionEn: destination?.descriptionEn ?? '',
     category: category?.name ?? '', address: destination?.address ?? '', latitude: value(destination?.latitude), longitude: value(destination?.longitude),
     osmId: destination?.osmId ?? '', phone: destination?.phone ?? '', website: destination?.website ?? '',
     priceMinVnd: value(destination?.priceMinVnd), priceMaxVnd: value(destination?.priceMaxVnd),
     rating: value(destination ? readRating(destination) : undefined), reviewCount: value(destination ? readCount(destination) : undefined),
     visitDurationMinutes: value(destination?.visitDurationMinutes ?? durationDefaults[category?.code ?? '']),
-    imageUrl: destination?.imageUrl ?? '', subImages: destination?.subImages ?? [], status: destination?.status ?? 'ACTIVE',
+    imageUrl: destination?.imageUrl ?? '', subImages: destination?.subImages === null ? null : destination?.subImages ?? [], status: destination?.status ?? 'ACTIVE',
   };
 }
 export function buildDestinationPayload(draft: DestinationDraft, days: DayDraft[], categories: Category[], currentCategoryId?: number): Omit<Destination, 'id'> {
@@ -75,6 +75,7 @@ export function buildDestinationPayload(draft: DestinationDraft, days: DayDraft[
   requireCatalogCode(category.code);
   if (!draft.name.trim() || draft.name.trim().length > 180) throw new Error('Tên địa điểm phải có từ 1 đến 180 ký tự.');
   if (draft.nameEn.trim().length > 180) throw new Error('Tên tiếng Anh không được quá 180 ký tự.');
+  if (draft.featuredReason.trim().length > 240) throw new Error('Lý do tiêu biểu không được quá 240 ký tự.');
   const number = (value: string, label: string, min: number, max = Number.MAX_SAFE_INTEGER, integer = false): number | undefined => {
     if (!value.trim()) return undefined;
     const parsed = Number(value);
@@ -95,11 +96,12 @@ export function buildDestinationPayload(draft: DestinationDraft, days: DayDraft[
     if (value.trim().length > max) throw new Error(`${label} không được quá ${max} ký tự.`);
   }
   return {
-    name: draft.name.trim(), nameEn: draft.nameEn.trim() || null, description: draft.description.trim() || null,
+    featuredReason: draft.featuredReason.trim() || null, name: draft.name.trim(), nameEn: draft.nameEn.trim() || null, description: draft.description.trim() || null,
     descriptionEn: draft.descriptionEn.trim() || null, category: category.code, categoryId: category.id,
     address: draft.address.trim() || null, latitude, longitude, osmId: draft.osmId.trim() || null,
     openingSchedule: serializeSchedule(days), phone: draft.phone.trim() || null, website: draft.website.trim() || null,
     priceMinVnd: priceMinVnd ?? null, priceMaxVnd: priceMaxVnd ?? null, googleRating: googleRating ?? null, googleReviewCount: googleReviewCount ?? null, visitDurationMinutes,
-    imageUrl: imageUrl(draft.imageUrl), subImages: galleryImages(draft.subImages), status: draft.status,
+    imageUrl: imageUrl(draft.imageUrl), status: draft.status,
+    ...(draft.subImages === null ? {} : { subImages: galleryImages(draft.subImages) }),
   };
 }

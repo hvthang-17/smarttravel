@@ -25,6 +25,7 @@ export function AuditLogsView() {
   const [loading, setLoading] = useState(true);
   const [exporting, setExporting] = useState(false);
   const [error, setError] = useState('');
+  const [exportError, setExportError] = useState('');
 
   useEffect(() => {
     const request = new AbortController();
@@ -42,7 +43,7 @@ export function AuditLogsView() {
 
   async function download() {
     setExporting(true);
-    setError('');
+    setExportError('');
     try {
       const file = await auditExport(filter);
       const url = URL.createObjectURL(new Blob(['\uFEFF', file.csv], { type: 'text/csv;charset=utf-8;' }));
@@ -52,19 +53,29 @@ export function AuditLogsView() {
       link.click();
       URL.revokeObjectURL(url);
     } catch (failure) {
-      setError(failure instanceof Error ? failure.message : t('Không thể xuất nhật ký.'));
+      setExportError(failure instanceof Error ? failure.message : t('Không thể xuất nhật ký.'));
     } finally {
       setExporting(false);
     }
   }
 
   const change = (key: keyof AuditFilter, value: string) => setDraft(previous => ({ ...previous, [key]: value }));
+  const applied = [
+    [t('Tên người thực hiện'), filter.actor],
+    [t('ID tài khoản'), filter.actorId],
+    [t('Hành động'), t(actionLabels[filter.action] ?? filter.action)],
+    [t('Đối tượng'), t(entityLabels[filter.entity] ?? filter.entity)],
+    [t('Từ ngày'), filter.from],
+    [t('Đến ngày'), filter.to],
+  ].filter(([, value]) => value.trim());
+  const unapplied = (Object.keys(empty) as (keyof AuditFilter)[])
+    .some(key => draft[key].trim() !== filter[key].trim());
 
   return <section className="operations operations-audit">
     <AdminPageHeader title={t("Nhật ký thao tác")} description={t("Tra cứu thay đổi dữ liệu theo người thực hiện, đối tượng và thời gian.")} />
     <form onSubmit={event => {
       event.preventDefault();
-      setPage(0); setFilter(draft); setRevision(value => value + 1);
+      setPage(0); setFilter(draft); setRevision(value => value + 1); setExportError('');
     }}>
       <label>{t("Tên người thực hiện")}<input value={draft.actor} maxLength={150} onChange={event => change('actor', event.target.value)} /></label>
       <label>{t("ID tài khoản")}<input type="number" min="1" value={draft.actorId} onChange={event => change('actorId', event.target.value)} /></label>
@@ -80,12 +91,25 @@ export function AuditLogsView() {
       <label>{t("Từ ngày")}<input type="date" value={draft.from} onChange={event => change('from', event.target.value)} /></label>
       <label>{t("Đến ngày")}<input type="date" value={draft.to} onChange={event => change('to', event.target.value)} /></label>
       <button type="submit">{t("Lọc nhật ký")}</button>
-      <button type="button" disabled={loading || exporting} onClick={() => void download()}>
-        {exporting ? 'Đang xuất…' : t('Xuất CSV theo bộ lọc')}
-      </button>
     </form>
+    <div className="operations-filters">
+      <div>
+        <p id="audit-export-scope">{t('Phạm vi xuất CSV')}: {applied.length
+          ? applied.map(([label, value]) => `${label}: ${value}`).join(' · ')
+          : t('Tất cả nhật ký')}</p>
+        {unapplied && <p id="audit-unapplied-filters">{t('Bấm Lọc nhật ký để áp dụng thay đổi trước khi xuất.')}</p>}
+      </div>
+      <button type="button" aria-describedby={unapplied ? 'audit-export-scope audit-unapplied-filters' : 'audit-export-scope'}
+        disabled={loading || exporting || unapplied} onClick={() => void download()}>
+        {t(exporting ? 'Đang xuất…' : 'Xuất CSV theo bộ lọc')}
+      </button>
+    </div>
+    {exportError && <p role="alert">{t('Lỗi xuất CSV')}: {exportError}</p>}
     {loading && <p role="status">{t("Đang tải nhật ký…")}</p>}
-    {error && <p role="alert">{error}</p>}
+    {error && <div role="alert">
+      <p>{error}</p>
+      <button type="button" onClick={() => setRevision(value => value + 1)}>{t('Thử lại')}</button>
+    </div>}
     {result?.items.length === 0 && <p className="admin-empty-state">{t("Không có sự kiện phù hợp.")}</p>}
     {!!result?.items.length && <div className="operations-data"><table>
       <thead><tr><th>{t("Thời gian")}</th><th>{t("Người thực hiện")}</th><th>{t("Hành động")}</th><th>{t("Đối tượng")}</th><th>{t("Chi tiết")}</th></tr></thead>

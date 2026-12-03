@@ -18,14 +18,14 @@
 .review-queue :is(button,select,input,a):focus-visible { outline: 2px solid var(--admin-primary); outline-offset: 3px; }
 .review-queue-row {
   display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: start; gap: 24px;
-  padding: 24px; margin: 14px 0; background: #fff; border: 1px solid var(--admin-line); border-left: 4px solid #0077b6; border-radius: 10px;
+  padding: 24px; margin: 14px 0; background: var(--admin-surface); border: 1px solid var(--admin-line); border-radius: 10px;
 }
-.review-queue-row[data-status=HIDDEN] { border-left-color: #94adba; }
+.review-queue-row[data-status=HIDDEN] { background: var(--admin-canvas); }
 .review-queue-row > div { min-width: 0; overflow-wrap: anywhere; }
 .review-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 10px 0 16px; color: #486170; font-size: 13px; }
 .review-score { font-size: 16px; font-weight: 700; color: #8c5700; }
 .review-queue-comment { white-space: pre-wrap; max-width: 75ch; }
-.review-queue-row p.review-report-reasons { color: #8c5700; padding: 10px 12px; background: #fff7e7; border-radius: 6px; margin-top: 16px; }
+.review-queue-row p.review-report-reasons { color: #754700; padding: 10px 12px; background: var(--admin-sand); border-radius: 6px; margin-top: 16px; }
 .review-queue [role=alert] { padding: 16px; color: #9e2830; border: 1px solid #ecc4c5; border-radius: 8px; background: #fff5f4; }
 .review-queue [role=status] { padding: 16px; background: #fff; border-radius: 8px; color: #486170; }
 .review-queue .review-feedback { background: #eef7f4; color: #176347; }

@@ -1,7 +1,9 @@
 import { t } from '../../core/language';
-import { averageGoogleRating, destinationCsvRow, googleRating, googleReviewCount } from './destinationContract';
-import React, { useEffect, useState, useCallback, useMemo, useRef } from 'react';
-import { fetchDestinations, createDestination, updateDestination, deleteDestination } from '../../core/api';
+import { downloadDestinationCsv } from './downloadDestinationCsv';
+import { useDestinationPage } from './useDestinationPage';
+import { apiErrorMessage } from '../../core/apiErrorMessage';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
+import { fetchDestinationStats, createDestination, updateDestination, updateDestinationStatus, deleteDestination } from '../../core/api';
 import { fetchCategoriesApi, Category } from '../../core/categoryApi';
 import { Destination } from '../../types/destination';
 import { RoleType, canDeleteDestinations } from '../../types/auth';
@@ -22,7 +24,6 @@ import {
 
 interface Props {
   onTotalCountChange?: (count: number) => void;
-  externalSearchQuery?: string;
   userRole?: RoleType;
 }
 
@@ -38,22 +39,15 @@ interface GlobalStats {
   averageRating: number | null;
 }
 
-export const DestinationList: React.FC<Props> = ({ onTotalCountChange, externalSearchQuery, userRole }) => {
-  const [allDestinations, setAllDestinations] = useState<Destination[]>([]);
+export const DestinationList: React.FC<Props> = ({ onTotalCountChange, userRole }) => {
+  const [exporting, setExporting] = useState(false);
   const [categoriesList, setCategoriesList] = useState<Category[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
 
   // Global metrics unaffected by filtering (R-17)
-  const [globalStats, setGlobalStats] = useState<GlobalStats>({
-    total: 0,
-    active: 0,
-    inactive: 0,
-    averageRating: null,
-  });
+  const [globalStats, setGlobalStats] = useState<GlobalStats | null>(null);
+  const [statsStatus, setStatsStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const statsRequestId = useRef(0);
 
-  // Request sequencing guard against race conditions (R-26)
-  const activeRequestId = useRef(0);
 
   // Row-level action pending state (R-27)
   const [actionPendingId, setActionPendingId] = useState<number | null>(null);
@@ -76,14 +70,8 @@ export const DestinationList: React.FC<Props> = ({ onTotalCountChange, externalS
   // Pagination
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 8;
-
-  // Sync TopBar search query
-  useEffect(() => {
-    if (externalSearchQuery !== undefined) {
-      setSearchQuery(externalSearchQuery);
-      setCurrentPage(1);
-    }
-  }, [externalSearchQuery]);
+  const { destinations, setDestinations, filteredCount, loading, error, loadDestinations } =
+    useDestinationPage({ categoryFilter, statusFilter, debouncedSearch, sortBy, currentPage, itemsPerPage, setCurrentPage });
 
   // Debounce search input
   useEffect(() => {
@@ -111,77 +99,27 @@ export const DestinationList: React.FC<Props> = ({ onTotalCountChange, externalS
 
   // Fetch true global metrics independent of active filters
   const refreshGlobalStats = useCallback(async () => {
+    const requestId = ++statsRequestId.current;
+    setStatsStatus('loading');
     try {
-      const all = await fetchDestinations({});
-      const total = all.length;
-      const active = all.filter((d) => d.status === 'ACTIVE').length;
-      const inactive = all.filter((d) => d.status === 'INACTIVE').length;
-      const avgRating = averageGoogleRating(all);
-      setGlobalStats({ total, active, inactive, averageRating: avgRating });
-      onTotalCountChange?.(total);
+      const stats = await fetchDestinationStats();
+      if (requestId !== statsRequestId.current) return;
+      setGlobalStats(stats);
+      setStatsStatus('ready');
+      onTotalCountChange?.(stats.total);
     } catch {
-      // Keep previous global stats if refresh fails
+      if (requestId === statsRequestId.current) setStatsStatus('error');
     }
   }, [onTotalCountChange]);
 
-  // Load Destinations from backend API with request sequencing
-  const loadDestinations = useCallback(async () => {
-    const reqId = ++activeRequestId.current;
-    setLoading(true);
-    setError(null);
-    try {
-      const data = await fetchDestinations({
-        category: categoryFilter !== 'ALL' ? categoryFilter : undefined,
-        status: statusFilter,
-        search: debouncedSearch,
-      });
-      if (reqId === activeRequestId.current) {
-        setAllDestinations(data);
-      }
-    } catch (err: unknown) {
-      if (reqId === activeRequestId.current) {
-        setError(err instanceof Error ? err.message : t('Lỗi tải danh sách địa điểm'));
-      }
-    } finally {
-      if (reqId === activeRequestId.current) {
-        setLoading(false);
-      }
-    }
-  }, [categoryFilter, statusFilter, debouncedSearch]);
 
   useEffect(() => {
     loadCategories();
     refreshGlobalStats();
   }, [loadCategories, refreshGlobalStats]);
 
-  useEffect(() => {
-    loadDestinations();
-  }, [loadDestinations]);
 
-  // Sorting
-  const sortedDestinations = useMemo(() => {
-    const list = [...allDestinations];
-    switch (sortBy) {
-      case 'RATING_DESC':
-        return list.sort((a, b) => (googleRating(b) ?? -1) - (googleRating(a) ?? -1));
-      case 'REVIEWS_DESC':
-        return list.sort((a, b) => (googleReviewCount(b) ?? -1) - (googleReviewCount(a) ?? -1));
-      case 'NAME_ASC':
-        return list.sort((a, b) => a.name.localeCompare(b.name, 'vi'));
-      case 'PRICE_ASC':
-        return list.sort((a, b) => (a.priceMinVnd ?? a.priceMaxVnd ?? Infinity) - (b.priceMinVnd ?? b.priceMaxVnd ?? Infinity));
-      default:
-        return list;
-    }
-  }, [allDestinations, sortBy]);
-
-  // Paginated slice
-  const paginatedDestinations = useMemo(() => {
-    const startIndex = (currentPage - 1) * itemsPerPage;
-    return sortedDestinations.slice(startIndex, startIndex + itemsPerPage);
-  }, [sortedDestinations, currentPage]);
-
-  const totalPages = Math.max(1, Math.ceil(sortedDestinations.length / itemsPerPage));
+  const totalPages = Math.max(1, Math.ceil(filteredCount / itemsPerPage));
   const isFiltered = Boolean(debouncedSearch.trim() || categoryFilter !== 'ALL' || statusFilter !== 'ALL' || sortBy !== 'DEFAULT');
 
   const handleResetFilters = () => {
@@ -199,15 +137,11 @@ export const DestinationList: React.FC<Props> = ({ onTotalCountChange, externalS
     const newStatus = dest.status === 'ACTIVE' ? 'INACTIVE' : 'ACTIVE';
     setActionPendingId(dest.id);
     try {
-      setAllDestinations((prev) =>
+      setDestinations((prev) =>
         prev.map((d) => (d.id === dest.id ? { ...d, status: newStatus } : d))
       );
-      await updateDestination(dest.id, {
-        name: dest.name,
-        latitude: dest.latitude,
-        longitude: dest.longitude,
-        status: newStatus,
-      });
+      await updateDestinationStatus(dest.id, newStatus);
+      loadDestinations();
       showToast(`Đã chuyển trạng thái "${dest.name}" sang ${newStatus === 'ACTIVE' ? 'Hoạt động' : t('Tạm ẩn')}`);
       refreshGlobalStats();
     } catch (err: unknown) {
@@ -257,19 +191,21 @@ export const DestinationList: React.FC<Props> = ({ onTotalCountChange, externalS
   };
 
   // Export CSV with UTF-8 BOM
-  const handleExportCsv = () => {
-    if (allDestinations.length === 0) return;
-    const headers = [t('ID,Tên địa điểm,Danh mục,Địa chỉ,Vĩ độ,Kinh độ,Giờ mở cửa,Số điện thoại,Website,Giá thấp nhất (VNĐ),Giá cao nhất (VNĐ),Đánh giá,Lượt đánh giá,Trạng thái')];
-    const rows = allDestinations.map(destinationCsvRow);
-    const csvContent = '\uFEFF' + headers.concat(rows).join('\n');
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `smarttravel_danang_destinations_${new Date().toISOString().slice(0, 10)}.csv`;
-    link.click();
-    URL.revokeObjectURL(url);
-    showToast(t('Đã xuất file CSV địa điểm thành công!'));
+  const handleExportCsv = async () => {
+    if (exporting || filteredCount === 0) return;
+    setExporting(true);
+    try {
+      const downloaded = await downloadDestinationCsv({
+        category: categoryFilter !== 'ALL' ? categoryFilter : undefined,
+        status: statusFilter, search: debouncedSearch, sort: sortBy,
+      }, filteredCount);
+      if (!downloaded) return;
+      showToast(t('Đã xuất file CSV địa điểm thành công!'));
+    } catch (error) {
+      showToast(apiErrorMessage(error, 'Không xuất được CSV'), 'error');
+    } finally {
+      setExporting(false);
+    }
   };
 
   return (
@@ -345,7 +281,9 @@ export const DestinationList: React.FC<Props> = ({ onTotalCountChange, externalS
                 borderRadius: '6px',
               }}
             >
-              {isFiltered ? `Hiển thị ${sortedDestinations.length}/${globalStats.total}` : `${globalStats.total}`} địa điểm
+              {globalStats && statsStatus === 'ready'
+                ? `${isFiltered ? `${filteredCount}/` : ''}${globalStats.total} ${t('địa điểm')}`
+                : t('Địa điểm')}
             </span>
           </div>
           <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#475569' }}>{t("Kho dữ liệu điểm đến du lịch Đà Nẵng, tọa độ GPS, chi phí và thông tin liên hệ cho thuật toán SmartTravel")} </p>
@@ -403,13 +341,18 @@ export const DestinationList: React.FC<Props> = ({ onTotalCountChange, externalS
         </div>
       </div>
 
-      {/* Honest Metrics Bar */}
-      <DestinationStats
+      {statsStatus === 'loading' && <p role="status">{t('Đang tải thống kê địa điểm…')}</p>}
+      {statsStatus === 'error' && <div role="alert">
+        <p>{t(globalStats ? 'Chưa cập nhật được thống kê. Đang hiển thị số liệu lần tải gần nhất.'
+          : 'Không tải được thống kê địa điểm.')}</p>
+        <button className="btn-secondary" type="button" onClick={() => void refreshGlobalStats()}>{t('Thử lại')}</button>
+      </div>}
+      {globalStats && <DestinationStats
         totalCount={globalStats.total}
         activeCount={globalStats.active}
         inactiveCount={globalStats.inactive}
         averageRating={globalStats.averageRating}
-      />
+      />}
 
       {/* Filters Bar */}
       <DestinationFilters
@@ -425,18 +368,19 @@ export const DestinationList: React.FC<Props> = ({ onTotalCountChange, externalS
         isFiltered={isFiltered}
         onResetFilters={handleResetFilters}
         onExportCsv={handleExportCsv}
+        exportDisabled={exporting || loading || Boolean(error) || filteredCount === 0}
       />
 
       {/* Data Table with Mobile Reflow & Skeleton Loading */}
       <DestinationTable
-        destinations={paginatedDestinations}
+        destinations={destinations}
         categoriesList={categoriesList}
         loading={loading}
         error={error}
         currentPage={currentPage}
         totalPages={totalPages}
         itemsPerPage={itemsPerPage}
-        totalFilteredCount={sortedDestinations.length}
+        totalFilteredCount={filteredCount}
         canDelete={canDeleteDestinations(userRole)}
         actionPendingId={actionPendingId}
         onPageChange={setCurrentPage}

@@ -1,4 +1,5 @@
 import { t } from '../../core/language';
+import { useDialogFocus } from '../../components/useDialogFocus';
 import React, { useEffect } from 'react';
 import { AlertTriangleIcon, TrashIcon, XIcon } from '../../components/Icons';
 import { ManagedUser } from '../../core/userApi';
@@ -30,6 +31,7 @@ export const DeleteUserModal: React.FC<DeleteUserModalProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, loading, onClose]);
 
+  const dialogRef = useDialogFocus(isOpen && Boolean(user));
   if (!isOpen || !user) return null;
 
   const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -43,6 +45,8 @@ export const DeleteUserModal: React.FC<DeleteUserModalProps> = ({
       className="user-modal-overlay"
       onClick={handleBackdropClick}
       role="dialog"
+      ref={dialogRef}
+      tabIndex={-1}
       aria-modal="true"
       aria-labelledby="delete-user-title"
     >
@@ -91,6 +95,7 @@ export const DeleteUserModal: React.FC<DeleteUserModalProps> = ({
             disabled={loading}
             className="user-action-btn"
             style={{ width: 'auto', padding: '8px 16px', fontSize: '13px', fontWeight: 600 }}
+            data-dialog-initial-focus
           >{t("Hủy bỏ")} </button>
           <button
             type="button"

@@ -20,6 +20,10 @@ export interface ModerationPage {
   hasNext: boolean;
 }
 
+export function reviewPageAfterLoad(page: number, result: ModerationPage): number {
+  return page > 0 && result.items.length === 0 ? page - 1 : page;
+}
+
 async function data<T>(response: Response): Promise<T> {
   const body = await response.json().catch(() => null) as ApiResponse<T> | null;
   if (!response.ok || body?.success !== true) throw new Error(body?.message || 'Không thể tải đánh giá.');

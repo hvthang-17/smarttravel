@@ -1,8 +1,6 @@
 import { t } from '../core/language';
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect } from 'react';
 import {
-  SearchIcon,
-  XIcon,
   PanelLeftCloseIcon,
   PanelLeftOpenIcon,
 } from './Icons';
@@ -13,7 +11,6 @@ interface TopBarProps {
   currentTabName: string;
   isSidebarCollapsed?: boolean;
   onToggleSidebar?: () => void;
-  onSearch?: (query: string) => void;
   currentUser?: AuthUser | null;
 }
 
@@ -21,30 +18,14 @@ export const TopBar: React.FC<TopBarProps> = ({
   currentTabName,
   isSidebarCollapsed = false,
   onToggleSidebar,
-  onSearch,
   currentUser,
 }) => {
-  const [searchQuery, setSearchQuery] = useState('');
-  const searchInputRef = useRef<HTMLInputElement>(null);
-
-  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const query = e.target.value;
-    setSearchQuery(query);
-    onSearch?.(query);
-  };
-
-  const handleClearSearch = () => {
-    setSearchQuery('');
-    onSearch?.('');
-    searchInputRef.current?.focus();
-  };
-
-  // Ctrl+K keyboard shortcut to focus global search (R-32)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (searchInputRef.current && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      const search = document.getElementById('destination-search');
+      if (search && !document.querySelector('[aria-modal="true"]') && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        searchInputRef.current?.focus();
+        search.focus();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -74,8 +55,8 @@ export const TopBar: React.FC<TopBarProps> = ({
               padding: 0,
               transition: 'all 0.15s ease',
             }}
-            title={isSidebarCollapsed ? 'Mở rộng thanh điều hướng (Sidebar)' : t('Thu gọn thanh điều hướng (Sidebar)')}
-            aria-label={isSidebarCollapsed ? 'Mở rộng thanh điều hướng' : t('Thu gọn thanh điều hướng')}
+            title={t(isSidebarCollapsed ? 'Mở rộng thanh điều hướng' : 'Thu gọn thanh điều hướng')}
+            aria-label={t(isSidebarCollapsed ? 'Mở rộng thanh điều hướng' : 'Thu gọn thanh điều hướng')}
           >
             {isSidebarCollapsed ? (
               <PanelLeftOpenIcon size={18} color="#0077b6" />
@@ -93,56 +74,6 @@ export const TopBar: React.FC<TopBarProps> = ({
         </div>
       </div>
 
-      {/* Center: Global Search (R-26, C-2: Functional input linked with search callback) */}
-      {onSearch && <div className="admin-global-search">
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            backgroundColor: '#f8fafc',
-            border: '1px solid #cbd5e1',
-            borderRadius: '8px',
-            padding: '7px 12px',
-            gap: '8px',
-          }}
-        >
-          <SearchIcon size={15} color="#475569" />
-          <input
-            ref={searchInputRef}
-            type="text"
-            value={searchQuery}
-            onChange={handleSearchChange}
-            placeholder={t("Tìm địa điểm (Ctrl + K)")}
-            aria-label={t("Tìm kiếm nhanh trong bảng điều khiển")}
-            style={{
-              border: 'none',
-              background: 'transparent',
-              outline: 'none',
-              fontSize: '13px',
-              color: '#0f172a',
-              width: '100%',
-            }}
-          />
-          {searchQuery && (
-            <button
-              type="button"
-              onClick={handleClearSearch}
-              style={{
-                background: 'none',
-                border: 'none',
-                padding: '2px',
-                cursor: 'pointer',
-                color: '#475569',
-                display: 'flex',
-                alignItems: 'center',
-              }}
-              title={t("Xóa tìm kiếm")}
-            >
-              <XIcon size={14} color="#475569" />
-            </button>
-          )}
-        </div>
-      </div>}
 
       {/* Right: Status & User Info */}
       <div className="admin-topbar-tools">

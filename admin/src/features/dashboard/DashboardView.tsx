@@ -50,18 +50,24 @@ export function DashboardView() {
         [t('Quản trị viên'), data.administrators],
       ]} />
       <div className="operations-section-heading"><h2>{t("Hoạt động trong kỳ")}</h2><span>{data.from} – {data.to} · {t("Giờ Đà Nẵng")}</span></div>
+      {data.reportedReviews > 0 && <div className="operations-filters dashboard-reported-reviews">
+        <div>
+          <strong>{number.format(data.reportedReviews)}</strong>
+          <p>{t('Bài đánh giá có báo cáo trong kỳ')}</p>
+        </div>
+        <Link to="/reviews">{t('Xem đánh giá bị báo cáo')}</Link>
+      </div>}
       {data.newUsers + data.createdSavedTrips + data.publishedReviews + data.reportedReviews === 0
         ? <p className="admin-empty-state">{t("Chưa ghi nhận hoạt động trong kỳ này.")}</p>
         : <Metrics values={[
           [t('Tài khoản được tạo'), data.newUsers],
           [t('Chuyến được tạo trong kỳ và hiện đã lưu'), data.createdSavedTrips],
           [t('Đánh giá tạo trong kỳ và đang hiển thị'), data.publishedReviews],
-          [t('Bài đánh giá có báo cáo trong kỳ'), data.reportedReviews],
         ]} />}
       <nav className="operations-shortcuts" aria-label={t("Khu vực quản trị")}>
         <Link to="/destinations">{t("Địa điểm")}</Link>
         <Link to="/trips">{t("Lịch trình")}</Link>
-        <Link to="/reviews">{t("Kiểm duyệt đánh giá")}</Link>
+         {data.reportedReviews === 0 && <Link to="/reviews">{t("Kiểm duyệt đánh giá")}</Link>}
         <Link to="/audit">{t("Nhật ký thao tác")}</Link>
       </nav>
     </>}
