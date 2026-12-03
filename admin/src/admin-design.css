@@ -1,10 +1,12 @@
 :root {
   --admin-sea: #073e51;
-  --admin-primary: #0077b6;
-  --admin-canvas: #f3f7f9;
+  --admin-primary: #006493;
+  --admin-canvas: #eaf3f4;
   --admin-surface: #ffffff;
   --admin-ink: #173442;
-  --admin-line: #d5e2e8;
+  --admin-line: #cbdde2;
+  --admin-tint: #dceef0;
+  --admin-sand: #fff1d9;
   font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
   color: var(--admin-ink);
   font-variant-numeric: tabular-nums;
@@ -13,6 +15,45 @@
 h1, h2, h3, .destination-stat-value {
   font-family: Bahnschrift, 'Segoe UI', sans-serif;
   font-weight: 600;
+}
+
+.admin-workspace { display: flex; flex-direction: column; flex: 1; min-width: 0; overflow: hidden; }
+.admin-workspace-main { flex: 1; overflow: auto; scrollbar-gutter: stable; }
+.admin-workspace-main > .admin-page { max-width: 1480px; margin-inline: auto; }
+.admin-menu-overlay { position: fixed; inset: 0; z-index: 1000; background: #073e516b; }
+.admin-menu-panel {
+  height: 100%; width: min(100%, 248px); background: var(--admin-sea);
+  display: flex; flex-direction: column; min-height: 0;
+}
+.admin-menu-panel .admin-sidebar { flex: 1; min-height: 0; height: auto; max-width: 100%; }
+.admin-menu-close {
+  min-height: 44px; margin: 8px 12px 0; border: 1px solid #81abb8; border-radius: 8px;
+  background: var(--admin-sea); color: #fff; cursor: pointer; font-weight: 600;
+}
+.admin-menu-close:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+
+.auth-layout-container { background: var(--admin-canvas); }
+.auth-layout-container .auth-hero-banner {
+  background: var(--admin-sea);
+  padding: clamp(24px, 5vw, 72px);
+  justify-content: center;
+  gap: clamp(28px, 7vh, 76px);
+  box-shadow: none !important;
+  transition: none;
+}
+.auth-brand { display: flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 700; }
+.auth-intro { border-top: 1px solid #81abb8; padding-top: 24px; }
+.auth-intro h2 { max-width: 18ch; margin: 0; font-size: clamp(25px, 4vw, 54px); line-height: 1.15; }
+.auth-intro p { max-width: 40ch; margin: 14px 0 0; line-height: 1.6; color: #d2e5ec; }
+.auth-layout-container .auth-form-panel { background: var(--admin-canvas); }
+.auth-layout-container .auth-form-wrapper { max-width: 480px; border-color: var(--admin-line); box-shadow: none; }
+.auth-layout-container .auth-tab-control { background: var(--admin-tint); border-color: var(--admin-line); }
+.auth-layout-container .auth-tab-btn { min-height: 44px; }
+@media (max-width: 991px) {
+  .auth-layout-container .auth-hero-banner { min-height: 0; padding: 22px 76px 22px 20px; gap: 16px; }
+  .auth-intro { padding-top: 12px; }
+  .auth-intro h2 { font-size: 24px; }
+  .auth-intro p { display: none; }
 }
 
 .sr-only {
@@ -64,7 +105,7 @@ h1, h2, h3, .destination-stat-value {
 
 .admin-nav-item:hover:not(:disabled) { background: #185367; }
 .admin-nav-item[aria-current='page'] {
-  background: #ffffff;
+  background: var(--admin-tint);
   color: var(--admin-sea);
   font-weight: 700;
 }
@@ -92,7 +133,6 @@ h1, h2, h3, .destination-stat-value {
 .admin-topbar-context { flex: 1 1 auto; }
 .admin-breadcrumb { font-size: 13px; flex-wrap: wrap; gap: 6px; }
 .admin-breadcrumb > :last-child { overflow-wrap: anywhere; }
-.admin-global-search { flex: 1 1 240px; max-width: 360px; min-width: 150px; }
 .admin-topbar-tools { flex-shrink: 0; }
 .admin-topbar .btn-action-touch { min-width: 44px; min-height: 44px; }
 .admin-topbar-account { display: flex; flex-direction: column; max-width: 150px; overflow-wrap: anywhere; }
@@ -100,7 +140,6 @@ h1, h2, h3, .destination-stat-value {
 .admin-shell .destination-stat-card {
   border-radius: 10px;
   border: 1px solid var(--admin-line);
-  border-top: 3px solid var(--admin-primary);
   box-shadow: none;
   padding: 20px;
 }
@@ -114,7 +153,7 @@ h1, h2, h3, .destination-stat-value {
   padding: 16px;
 }
 .admin-shell .destination-table thead {
-  background: #edf4f7;
+  background: var(--admin-tint);
   text-transform: none;
   letter-spacing: 0;
   color: #365765;
@@ -136,11 +175,10 @@ h1, h2, h3, .destination-stat-value {
 
 @media (max-width: 1100px) {
   .admin-topbar { flex-wrap: wrap; gap: 12px; padding: 12px 20px; }
-  .admin-global-search { order: 3; flex-basis: 100%; max-width: none; }
 }
 @media (max-width: 600px) {
   .admin-topbar { gap: 8px; padding: 12px; }
-  .admin-topbar-context { flex-basis: 100%; }
+  .admin-topbar-context { flex: 1 1 120px; }
   .admin-topbar-tools { margin-left: auto; }
   .admin-topbar-account { display: none; }
   .admin-breadcrumb > :first-child, .admin-breadcrumb > :nth-child(2) { display: none; }

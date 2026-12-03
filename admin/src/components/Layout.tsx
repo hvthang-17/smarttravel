@@ -3,12 +3,12 @@ import React, { useEffect, useState } from 'react';
 import { TopBar } from './TopBar';
 import { Sidebar, AdminTab } from './Sidebar';
 import { AuthUser } from '../types/auth';
+import { useDialogFocus } from './useDialogFocus';
 
 interface LayoutProps {
   currentTab: AdminTab;
   onTabChange: (tab: AdminTab) => void;
   destinationCount: number;
-  onSearch?: (query: string) => void;
   currentUser?: AuthUser | null;
   onLogout?: () => void;
   children: React.ReactNode;
@@ -28,58 +28,62 @@ export const Layout: React.FC<LayoutProps> = ({
   currentTab,
   onTabChange,
   destinationCount,
-  onSearch,
   currentUser,
   onLogout,
   children,
 }) => {
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(() => window.matchMedia('(max-width: 768px)').matches);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [compact, setCompact] = useState(() => window.matchMedia('(max-width: 768px)').matches);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useDialogFocus(compact && menuOpen);
   useEffect(() => {
     const screen = window.matchMedia('(max-width: 768px)');
-    const adaptSidebar = () => setIsSidebarCollapsed(screen.matches);
+    const adaptSidebar = () => {
+      setCompact(screen.matches);
+      setMenuOpen(false);
+    };
     screen.addEventListener('change', adaptSidebar);
     return () => screen.removeEventListener('change', adaptSidebar);
   }, []);
 
-  return (
-    <div className="admin-shell">
-      {/* 1. Sidebar fixed full-height on the left */}
-      <Sidebar
+  const sidebar = <Sidebar
         currentTab={currentTab}
-        onTabChange={onTabChange}
+        onTabChange={tab => {
+          onTabChange(tab);
+          setMenuOpen(false);
+        }}
         destinationCount={destinationCount}
-        isCollapsed={isSidebarCollapsed}
-        onToggleCollapse={() => setIsSidebarCollapsed((prev) => !prev)}
+        isCollapsed={!compact && isSidebarCollapsed}
+        onToggleCollapse={compact ? undefined : () => setIsSidebarCollapsed(prev => !prev)}
         currentUser={currentUser}
         onLogout={onLogout}
-      />
+      />;
 
-      {/* 2. Right workspace: TopBar on top + independently scrollable Main content */}
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          flex: 1,
-          minWidth: 0,
-          overflow: 'hidden',
-        }}
-      >
+  return (
+    <div className="admin-shell">
+      {!compact && sidebar}
+      {compact && menuOpen && <div className="admin-menu-overlay"
+        onClick={event => { if (event.target === event.currentTarget) setMenuOpen(false); }}>
+        <div className="admin-menu-panel" ref={menuRef} role="dialog" aria-modal="true"
+          aria-label={t('Điều hướng quản trị')} tabIndex={-1}
+          onKeyDown={event => {
+            if (event.key === 'Escape' && (event.target as HTMLElement).closest('[role="dialog"]') === event.currentTarget) {
+              setMenuOpen(false);
+            }
+          }}>
+          <button className="admin-menu-close" type="button" data-dialog-initial-focus
+            onClick={() => setMenuOpen(false)}>{t('Đóng menu')}</button>
+          {sidebar}
+        </div>
+      </div>}
+      <div className="admin-workspace" inert={compact && menuOpen}>
         <TopBar
           currentTabName={t(TAB_NAMES[currentTab])}
-          isSidebarCollapsed={isSidebarCollapsed}
-          onToggleSidebar={() => setIsSidebarCollapsed((prev) => !prev)}
-          onSearch={onSearch}
+          isSidebarCollapsed={compact || isSidebarCollapsed}
+          onToggleSidebar={() => compact ? setMenuOpen(true) : setIsSidebarCollapsed(prev => !prev)}
           currentUser={currentUser}
         />
-        <main
-          className="admin-workspace-main"
-          style={{
-            flex: 1,
-            overflowY: 'auto',
-            overflowX: 'hidden',
-            backgroundColor: 'var(--admin-canvas)',
-          }}
-        >
+        <main className="admin-workspace-main">
           {children}
         </main>
       </div>

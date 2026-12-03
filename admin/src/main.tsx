@@ -4,12 +4,6 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { AdminTab } from './components/Sidebar';
-import { DestinationList } from './features/destinations/DestinationList';
-import { DashboardView } from './features/dashboard/DashboardView';
-import { AdminTripsView } from './features/itineraries/AdminTripsView';
-import { CategoriesView } from './features/categories/CategoriesView';
-import { UsersView } from './features/users/UsersView';
-import { AuditLogsView } from './features/audit/AuditLogsView';
 import { AuthPage } from './features/auth/AuthPage';
 import { AccessDeniedView } from './features/auth/AccessDeniedView';
 import { AuthUser, canAccessAdmin, canManageUsers, canViewAuditLogs } from './types/auth';
@@ -22,6 +16,12 @@ import { setUiLanguage, useUiLanguage } from './core/language';
 import { LanguageSelect } from './components/LanguageSelect';
 
 const ReviewsView = React.lazy(() => import('./features/reviews/ReviewsView').then(module => ({ default: module.ReviewsView })));
+const DestinationList = React.lazy(() => import('./features/destinations/DestinationList').then(module => ({ default: module.DestinationList })));
+const DashboardView = React.lazy(() => import('./features/dashboard/DashboardView').then(module => ({ default: module.DashboardView })));
+const AdminTripsView = React.lazy(() => import('./features/itineraries/AdminTripsView').then(module => ({ default: module.AdminTripsView })));
+const CategoriesView = React.lazy(() => import('./features/categories/CategoriesView').then(module => ({ default: module.CategoriesView })));
+const UsersView = React.lazy(() => import('./features/users/UsersView').then(module => ({ default: module.UsersView })));
+const AuditLogsView = React.lazy(() => import('./features/audit/AuditLogsView').then(module => ({ default: module.AuditLogsView })));
 
 const AdminApp: React.FC = () => {
   const language = useUiLanguage();
@@ -29,7 +29,6 @@ const AdminApp: React.FC = () => {
   const [checkingSession, setCheckingSession] = useState(true);
   const sessionRequest = useRef(0);
   const [destinationCount, setDestinationCount] = useState(0);
-  const [globalSearch, setGlobalSearch] = useState('');
   const location = useLocation();
   const navigate = useNavigate();
   useEffect(() => { document.documentElement.lang = language; }, [language]);
@@ -116,10 +115,10 @@ const AdminApp: React.FC = () => {
       currentTab={currentTab}
       onTabChange={handleTabChange}
       destinationCount={destinationCount}
-      onSearch={currentTab === 'destinations' ? setGlobalSearch : undefined}
       currentUser={currentUser}
       onLogout={handleLogout}
     >
+      <React.Suspense fallback={<p role="status">{t('Đang tải trang quản trị…')}</p>}>
       <Routes>
         <Route path="/" element={<Navigate to="/destinations" replace />} />
         <Route
@@ -127,7 +126,6 @@ const AdminApp: React.FC = () => {
           element={
             <DestinationList
               onTotalCountChange={setDestinationCount}
-              externalSearchQuery={globalSearch}
               userRole={currentUser.role}
             />
           }
@@ -140,11 +138,7 @@ const AdminApp: React.FC = () => {
         />
         <Route path="/categories" element={<CategoriesView />} />
         <Route path="/trips" element={<AdminTripsView />} />
-        <Route path="/reviews" element={
-          <React.Suspense fallback={<p role="status">{t("Đang tải trang kiểm duyệt…")}</p>}>
-            <ReviewsView />
-          </React.Suspense>
-        } />
+        <Route path="/reviews" element={<ReviewsView />} />
         <Route
           path="/users"
           element={
@@ -167,6 +161,7 @@ const AdminApp: React.FC = () => {
         />
         <Route path="*" element={<Navigate to="/destinations" replace />} />
       </Routes>
+      </React.Suspense>
     </Layout>
   );
 };
