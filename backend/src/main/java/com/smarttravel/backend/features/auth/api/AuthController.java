@@ -7,7 +7,6 @@ import com.smarttravel.backend.features.auth.service.AccountDeletionService;
 import com.smarttravel.backend.features.auth.service.PasswordResetRequests;
 import com.smarttravel.backend.features.auth.service.PasswordResetService;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -29,26 +28,21 @@ public class AuthController {
         this.deletion = deletion;
     }
 
-    public record ResetEmail(@NotBlank @Email @Size(max = 180) String email) {}
-    public record ResetPassword(@NotBlank @Pattern(regexp = "[A-Za-z0-9_-]{43}") String code,
-                                @NotBlank @Size(max = 72) String password) {}
-    public record DeleteAccount(@NotBlank @Size(max = 72) String password, @NotNull @AssertTrue Boolean confirmed) {}
-
     @PostMapping("/forgot-password")
     @ResponseStatus(HttpStatus.ACCEPTED)
-    public ApiResponse<Void> requestReset(@Valid @RequestBody ResetEmail request) {
+    public ApiResponse<Void> requestReset(@Valid @RequestBody ResetEmailRequest request) {
         requests.submit(request.email());
         return ApiResponse.success(null, "Nếu email đủ điều kiện, bạn sẽ nhận được mã đặt lại mật khẩu");
     }
 
     @PostMapping("/reset-password")
-    public ApiResponse<Void> resetPassword(@Valid @RequestBody ResetPassword request) {
+    public ApiResponse<Void> resetPassword(@Valid @RequestBody ResetPasswordRequest request) {
         resets.reset(request.code(), request.password());
         return ApiResponse.success(null, "Đã đặt lại mật khẩu. Vui lòng đăng nhập lại");
     }
 
     @PostMapping("/account/delete")
-    public ApiResponse<Void> deleteAccount(@Valid @RequestBody DeleteAccount request) {
+    public ApiResponse<Void> deleteAccount(@Valid @RequestBody DeleteAccountRequest request) {
         deletion.delete(request.password());
         return ApiResponse.success(null, "Đã xóa tài khoản");
     }

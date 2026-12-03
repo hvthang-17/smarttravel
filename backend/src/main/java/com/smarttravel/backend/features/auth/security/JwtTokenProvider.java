@@ -8,17 +8,22 @@ import org.springframework.stereotype.Component;
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
+import java.util.Optional;
 
 @Component
 public class JwtTokenProvider {
 
+    record Identity(String email, long userId, long authVersion) {}
+
     private final SecretKey signingKey;
+    private final JwtParser parser;
     private final long jwtExpirationMs;
 
     public JwtTokenProvider(@Value("${app.jwt.secret:}") String jwtSecret,
                             @Value("${app.jwt.expiration-ms:86400000}") long jwtExpirationMs) {
         signingKey = jwtSecret.isBlank() ? Jwts.SIG.HS256.key().build()
                 : Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
+        parser = Jwts.parser().verifyWith(signingKey).build();
         this.jwtExpirationMs = jwtExpirationMs;
     }
 
@@ -42,36 +47,18 @@ public class JwtTokenProvider {
                 .compact();
     }
 
-    public String getEmailFromToken(String token) {
-        Claims claims = Jwts.parser()
-                .verifyWith(getSigningKey())
-                .build()
-                .parseSignedClaims(token)
-                .getPayload();
-        return claims.getSubject();
-    }
-
-    public long getAuthVersionFromToken(String token) {
-        Number version = Jwts.parser().verifyWith(getSigningKey()).build()
-                .parseSignedClaims(token).getPayload().get("authVersion", Number.class);
-        return version == null ? -1 : version.longValue();
-    }
-
-    public long getUserIdFromToken(String token) {
-        Number id = Jwts.parser().verifyWith(getSigningKey()).build()
-                .parseSignedClaims(token).getPayload().get("userId", Number.class);
-        return id == null ? -1 : id.longValue();
-    }
-
-    public boolean validateToken(String token) {
+    Optional<Identity> readIdentity(String token) {
         try {
-            Jwts.parser()
-                    .verifyWith(getSigningKey())
-                    .build()
-                    .parseSignedClaims(token);
-            return true;
-        } catch (JwtException | IllegalArgumentException e) {
-            return false;
+            var claims = parser.parseSignedClaims(token).getPayload();
+            var email = claims.getSubject();
+            var id = claims.get("userId", Long.class);
+            var version = claims.get("authVersion", Long.class);
+            if (email == null || email.isBlank() || id == null || id <= 0 || version == null || version < 0) {
+                return Optional.empty();
+            }
+            return Optional.of(new Identity(email, id, version));
+        } catch (JwtException | IllegalArgumentException ex) {
+            return Optional.empty();
         }
     }
 }

@@ -64,7 +64,11 @@ class SecurityIntegrationTest {
         }
         call(HttpMethod.GET, "/destinations", null, null, 200);
         call(HttpMethod.GET, "/categories", null, null, 200);
-        assertEquals("ok", call(HttpMethod.GET, "/health", null, null, 200).path("status").asText());
+        var health = call(HttpMethod.GET, "/health", null, null, 200);
+        assertEquals("ok", health.path("status").asText());
+        assertEquals("smarttravel-backend", health.path("service").asText());
+        assertDoesNotThrow(() -> java.time.Instant.parse(health.path("timestamp").asText()));
+        assertEquals(3, health.size());
         call(HttpMethod.GET, "/auth/profile", null, "invalid.jwt.token", 401);
     }
 
@@ -175,6 +179,11 @@ class SecurityIntegrationTest {
         String newToken = call(HttpMethod.POST, "/auth/login", Map.of("email", email, "password", "replacement-password"), null, 200)
                 .path("data").path("token").asText();
         call(HttpMethod.GET, "/auth/profile", null, newToken, 200);
+        var statusPath = "/admin/users/" + id + "/status";
+        for (var payload : List.of(Map.of(), Map.of("status", "   "))) {
+            var invalid = call(HttpMethod.PATCH, statusPath, payload, admin.token(), 400);
+            assertTrue(invalid.path("errors").valueStream().anyMatch(error -> error.asText().startsWith("status:")));
+        }
         call(HttpMethod.PATCH, "/admin/users/" + id + "/status", Map.of("status", "INVALID"), admin.token(), 400);
         call(HttpMethod.PUT, "/admin/users/" + id, Map.of("fullName", "Updated", "role", "ROLE_SUPERUSER"), admin.token(), 400);
         call(HttpMethod.DELETE, "/admin/users/" + id, null, admin.token(), 200);
@@ -199,7 +208,7 @@ class SecurityIntegrationTest {
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
         if (token != null) headers.setBearerAuth(token);
-        ResponseEntity<String> response = http.exchange("/api/v1" + path, method, new HttpEntity<>(body, headers), String.class);
+        ResponseEntity<String> response = http.exchange("/api/v1" + path, method, new HttpEntity<>(CatalogTestPayload.current(http, mapper, method, path, body, headers), headers), String.class);
         assertEquals(expected, response.getStatusCode().value(), () -> method + " " + path);
         JsonNode json = mapper.readTree(response.getBody());
         if (expected >= 400) {

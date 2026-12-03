@@ -1,6 +1,10 @@
 package com.smarttravel.backend.features.auth.security;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.smarttravel.backend.common.ApiResponse;
 import jakarta.servlet.FilterChain;
+import org.springframework.dao.DataAccessException;
+import org.springframework.transaction.TransactionException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -22,7 +26,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final JwtTokenProvider tokenProvider;
     private final UserRepository userRepository;
 
-    public JwtAuthenticationFilter(JwtTokenProvider tokenProvider, UserRepository userRepository) {
+    private final ObjectMapper json;
+
+    public JwtAuthenticationFilter(JwtTokenProvider tokenProvider, UserRepository userRepository, ObjectMapper json) {
+        this.json = json;
         this.tokenProvider = tokenProvider;
         this.userRepository = userRepository;
     }
@@ -30,24 +37,27 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
-        try {
-            String jwt = getJwtFromRequest(request);
-
-            if (StringUtils.hasText(jwt) && tokenProvider.validateToken(jwt)) {
-                String email = tokenProvider.getEmailFromToken(jwt);
-
-                userRepository.findByEmail(email).filter(user -> "ACTIVE".equals(user.getStatus())
-                                && user.getId() == tokenProvider.getUserIdFromToken(jwt)
-                                && user.getAuthVersion() == tokenProvider.getAuthVersionFromToken(jwt))
+        String jwt = getJwtFromRequest(request);
+        var identity = jwt == null ? java.util.Optional.<JwtTokenProvider.Identity>empty() : tokenProvider.readIdentity(jwt);
+        if (identity.isPresent()) {
+            var claims = identity.get();
+            try {
+                userRepository.findByEmail(claims.email())
+                        .filter(user -> "ACTIVE".equals(user.getStatus()) && user.getId() == claims.userId()
+                                && user.getAuthVersion() == claims.authVersion())
                         .ifPresent(user -> {
                             var authentication = new UsernamePasswordAuthenticationToken(
                                     user.getEmail(), null, Collections.singletonList(new SimpleGrantedAuthority(user.getRole())));
                             authentication.setDetails(new Session(user.getId(), user.getAuthVersion()));
                             SecurityContextHolder.getContext().setAuthentication(authentication);
                         });
+            } catch (DataAccessException | TransactionException ex) {
+                logger.error("Authentication storage unavailable: " + ex.getClass().getSimpleName());
+                response.setStatus(HttpServletResponse.SC_SERVICE_UNAVAILABLE);
+                response.setContentType("application/json;charset=UTF-8");
+                json.writeValue(response.getOutputStream(), ApiResponse.error("Tạm thời không thể kiểm tra phiên đăng nhập"));
+                return;
             }
-        } catch (Exception ex) {
-            logger.error("Could not set user authentication in security context", ex);
         }
 
         filterChain.doFilter(request, response);
