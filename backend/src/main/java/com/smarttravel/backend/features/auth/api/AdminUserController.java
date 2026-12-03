@@ -1,9 +1,11 @@
 package com.smarttravel.backend.features.auth.api;
 
+import com.smarttravel.backend.features.auth.dto.AdminUserPage;
 import com.smarttravel.backend.common.ApiResponse;
 import com.smarttravel.backend.features.auth.dto.AdminCreateUserRequest;
 import com.smarttravel.backend.features.auth.dto.AdminUpdateUserRequest;
 import com.smarttravel.backend.features.auth.dto.AdminUserResponseDto;
+import com.smarttravel.backend.features.auth.dto.AdminUserStatusRequest;
 import com.smarttravel.backend.features.auth.service.AdminUserService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -11,7 +13,6 @@ import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/v1/admin/users")
@@ -27,8 +28,9 @@ public class AdminUserController {
     public ResponseEntity<ApiResponse<List<AdminUserResponseDto>>> getAllUsers(
             @RequestParam(required = false) String search,
             @RequestParam(required = false) String role,
-            @RequestParam(required = false) String status) {
-        List<AdminUserResponseDto> users = adminUserService.getAllUsers(search, role, status);
+            @RequestParam(required = false) String status,
+            @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "100") int size) {
+        List<AdminUserResponseDto> users = adminUserService.getAllUsers(search, role, status, page, size);
         return ResponseEntity.ok(ApiResponse.success(users, "Lấy danh sách người dùng thành công"));
     }
 
@@ -39,7 +41,7 @@ public class AdminUserController {
     }
 
     @GetMapping("/page")
-    public ApiResponse<AdminUserService.UserPage> page(@RequestParam(defaultValue = "") String search,
+    public ApiResponse<AdminUserPage> page(@RequestParam(defaultValue = "") String search,
             @RequestParam(defaultValue = "ALL") String role, @RequestParam(defaultValue = "ALL") String status,
             @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "20") int size) {
         return ApiResponse.success(adminUserService.page(search, role, status, page, size));
@@ -63,12 +65,8 @@ public class AdminUserController {
     @PatchMapping("/{id}/status")
     public ResponseEntity<ApiResponse<AdminUserResponseDto>> updateUserStatus(
             @PathVariable Long id,
-            @RequestBody Map<String, String> payload) {
-        String status = payload.get("status");
-        if (status == null || status.isBlank()) {
-            return ResponseEntity.badRequest().body(ApiResponse.error("Thiếu trường status"));
-        }
-        AdminUserResponseDto user = adminUserService.updateUserStatus(id, status);
+            @Valid @RequestBody AdminUserStatusRequest request) {
+        AdminUserResponseDto user = adminUserService.updateUserStatus(id, request.status());
         return ResponseEntity.ok(ApiResponse.success(user, "Cập nhật trạng thái người dùng thành công"));
     }
 
