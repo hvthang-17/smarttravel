@@ -2,7 +2,7 @@ package com.smarttravel.backend.features.audit.api;
 
 import com.smarttravel.backend.common.ApiResponse;
 import com.smarttravel.backend.features.audit.service.AuditQueryService;
-import com.smarttravel.backend.features.audit.service.AuditQueryService.*;
+import com.smarttravel.backend.features.audit.dto.AuditDtos.*;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
