@@ -1,6 +1,7 @@
 package com.smarttravel.backend.features.destination.repository;
 
 import com.smarttravel.backend.features.destination.domain.DestinationReview;
+import com.smarttravel.backend.features.destination.dto.ReviewDtos.PublicReview;
 import org.springframework.data.jpa.repository.*;
 import org.springframework.data.repository.query.Param;
 import org.springframework.data.domain.Pageable;
@@ -10,7 +11,14 @@ import java.util.*;
 public interface DestinationReviewRepository extends JpaRepository<DestinationReview, Long> {
     Optional<DestinationReview> findByDestinationIdAndUserId(Long destinationId, Long userId);
 
-    Slice<DestinationReview> findByDestinationIdAndStatusOrderByCreatedAtDescIdDesc(Long destinationId, String status, Pageable page);
+    @Query("""
+            select new com.smarttravel.backend.features.destination.dto.ReviewDtos$PublicReview(
+                r.id, r.rating, r.comment, r.createdAt, r.updatedAt, author.fullName)
+            from DestinationReview r join User author on author.id = r.userId
+            where r.destinationId = :destinationId and r.status = 'PUBLISHED'
+            order by r.createdAt desc, r.id desc
+            """)
+    Slice<PublicReview> publishedPage(Long destinationId, Pageable page);
 
     @Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
     @Query("select r from DestinationReview r where r.id = :id")
