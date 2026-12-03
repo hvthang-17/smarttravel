@@ -1,5 +1,15 @@
 .operations { max-width: 1400px; margin: 0 auto; color: var(--admin-ink); }
 .operations h2 { font-size: 18px; margin: 0; color: var(--admin-sea); }
+.operations .dashboard-reported-reviews {
+  align-items: center;
+  justify-content: space-between;
+  background: var(--admin-sand);
+  border-color: #d4ae73;
+  color: #754700;
+}
+.dashboard-reported-reviews strong { font-size: 24px; font-variant-numeric: tabular-nums; }
+.operations .dashboard-reported-reviews p { margin: 0; }
+.dashboard-reported-reviews a { color: var(--admin-sea); font-weight: 600; }
 .operations p { margin: 10px 0 18px; line-height: 1.6; }
 .operations form, .operations-filters {
   display: flex; flex-wrap: wrap; gap: 14px; align-items: end;
@@ -21,7 +31,7 @@
 .operations [role=status] { padding: 20px; border: 1px solid var(--admin-line); border-radius: 10px; background: #fff; color: #486170; }
 .operations-data { overflow: auto; border: 1px solid var(--admin-line); border-radius: 12px; background: #fff; }
 .operations table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
-.operations th { padding: 15px 18px; background: #edf4f7; color: #365765; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.operations th { padding: 15px 18px; background: var(--admin-tint); color: var(--admin-sea); font-size: 12px; font-weight: 600; white-space: nowrap; }
 .operations td { padding: 18px; border-top: 1px solid #e4edf1; vertical-align: top; overflow-wrap: anywhere; }
 .operations tbody tr:hover { background: #f5fafc; }
 .operations-trips td:first-child { font-weight: 600; color: var(--admin-sea); }
