@@ -2,15 +2,15 @@ import { AdminPageHeader } from '../../components/AdminPageHeader';
 import { t } from '../../core/language';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { fetchReviewPage, updateReviewStatus } from '../../core/reviewApi';
+import { fetchReviewPage, reviewPageAfterLoad, updateReviewStatus } from '../../core/reviewApi';
 import type { ModerationPage, ModerationReview, ReportReason, ReviewStatus } from '../../core/reviewApi';
 import './reviews.css';
 
 const reasonLabels: Record<ReportReason, string> = {
-  SPAM: t('Quảng cáo hoặc spam'),
-  ABUSE: t('Nội dung xúc phạm'),
-  IRRELEVANT: t('Không liên quan'),
-  OTHER: t('Lý do khác'),
+  SPAM: 'Quảng cáo hoặc spam',
+  ABUSE: 'Nội dung xúc phạm',
+  IRRELEVANT: 'Không liên quan',
+  OTHER: 'Lý do khác',
 };
 
 const dateFormat = new Intl.DateTimeFormat('vi-VN', {
@@ -38,17 +38,28 @@ function ReviewQueue({ destinationId }: { destinationId: string | null }) {
 
   useEffect(() => {
     const request = new AbortController();
+    let redirecting = false;
     setLoading(true);
     setError('');
     fetchReviewPage(status, reportedOnly, page, destinationId, request.signal)
-      .then(data => { if (!request.signal.aborted) setResult(data); })
+      .then(data => {
+        if (request.signal.aborted) return;
+        const nextPage = reviewPageAfterLoad(page, data);
+        if (nextPage !== page) {
+          redirecting = true;
+          setResult(null);
+          setPage(nextPage);
+          return;
+        }
+        setResult(data);
+      })
       .catch((failure: unknown) => {
         if (!request.signal.aborted) {
           setResult(null);
           setError(failure instanceof Error ? failure.message : t('Không tải được đánh giá.'));
         }
       })
-      .finally(() => { if (!request.signal.aborted) setLoading(false); });
+      .finally(() => { if (!request.signal.aborted && !redirecting) setLoading(false); });
     return () => request.abort();
   }, [status, reportedOnly, page, destinationId, revision]);
 
@@ -59,7 +70,7 @@ function ReviewQueue({ destinationId }: { destinationId: string | null }) {
     setPending(review.id);
     try {
       await updateReviewStatus(review.id, next);
-      setMessage(next === 'HIDDEN' ? 'Đã ẩn đánh giá.' : t('Đã hiện đánh giá.'));
+      setMessage(t(next === 'HIDDEN' ? 'Đã ẩn đánh giá.' : 'Đã hiện đánh giá.'));
       setRevision(value => value + 1);
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : t('Không thể cập nhật đánh giá.'));
@@ -118,8 +129,8 @@ function ReviewQueue({ destinationId }: { destinationId: string | null }) {
       {result && (page > 0 || result.hasNext) && (
         <nav aria-label={t("Phân trang đánh giá")} className="review-queue-pagination">
           <button type="button" disabled={page === 0 || loading} onClick={() => setPage(page - 1)}>{t("Trang trước")}</button>
-          <span>Trang {page + 1}</span>
-          <button type="button" disabled={!result.hasNext || loading} onClick={() => setPage(page + 1)}>Trang sau</button>
+          <span>{t('Trang {page}', { page: page + 1 })}</span>
+          <button type="button" disabled={!result.hasNext || loading} onClick={() => setPage(page + 1)}>{t('Trang sau')}</button>
         </nav>
       )}
     </section>
