@@ -3,6 +3,11 @@ package com.smarttravel.backend.features.category.dto;
 import java.time.Instant;
 
 public class CategoryResponseDto {
+    @jakarta.validation.constraints.Min(0)
+    private Long version;
+    public Long getVersion() { return version; }
+    public void setVersion(Long value) { version = value; }
+
     private Long id;
     private String code;
     private String slug;

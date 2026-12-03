@@ -11,6 +11,12 @@ public class Category {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Version
+    @Column(nullable = false)
+    private Long version = 0L;
+
+    public Long getVersion() { return version; }
+
     @Column(nullable = false, unique = true, length = 50)
     private String code;
 

@@ -9,6 +9,14 @@ import java.util.Optional;
 
 @Repository
 public interface CategoryRepository extends JpaRepository<Category, Long> {
+    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
+    @org.springframework.data.jpa.repository.Query("select e from Category e where e.id = :id")
+    Optional<Category> lockForUpdate(Long id);
+
+    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_READ)
+    @org.springframework.data.jpa.repository.Query("select c from Category c where c.id = :id")
+    Optional<Category> lockForPlanningValidation(Long id);
+
     Optional<Category> findByCode(String code);
     Optional<Category> findByCodeIgnoreCase(String code);
     Optional<Category> findByName(String name);
