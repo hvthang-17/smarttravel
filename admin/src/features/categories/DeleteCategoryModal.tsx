@@ -1,4 +1,5 @@
 import { t } from '../../core/language';
+import { useDialogFocus } from '../../components/useDialogFocus';
 import React, { useState, useEffect } from 'react';
 import {
   AlertTriangleIcon,
@@ -42,6 +43,7 @@ export const DeleteCategoryModal: React.FC<DeleteCategoryModalProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, isDeleting, onClose]);
 
+  const dialogRef = useDialogFocus(isOpen && Boolean(category));
   if (!isOpen || !category) return null;
 
   const handleDelete = async () => {
@@ -68,6 +70,8 @@ export const DeleteCategoryModal: React.FC<DeleteCategoryModalProps> = ({
     >
       <div
         role="dialog"
+        ref={dialogRef}
+        tabIndex={-1}
         aria-modal="true"
         aria-labelledby="delete-category-title"
         style={{
@@ -173,6 +177,7 @@ export const DeleteCategoryModal: React.FC<DeleteCategoryModalProps> = ({
               cursor: 'pointer',
               minHeight: '44px',
             }}
+            data-dialog-initial-focus
           >{t("Hủy bỏ")} </button>
           <button
             type="button"

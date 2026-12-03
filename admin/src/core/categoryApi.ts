@@ -1,7 +1,9 @@
+import { CatalogConflictError } from './catalogConflict';
 import { API_BASE_URL, apiFetch } from './session';
 
 export interface Category {
   id: number;
+  version: number;
   code: string;
   slug: string;
   name: string;
@@ -31,6 +33,7 @@ export interface CreateCategoryPayload {
 }
 
 export interface UpdateCategoryPayload {
+  version: number;
   name: string;
   nameEn?: string | null;
   description?: string | null;
@@ -88,6 +91,7 @@ export async function fetchCategoriesApi(options?: CategoryFilterOptions): Promi
 
   return list.map((c: Category) => ({
     id: c.id,
+    version: c.version,
     code: c.code,
     slug: c.slug,
     name: c.name,
@@ -137,6 +141,7 @@ export async function updateCategoryApi(id: number, payload: UpdateCategoryPaylo
     body: JSON.stringify(payload),
   });
 
+  if (response.status === 409) throw new CatalogConflictError();
   if (!response.ok) {
     const errJson = await response.json().catch(() => null);
     throw new Error(errJson?.message || `Lỗi cập nhật danh mục (Mã: ${response.status})`);
@@ -149,9 +154,10 @@ export async function updateCategoryApi(id: number, payload: UpdateCategoryPaylo
 /**
  * Bật/tắt trạng thái ACTIVE / INACTIVE của danh mục
  */
-export async function toggleCategoryStatusApi(id: number): Promise<Category> {
+export async function toggleCategoryStatusApi(id: number, status: Category['status']): Promise<Category> {
   const response = await apiFetch(`${API_BASE_URL}/categories/${id}/status`, {
     method: 'PATCH',
+    body: JSON.stringify({ status }),
     headers: {
       'Content-Type': 'application/json',
     },
