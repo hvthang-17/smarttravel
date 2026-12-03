@@ -1,5 +1,6 @@
 package com.smarttravel.backend.features.admin.api;
 
+import com.smarttravel.backend.features.admin.dto.DashboardMetrics;
 import com.smarttravel.backend.common.ApiResponse;
 import com.smarttravel.backend.features.admin.service.AdminDashboardService;
 import org.springframework.web.bind.annotation.*;
@@ -14,7 +15,7 @@ public class AdminDashboardController {
     }
 
     @GetMapping
-    public ApiResponse<AdminDashboardService.Metrics> summary(@RequestParam(defaultValue = "7") int days) {
+    public ApiResponse<DashboardMetrics> summary(@RequestParam(defaultValue = "7") int days) {
         return ApiResponse.success(metrics.summary(days));
     }
 }
