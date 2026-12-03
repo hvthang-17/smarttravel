@@ -3,6 +3,10 @@ package com.smarttravel.backend.features.itinerary.repository;
 import com.smarttravel.backend.features.itinerary.domain.Itinerary;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.Query;
+import java.time.LocalDate;
 
 import java.util.List;
 
@@ -25,8 +29,17 @@ public interface ItineraryRepository extends JpaRepository<Itinerary, Long> {
     List<OwnerCount> countByOwners(List<Long> ids);
     Optional<Itinerary> findByShareToken(String shareToken);
     Optional<Itinerary> findByUserIdAndGenerationKey(Long userId, String generationKey);
-    List<Itinerary> findByUserIdAndStatusOrderByUpdatedAtDescIdDesc(Long userId, String status);
-    List<Itinerary> findByStatusNot(String status);
+    Page<Itinerary> findByUserIdAndStatusOrderByUpdatedAtDescIdDesc(Long userId, String status, Pageable pageable);
+    List<Itinerary> findByStatusNotOrderByUpdatedAtDescIdDesc(String status, Pageable pageable);
+
+    long countByUserIdAndStatus(Long userId, String status);
+    long countByUserIdAndStatusAndEndDateBefore(Long userId, String status, LocalDate today);
+
+    @Query("""
+            select count(distinct item.destinationName) from ItineraryItem item join item.day day join day.itinerary trip
+            where trip.user.id = :userId and trip.status = 'SAVED' and item.destinationName <> ''
+            """)
+    long countSavedDestinationNames(Long userId);
 
     @org.springframework.data.jpa.repository.Query("""
             select i from Itinerary i where i.user.id = :userId and i.status = 'SAVED'

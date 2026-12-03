@@ -1,16 +1,23 @@
 package com.smarttravel.backend.features.itinerary.dto;
 
+import jakarta.validation.constraints.*;
+
 import java.time.LocalDate;
 import java.util.List;
 
 public class ItineraryRequestDto {
+    @Size(max = 255)
     private String title;
     private LocalDate startDate;
     private LocalDate endDate;
+    @Min(1) @Max(10)
     private Integer travelersCount;
+    @Positive
     private Long maxBudgetVnd;
+    @Pattern(regexp = "relaxed|balanced|packed")
     private String pace;
-    private List<String> preferredCategories;
+    @Size(max = 6)
+    private List<@NotBlank String> preferredCategories;
 
     public String getTitle() { return title; }
     public void setTitle(String title) { this.title = title; }

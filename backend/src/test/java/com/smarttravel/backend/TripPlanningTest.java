@@ -43,7 +43,7 @@ class TripPlanningTest {
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
         if (token != null) headers.setBearerAuth(token);
-        var result = http.exchange("/api/v1" + path, method, new HttpEntity<>(payload, headers), String.class);
+        var result = http.exchange("/api/v1" + path, method, new HttpEntity<>(CatalogTestPayload.current(http, json, method, path, payload, headers), headers), String.class);
         assertEquals(expected, result.getStatusCode().value(), result.getBody());
         return json.readTree(result.getBody()).path("data");
     }
@@ -70,6 +70,50 @@ class TripPlanningTest {
         var ids = new HashSet<Long>();
         itinerary.path("days").forEach(day -> day.path("items").forEach(item -> ids.add(item.path("destination").path("id").asLong())));
         return ids;
+    }
+
+    @Test void legacyCreationValidatesExplicitAndDefaultedValues() throws Exception {
+        var user = account("ROLE_USER");
+        var payload = new HashMap<String, Object>();
+        payload.put("title", "x".repeat(256));
+        call(HttpMethod.POST, "/itineraries", payload, user.token(), 400);
+        payload.put("title", "   ");
+        call(HttpMethod.POST, "/itineraries", payload, user.token(), 400);
+        payload.clear();
+        payload.put("startDate", today().plusDays(8).toString());
+        call(HttpMethod.POST, "/itineraries", payload, user.token(), 400);
+        var trip = call(HttpMethod.POST, "/itineraries", Map.of(), user.token(), 200);
+        assertEquals(2, trip.path("travelersCount").asInt());
+        assertEquals("DRAFT", trip.path("status").asText());
+    }
+
+    @Test void draftPagesPreserveEachOwnersConstraintsAndStatsCountOnlySaved() throws Exception {
+        var user = account("ROLE_USER");
+        var another = account("ROLE_USER");
+        var admin = account("ROLE_ADMIN");
+        var destination = point(admin, "FOOD", "Paging " + UUID.randomUUID());
+        var input = input();
+        input.put("requiredDestinationIds", List.of(destination));
+        var firstDraft = generate(input, user, 200);
+        input.put("generationKey", UUID.randomUUID().toString());
+        var secondDraft = generate(input, user, 200);
+
+        var page = call(HttpMethod.GET, "/itineraries/drafts/page?size=2", null, user.token(), 200);
+        assertEquals(2, page.path("total").asInt());
+        for (var trip : page.path("items")) {
+            assertEquals(destination, trip.path("constraints").get(0).path("destinationId").asLong());
+        }
+        assertEquals(0, call(HttpMethod.GET, "/itineraries/drafts/page", null, another.token(), 200).path("total").asInt());
+        assertEquals(0, call(HttpMethod.GET, "/itineraries/stats", null, user.token(), 200).path("total").asInt());
+
+        call(HttpMethod.PUT, "/itineraries/" + firstDraft.path("id").asLong() + "/save", null, user.token(), 200);
+        var stats = call(HttpMethod.GET, "/itineraries/stats", null, user.token(), 200);
+        assertEquals(1, stats.path("total").asInt());
+        assertEquals(0, stats.path("completed").asInt());
+        assertTrue(stats.path("destinations").asInt() > 0);
+        var remaining = call(HttpMethod.GET, "/itineraries/drafts/page?size=1", null, user.token(), 200);
+        assertFalse(remaining.path("hasNext").asBoolean());
+        assertEquals(secondDraft.path("id").asLong(), remaining.path("items").get(0).path("id").asLong());
     }
 
     @Test void datesTravelersAndOriginMustBeValid() throws Exception {
@@ -160,6 +204,7 @@ class TripPlanningTest {
         var payload = input();
         payload.remove("preferredCategories");
         payload.put("endDate", payload.get("startDate"));
+        payload.put("requiredDestinationIds", List.of(id));
         var withProfile = generate(payload, owner, 200);
         assertEquals("BEACH", withProfile.path("preferredCategories").get(0).asText());
         var featured = withProfile.path("days").get(0).path("items").valueStream()
@@ -167,6 +212,7 @@ class TripPlanningTest {
         assertEquals(id, featured.path("destination").path("id").asLong());
         assertEquals(update.get("featuredReason"), featured.path("recommendationReason").asText());
         var override = new HashMap<>(payload);
+        override.remove("requiredDestinationIds");
         override.put("preferredCategories", List.of("CAFE"));
         override.put("generationKey", UUID.randomUUID().toString());
         assertEquals("CAFE", generate(override, owner, 200).path("preferredCategories").get(0).asText());
@@ -189,6 +235,12 @@ class TripPlanningTest {
             assertEquals("DRAFT", first.path("status").asText());
         }
         assertEquals(1, db.queryForObject("select count(*) from itineraries where user_id=?", Integer.class, owner.id()));
+        String lookup = "/itineraries/generation/" + payload.get("generationKey");
+        assertEquals(id, call(HttpMethod.GET, lookup, null, owner.token(), 200).path("id").asLong());
+        call(HttpMethod.GET, lookup, null, other.token(), 404);
+        call(HttpMethod.GET, lookup, null, admin.token(), 404);
+        call(HttpMethod.GET, lookup, null, null, 401);
+        call(HttpMethod.GET, "/itineraries/generation/short", null, owner.token(), 404);
         var mismatch = new HashMap<>(payload);
         mismatch.put("maxBudgetVnd", 3_000_000);
         generate(mismatch, owner, 409);
@@ -204,6 +256,7 @@ class TripPlanningTest {
 
         var saved = call(HttpMethod.PUT, path + "/save", null, owner.token(), 200);
         assertEquals("SAVED", saved.path("status").asText());
+        assertEquals("SAVED", call(HttpMethod.GET, lookup, null, owner.token(), 200).path("status").asText());
         assertEquals(saved.path("version"), call(HttpMethod.PUT, path + "/save", null, owner.token(), 200).path("version"));
         assertEquals(id, generate(payload, owner, 200).path("id").asLong());
         assertTrue(call(HttpMethod.GET, "/itineraries/drafts", null, owner.token(), 200).isEmpty());
@@ -211,12 +264,33 @@ class TripPlanningTest {
         var share = call(HttpMethod.POST, path + "/share", null, owner.token(), 200).path("shareToken").asText();
         assertFalse(call(HttpMethod.GET, "/itineraries/shared/" + share, null, null, 200).has("originName"));
 
-        long expired = generate(input(), owner, 200).path("id").asLong();
+        var expiredInput = input();
+        long expired = generate(expiredInput, owner, 200).path("id").asLong();
         db.update("update itineraries set updated_at = '2020-01-01 00:00:00' where id in (?,?)", id, expired);
         cleanup.clean();
         call(HttpMethod.GET, "/itineraries/" + expired, null, owner.token(), 404);
+        call(HttpMethod.GET, "/itineraries/generation/" + expiredInput.get("generationKey"), null, owner.token(), 404);
+        assertEquals(0, db.queryForObject("select count(*) from itineraries where id=?", Integer.class, expired));
         call(HttpMethod.GET, path, null, owner.token(), 200);
         call(HttpMethod.GET, "/itineraries/shared/" + share, null, null, 200);
+    }
+
+    @Test void shortAndMaximumLengthGenerationKeysCanBeRecoveredOnlyByTheirOwner() throws Exception {
+        var owner = account("ROLE_USER");
+        var other = account("ROLE_USER");
+        for (String key : List.of("a", "abc", "a".repeat(64))) {
+            var payload = input(); payload.put("generationKey", key);
+            long id = generate(payload, owner, 200).path("id").asLong();
+            String lookup = "/itineraries/generation/" + key;
+            assertEquals(id, call(HttpMethod.GET, lookup, null, owner.token(), 200).path("id").asLong());
+            assertEquals(id, generate(payload, owner, 200).path("id").asLong());
+            call(HttpMethod.GET, lookup, null, other.token(), 404);
+        }
+        for (String key : List.of("A", "a".repeat(65))) {
+            var payload = input(); payload.put("generationKey", key);
+            generate(payload, owner, 400);
+            call(HttpMethod.GET, "/itineraries/generation/" + key, null, owner.token(), 400);
+        }
     }
 
     @Test void ownedTripCopiesAreIndependentAndPagesUseDaNangEndDate() throws Exception {

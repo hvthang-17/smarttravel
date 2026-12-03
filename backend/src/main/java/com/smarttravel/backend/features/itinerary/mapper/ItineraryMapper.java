@@ -1,4 +1,4 @@
-package com.smarttravel.backend.features.itinerary.service;
+package com.smarttravel.backend.features.itinerary.mapper;
 
 import com.smarttravel.backend.features.destination.domain.Destination;
 import com.smarttravel.backend.features.itinerary.domain.Itinerary;

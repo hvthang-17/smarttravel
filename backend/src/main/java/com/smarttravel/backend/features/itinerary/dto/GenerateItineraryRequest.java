@@ -32,7 +32,7 @@ public class GenerateItineraryRequest {
     @Size(max = 6)
     private List<@NotBlank String> preferredCategories;
 
-    @Pattern(regexp = "[a-z0-9_-]{1,64}")
+    @Pattern(regexp = com.smarttravel.backend.features.itinerary.domain.GenerationKey.REGEX)
     private String generationKey;
     @Size(max = 5)
     private List<@NotNull @Positive Long> requiredDestinationIds;
