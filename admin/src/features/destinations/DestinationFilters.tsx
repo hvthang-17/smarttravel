@@ -16,6 +16,7 @@ interface Props {
   isFiltered: boolean;
   onResetFilters: () => void;
   onExportCsv: () => void;
+  exportDisabled: boolean;
 }
 
 export const DestinationFilters: React.FC<Props> = ({
@@ -31,6 +32,7 @@ export const DestinationFilters: React.FC<Props> = ({
   isFiltered,
   onResetFilters,
   onExportCsv,
+  exportDisabled,
 }) => {
   return (
     <div className="destination-filter-bar">
@@ -41,6 +43,8 @@ export const DestinationFilters: React.FC<Props> = ({
             <SearchIcon size={14} color="#64748b" />
           </span>
           <input
+            id="destination-search"
+            aria-keyshortcuts="Control+K Meta+K"
             type="text"
             placeholder={t("Tìm theo tên, địa chỉ, mô tả...")}
             aria-label={t("Tìm kiếm địa điểm")}
@@ -154,6 +158,7 @@ export const DestinationFilters: React.FC<Props> = ({
       <button
         type="button"
         onClick={onExportCsv}
+        disabled={exportDisabled}
         className="btn-action-touch"
         style={{
           padding: '7px 14px',

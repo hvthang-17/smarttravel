@@ -1,4 +1,5 @@
 import { t } from '../../../core/language';
+import { useDialogFocus } from '../../../components/useDialogFocus';
 import React, { useEffect } from 'react';
 import { AlertTriangleIcon, TrashIcon, XIcon } from '../../../components/Icons';
 
@@ -31,6 +32,7 @@ export const DeleteConfirmModal: React.FC<Props> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, loading, onClose]);
 
+  const dialogRef = useDialogFocus(isOpen);
   if (!isOpen) return null;
 
   const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -44,6 +46,8 @@ export const DeleteConfirmModal: React.FC<Props> = ({
       className="destination-modal-backdrop"
       onClick={handleBackdropClick}
       role="dialog"
+      ref={dialogRef}
+      tabIndex={-1}
       aria-modal="true"
       aria-labelledby="delete-confirm-title"
     >
@@ -95,6 +99,7 @@ export const DeleteConfirmModal: React.FC<Props> = ({
             onClick={onClose}
             disabled={loading}
             className="destination-btn-cancel"
+            data-dialog-initial-focus
           >{t("Hủy")} </button>
           <button
             type="button"

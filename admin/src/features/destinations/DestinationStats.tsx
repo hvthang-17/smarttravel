@@ -60,7 +60,7 @@ export const DestinationStats: React.FC<Props> = ({
         <div>
           <div className="destination-stat-value" style={{ color: '#b45309' }}>
             {averageRating?.toFixed(1) ?? t('Chưa có')}
-            <span style={{ fontSize: '13px', fontWeight: 500, color: '#92400e', marginLeft: '4px' }}>/ 5.0</span>
+            {averageRating != null && <span style={{ fontSize: '13px', fontWeight: 500, color: '#92400e', marginLeft: '4px' }}>/ 5.0</span>}
           </div>
           <div className="destination-stat-label">{t("Đánh giá trung bình")}</div>
         </div>

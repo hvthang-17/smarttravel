@@ -1,3 +1,6 @@
+import { CatalogConflictPanel } from '../../../components/CatalogConflictPanel';
+import { CatalogConflictError } from '../../../core/catalogConflict';
+import { fetchDestinationById } from '../../../core/api';
 import { t } from '../../../core/language';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import type { Destination } from '../../../types/destination';
@@ -22,6 +25,8 @@ export const DestinationFormModal: React.FC<Props> = ({ isOpen, mode, destinatio
     && (category.status === 'ACTIVE' || (mode === 'edit' && category.id === destination?.categoryId))), [categoriesList, mode, destination?.categoryId]);
   const [draft, setDraft] = useState(() => initialDraft(null, categories));
   const [days, setDays] = useState(() => scheduleDraft());
+  const [editVersion, setEditVersion] = useState<number | undefined>();
+  const [conflict, setConflict] = useState(false);
   const [loading, setLoading] = useState(false);
   const [uploadingImages, setUploadingImages] = useState(false);
   const busy = loading || uploadingImages;
@@ -44,6 +49,7 @@ export const DestinationFormModal: React.FC<Props> = ({ isOpen, mode, destinatio
     const nextDraft = initialDraft(current, categories);
     const nextDays = scheduleDraft(current?.openingSchedule);
     baseline.current = JSON.stringify({ draft: nextDraft, days: nextDays });
+    setEditVersion(current?.version); setConflict(false);
     setDraft(nextDraft);
     setDays(nextDays);
     setError(null); setHasCoordError(false);
@@ -94,11 +100,12 @@ export const DestinationFormModal: React.FC<Props> = ({ isOpen, mode, destinatio
     try {
       const payload = buildDestinationPayload(draft, days, categories, mode === 'edit' ? destination?.categoryId : undefined);
       setHasCoordError(false); setLoading(true); setError(null);
-      await onSubmit(payload);
+      await onSubmit(mode === 'edit' ? { ...payload, version: editVersion } : payload);
       onClose();
     } catch (failure: unknown) {
       const message = failure instanceof Error ? failure.message : t('Lỗi khi lưu địa điểm');
-      setError(message);
+      setConflict(failure instanceof CatalogConflictError);
+      setError(t(message));
       setHasCoordError(/tọa độ|Vĩ độ|Kinh độ/.test(message));
     } finally { setLoading(false); }
   };
@@ -119,17 +126,33 @@ export const DestinationFormModal: React.FC<Props> = ({ isOpen, mode, destinatio
             {categories.find(category => category.id === destination?.categoryId)?.status === 'INACTIVE' && (
               <p className="destination-field-help">{t("Danh mục hiện tại đang ẩn. Các sửa đổi vẫn được giữ; cần hiện lại danh mục trước khi khôi phục địa điểm.")}</p>
             )}
+              {conflict && destination?.id && <CatalogConflictPanel
+                load={() => fetchDestinationById(destination.id!)}
+                describe={value => ({ 'Tên địa điểm': value.name, 'Mô tả': value.description ?? '',
+                  'Lý do chọn làm điểm tiêu biểu': value.featuredReason ?? '', 'Địa chỉ': value.address ?? '',
+                  'Tọa độ': `${value.latitude}, ${value.longitude}`, 'Trạng thái': value.status ?? '' })}
+                replace={value => {
+                  const nextDraft = initialDraft(value, categories); const nextDays = scheduleDraft(value.openingSchedule);
+                  baseline.current = JSON.stringify({ draft: nextDraft, days: nextDays });
+                  setDraft(nextDraft); setDays(nextDays); setEditVersion(value.version); setConflict(false); setError(null);
+                }} />}
             {error && <div ref={errorRef} role="alert" tabIndex={-1} className="destination-form-error"><AlertTriangleIcon size={16} /><span>{error}</span></div>}
             {!categories.length && <p role="status">{t("Chưa có danh mục hoạt động. Hãy tạo hoặc bật danh mục trước khi thêm địa điểm.")}</p>}
             <div className="destination-form-grid">
               <div className="destination-form-col">
-                <DestinationBasicInfoSection name={draft.name} nameEn={draft.nameEn} category={draft.category} status={draft.status}
+                <DestinationBasicInfoSection featuredReason={draft.featuredReason} onChangeFeaturedReason={field('featuredReason')} name={draft.name} nameEn={draft.nameEn} category={draft.category} status={draft.status}
                   description={draft.description} descriptionEn={draft.descriptionEn} categoriesList={categories}
                   onChangeName={field('name')} onChangeNameEn={field('nameEn')} onChangeCategory={handleCategorySelect}
                   onChangeStatus={field('status')} onChangeDescription={field('description')} onChangeDescriptionEn={field('descriptionEn')}
                   disabled={loading} hasNameError={!draft.name.trim() && !!error} />
-                <DestinationImageGallery mainImage={draft.imageUrl} subImages={draft.subImages} disabled={loading} onUploadingChange={setUploadingImages}
-                  onChange={(imageUrl, subImages) => setDraft(current => ({ ...current, imageUrl, subImages }))} />
+                {draft.subImages === null && (
+                  <p className="destination-field-help">{t('Không đọc được ảnh phụ đã lưu. Thêm ảnh phụ mới để thay thế.')}</p>
+                )}
+                <DestinationImageGallery mainImage={draft.imageUrl} subImages={draft.subImages ?? []} disabled={loading} onUploadingChange={setUploadingImages}
+                  onChange={(imageUrl, subImages) => setDraft(current => ({
+                    ...current, imageUrl,
+                    subImages: current.subImages === null && subImages.length === 0 ? null : subImages,
+                  }))} />
                 <DestinationStarRating rating={draft.rating} reviewCount={draft.reviewCount}
                   onChangeRating={field('rating')} onChangeReviewCount={field('reviewCount')} disabled={loading} />
               </div>

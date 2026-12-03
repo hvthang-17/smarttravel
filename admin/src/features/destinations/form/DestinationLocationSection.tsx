@@ -9,6 +9,7 @@ import {
   AlertTriangleIcon,
 } from '../../../components/Icons';
 import { parseCoordinatesFromInput, geocodeAddressOsm } from '../destinationUtils';
+import type { GeocodeResult } from '../destinationUtils';
 
 interface Props {
   address: string;
@@ -45,6 +46,8 @@ export const DestinationLocationSection: React.FC<Props> = ({
     type: 'success' | 'error' | 'info';
   } | null>(null);
   const [isGeocoding, setIsGeocoding] = useState(false);
+  const [proposal, setProposal] = useState<{ input: string; location: GeocodeResult } | null>(null);
+  const geocodeInput = JSON.stringify([address, destinationName, latitude, longitude, osmId]);
 
   const parsedLat = parseFloat(latitude);
   const parsedLng = parseFloat(longitude);
@@ -69,7 +72,7 @@ export const DestinationLocationSection: React.FC<Props> = ({
       onChangeLatitude(result.latitude);
       onChangeLongitude(result.longitude);
       setCoordFeedback({
-        message: `Đã nhận diện tọa độ: ${result.latitude}, ${result.longitude}`,
+        message: t('Đã nhận diện tọa độ: {coordinates}', { coordinates: `${result.latitude}, ${result.longitude}` }),
         type: 'success',
       });
     } else if (value.includes('http') || value.includes('maps') || value.includes(',') || value.includes('!')) {
@@ -93,27 +96,20 @@ export const DestinationLocationSection: React.FC<Props> = ({
 
     setIsGeocoding(true);
     setCoordFeedback(null);
+    setProposal(null);
     try {
       const res = await geocodeAddressOsm(query);
       if (res) {
-        onChangeLatitude(res.latitude);
-        onChangeLongitude(res.longitude);
-        if (res.osmId && !osmId) {
-          onChangeOsmId(res.osmId);
-        }
-        setCoordFeedback({
-          message: `Đã định vị thành công: ${res.latitude}, ${res.longitude}`,
-          type: 'success',
-        });
+        setProposal({ input: geocodeInput, location: res });
       } else {
         setCoordFeedback({
-          message: `Không tìm thấy vị trí khớp với "${query}". Bạn có thể dán trực tiếp link Google Maps vào ô bên dưới.`,
+          message: t('Không tìm thấy vị trí khớp với “{query}”. Hãy dán liên kết Google Maps đầy đủ.', { query }),
           type: 'error',
         });
       }
-    } catch (err: unknown) {
+    } catch {
       setCoordFeedback({
-        message: err instanceof Error ? err.message : t('Lỗi kết nối tra cứu tọa độ trực tuyến.'),
+        message: t('Không kết nối được dịch vụ tra tọa độ. Hãy thử lại.'),
         type: 'error',
       });
     } finally {
@@ -170,6 +166,22 @@ export const DestinationLocationSection: React.FC<Props> = ({
           )}
         </div>
       </div>
+
+      {proposal && <div className="destination-coord-helper-box">
+        {proposal.input === geocodeInput ? <>
+          <p role="status">{t('Vị trí đề xuất')}: {proposal.location.displayName &&
+            <>{proposal.location.displayName}<br /></>}
+            {proposal.location.latitude}, {proposal.location.longitude}
+          </p>
+          <button type="button" className="btn-secondary" disabled={disabled} onClick={() => {
+            onChangeLatitude(proposal.location.latitude);
+            onChangeLongitude(proposal.location.longitude);
+            if (proposal.location.osmId && !osmId) onChangeOsmId(proposal.location.osmId);
+            setProposal(null);
+          }}>{t('Dùng tọa độ này')}</button>
+        </> : <p role="status">{t('Thông tin vị trí đã thay đổi. Hãy tra cứu lại.')}</p>}
+        <button type="button" className="btn-secondary" onClick={() => setProposal(null)}>{t('Bỏ đề xuất')}</button>
+      </div>}
 
       {/* Quick Coordinates Assistant Box */}
       <div className="destination-coord-helper-box">

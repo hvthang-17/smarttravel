@@ -14,6 +14,8 @@ export interface ApiResponse<T> {
 
 export interface Destination {
   id?: number;
+  version?: number;
+  featuredReason?: string | null;
   name: string;
   nameEn?: string | null;
   descriptionEn?: string | null;
@@ -34,7 +36,7 @@ export interface Destination {
   phone?: string | null;
   website?: string | null;
   imageUrl?: string | null;
-  subImages?: string[];
+  subImages?: string[] | null;
   rating?: number | null;
   reviewCount?: number | null;
   osmId?: string | null;

@@ -91,3 +91,20 @@ test('shared contract preserves canonical NULL, schedule, zero coordinates and i
   assert.ok(!destinationCsvRow(point).includes('4.5'));
   assert.deepEqual(serializeSchedule(scheduleDraft(point.openingSchedule)), point.openingSchedule);
 });
+
+
+test('featured reason round trips, trims, clears and validates length', () => {
+  assert.equal(payload({ featuredReason: '  Điểm đặc trưng  ' }).featuredReason, 'Điểm đặc trưng');
+  assert.equal(payload({ featuredReason: '   ' }).featuredReason, null);
+  assert.throws(() => payload({ featuredReason: 'a'.repeat(241) }), /240/);
+  assert.equal(initialDraft({ categoryId: 1, featuredReason: 'Biên tập' }, categories).featuredReason, 'Biên tập');
+});
+
+test('editing other fields preserves an unreadable gallery until it is replaced', () => {
+  const original = { id: 4, name: 'Quán ăn', categoryId: 1, latitude: 16.05, longitude: 108.2, subImages: null, status: 'ACTIVE' };
+  const edited = initialDraft(original, categories);
+  const unchanged = buildDestinationPayload({ ...edited, name: 'Tên mới' }, scheduleDraft(), categories);
+  assert.equal(Object.hasOwn(unchanged, 'subImages'), false);
+  const replacement = buildDestinationPayload({ ...edited, subImages: ['https://example.test/new.jpg'] }, scheduleDraft(), categories);
+  assert.deepEqual(replacement.subImages, ['https://example.test/new.jpg']);
+});
