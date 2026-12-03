@@ -1,9 +1,9 @@
 package com.smarttravel.backend.features.destination.service;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import com.smarttravel.backend.features.destination.mapper.DestinationMapper;
 import com.smarttravel.backend.common.ResourceNotFoundException;
 import com.smarttravel.backend.common.CurrentUser;
+import com.smarttravel.backend.common.CatalogVersion;
 import org.springframework.security.access.AccessDeniedException;
 import com.smarttravel.backend.features.category.domain.Category;
 import com.smarttravel.backend.features.category.repository.CategoryRepository;
@@ -16,9 +16,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
-import java.util.Collections;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 public class DestinationService {
@@ -26,75 +24,19 @@ public class DestinationService {
     private final DestinationRatings ratings;
     private final DestinationRepository destinationRepository;
     private final CategoryRepository categoryRepository;
-    private final ObjectMapper objectMapper;
+    private final DestinationMapper mapper;
     private final com.smarttravel.backend.features.audit.service.AuditService audit;
 
     public DestinationService(
             DestinationRepository destinationRepository,
             CategoryRepository categoryRepository,
-            ObjectMapper objectMapper, DestinationRatings ratings,
+            DestinationMapper mapper, DestinationRatings ratings,
             com.smarttravel.backend.features.audit.service.AuditService audit) {
         this.audit = audit;
         this.ratings = ratings;
         this.destinationRepository = destinationRepository;
         this.categoryRepository = categoryRepository;
-        this.objectMapper = objectMapper;
-    }
-
-    @Transactional(readOnly = true)
-    public List<DestinationDto> getDestinations(String category) {
-        return getDestinations(category, null, "ACTIVE", null);
-    }
-
-    @Transactional(readOnly = true)
-    public List<DestinationDto> getDestinations(String category, String status, String search) {
-        return getDestinations(category, null, status, search);
-    }
-
-    @Transactional(readOnly = true)
-    public List<DestinationDto> getDestinations(String category, Long categoryId, String status, String search) {
-        if (categoryId != null && categoryId <= 0) throw new IllegalArgumentException("categoryId phải dương");
-        if (category != null && !category.isBlank() && !List.of("ALL", "Tất cả").contains(category)) CatalogPolicy.requireCode(category);
-        if (!CurrentUser.isAdmin() && status != null && !status.isBlank() && !"ACTIVE".equalsIgnoreCase(status.trim())) {
-            throw new AccessDeniedException("Chỉ quản trị viên được xem địa điểm ẩn");
-        }
-        List<Destination> destinations;
-        boolean isAllStatus = status != null && status.equalsIgnoreCase("ALL");
-        String effectiveStatus = (status != null && !status.trim().isEmpty()) ? status.trim() : "ACTIVE";
-
-        if (categoryId != null && categoryId > 0) {
-            if (isAllStatus) {
-                destinations = destinationRepository.findByCategoryId(categoryId);
-            } else {
-                destinations = destinationRepository.findByCategoryIdAndStatus(categoryId, effectiveStatus);
-            }
-        } else if (category != null && !category.trim().isEmpty() && !category.equalsIgnoreCase("Tất cả")) {
-            if (isAllStatus) {
-                destinations = destinationRepository.findByCategory(category.trim());
-            } else {
-                destinations = destinationRepository.findByCategoryAndStatus(category.trim(), effectiveStatus);
-            }
-        } else {
-            if (isAllStatus) {
-                destinations = destinationRepository.findAll();
-            } else {
-                destinations = destinationRepository.findByStatus(effectiveStatus);
-            }
-        }
-
-        if (search != null && !search.trim().isEmpty()) {
-            String query = search.trim().toLowerCase();
-            destinations = destinations.stream()
-                    .filter(d -> (d.getName() != null && d.getName().toLowerCase().contains(query))
-                            || (d.getAddress() != null && d.getAddress().toLowerCase().contains(query))
-                            || (d.getDescription() != null && d.getDescription().toLowerCase().contains(query)))
-                    .collect(Collectors.toList());
-        }
-
-        return ratings.enrich(destinations.stream()
-                .filter(d -> CurrentUser.isAdmin() || ("ACTIVE".equals(d.getStatus())
-                        && CatalogPolicy.available(d.getCategory())))
-                .map(this::toDto).collect(Collectors.toList()));
+        this.mapper = mapper;
     }
 
     @Transactional(readOnly = true)
@@ -105,7 +47,7 @@ public class DestinationService {
                 || !CatalogPolicy.available(destination.getCategory()))) {
             throw new ResourceNotFoundException("Destination", "id", id);
         }
-        return ratings.enrich(List.of(toDto(destination))).getFirst();
+        return ratings.enrich(List.of(mapper.toDto(destination))).getFirst();
     }
 
     @Transactional
@@ -114,16 +56,17 @@ public class DestinationService {
         Destination destination = toEntity(dto);
         destination.setCreatedAt(Instant.now());
         destination.setUpdatedAt(Instant.now());
-        Destination saved = destinationRepository.save(destination);
+        Destination saved = destinationRepository.saveAndFlush(destination);
         audit.record("DESTINATION", saved.getId(), "CREATE", java.util.Map.of("categoryId", saved.getCategory().getId(), "status", saved.getStatus()));
-        return toDto(saved);
+        return mapper.toDto(saved);
     }
 
     @Transactional
     public DestinationDto updateDestination(Long id, DestinationDto dto) {
-        Destination existing = destinationRepository.findById(id)
+        Destination existing = destinationRepository.lockForUpdate(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Destination", "id", id));
 
+        CatalogVersion.require(dto.getVersion(), existing.getVersion());
         validatePrices(dto);
         Category category = resolveCategory(dto, existing.getCategory());
         if (category != null) {
@@ -142,7 +85,7 @@ public class DestinationService {
         if (dto.hasField("website")) existing.setWebsite(dto.getWebsite());
         if (dto.hasField("imageUrl")) existing.setImageUrl(dto.getImageUrl());
         if (dto.hasField("subImages")) {
-            existing.setSubImages(serializeSubImages(dto.getSubImages()));
+            existing.setSubImages(mapper.serializeSubImages(dto.getSubImages()));
         }
         if (dto.hasField("rating")) {
             existing.setRating(dto.getRating());
@@ -166,59 +109,21 @@ public class DestinationService {
         }
         existing.setUpdatedAt(Instant.now());
 
-        Destination saved = destinationRepository.save(existing);
+        Destination saved = destinationRepository.saveAndFlush(existing);
         audit.record("DESTINATION", saved.getId(), "UPDATE", java.util.Map.of("fields", dto.suppliedFields(), "status", saved.getStatus(), "categoryId", saved.getCategory().getId()));
-        return ratings.enrich(List.of(toDto(saved))).getFirst();
+        return ratings.enrich(List.of(mapper.toDto(saved))).getFirst();
     }
 
     @Transactional
     public void deleteDestination(Long id) {
-        Destination existing = destinationRepository.findById(id)
+        Destination existing = destinationRepository.lockForUpdate(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Destination", "id", id));
         existing.setStatus("INACTIVE");
-        destinationRepository.save(existing);
+        destinationRepository.saveAndFlush(existing);
         audit.record("DESTINATION", existing.getId(), "ARCHIVE", java.util.Map.of("status", "INACTIVE"));
     }
 
-    public DestinationDto toDto(Destination entity) {
-        DestinationDto dto = new DestinationDto();
-        dto.setId(entity.getId());
-        dto.setName(entity.getName());
-        dto.setNameEn(entity.getNameEn());
-        dto.setFeaturedReason(entity.getFeaturedReason());
-        dto.setDescriptionEn(entity.getDescriptionEn());
-        dto.setVisitDurationMinutes(entity.getVisitDurationMinutes());
-        if (entity.getCategory() != null) {
-            dto.setSuggestedVisitDurationMinutes(entity.suggestedVisitDurationMinutes());
-        }
-        if (entity.getCategory() != null) {
-            dto.setCategoryId(entity.getCategory().getId());
-            dto.setCategory(entity.getCategory().getName());
-            dto.setCategoryCode(entity.getCategory().getCode());
-            dto.setCategoryNameEn(entity.getCategory().getNameEn());
-            dto.setCategoryIcon(entity.getCategory().getIcon());
-            dto.setCategoryColor(entity.getCategory().getColorHex());
-        }
-        dto.setDescription(entity.getDescription());
-        dto.setAddress(entity.getAddress());
-        dto.setOpeningHours(OpeningHours.display(entity.getOpeningHours()));
-        dto.setOpeningSchedule(OpeningHours.tree(entity.getOpeningHours()));
-        dto.setPhone(entity.getPhone());
-        dto.setWebsite(entity.getWebsite());
-        dto.setImageUrl(entity.getImageUrl());
-        dto.setSubImages(parseSubImages(entity.getSubImages()));
-        dto.setRating(entity.getRating());
-        dto.setReviewCount(entity.getReviewCount());
-        dto.setOsmId(entity.getOsmId());
-        dto.setLatitude(entity.getLatitude());
-        dto.setLongitude(entity.getLongitude());
-        dto.setPriceMinVnd(entity.getPriceMinVnd());
-        dto.setPriceMaxVnd(entity.getPriceMaxVnd());
-        dto.setStatus(entity.getStatus());
-        return dto;
-    }
-
-    public Destination toEntity(DestinationDto dto) {
+    private Destination toEntity(DestinationDto dto) {
         Destination entity = new Destination();
         entity.setName(dto.getName());
         entity.setNameEn(dto.getNameEn());
@@ -238,7 +143,7 @@ public class DestinationService {
         entity.setPhone(dto.getPhone());
         entity.setWebsite(dto.getWebsite());
         entity.setImageUrl(dto.getImageUrl());
-        entity.setSubImages(serializeSubImages(dto.getSubImages()));
+        entity.setSubImages(mapper.serializeSubImages(dto.getSubImages()));
         if (dto.getRating() != null) {
             entity.setRating(dto.getRating());
         }
@@ -298,25 +203,4 @@ public class DestinationService {
         }
     }
 
-    private List<String> parseSubImages(String json) {
-        if (json == null || json.trim().isEmpty()) {
-            return Collections.emptyList();
-        }
-        try {
-            return objectMapper.readValue(json, new TypeReference<List<String>>() {});
-        } catch (Exception e) {
-            return Collections.emptyList();
-        }
-    }
-
-    private String serializeSubImages(List<String> list) {
-        if (list == null || list.isEmpty()) {
-            return null;
-        }
-        try {
-            return objectMapper.writeValueAsString(list);
-        } catch (Exception e) {
-            return null;
-        }
-    }
 }

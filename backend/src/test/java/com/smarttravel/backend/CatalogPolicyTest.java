@@ -41,7 +41,7 @@ class CatalogPolicyTest {
 
     @Test void categoryCreationUsesExactCodeAndRejectsDuplicateInsteadOfAppendingSuffix() {
         var categories = mock(CategoryRepository.class); var audit = mock(AuditService.class);
-        when(categories.save(any(Category.class))).thenAnswer(call -> { Category c = call.getArgument(0); ReflectionTestUtils.setField(c, "id", 91L); return c; });
+        when(categories.saveAndFlush(any(Category.class))).thenAnswer(call -> { Category c = call.getArgument(0); ReflectionTestUtils.setField(c, "id", 91L); return c; });
         var service = new CategoryService(categories, mock(DestinationRepository.class), audit);
         var input = new CreateCategoryRequest(); input.setName("Ẩm thực"); input.setCode("FOOD");
         assertEquals("FOOD", service.createCategory(input).getCode());
@@ -49,7 +49,7 @@ class CatalogPolicyTest {
         when(categories.existsByCode("FOOD")).thenReturn(true);
         assertThrows(com.smarttravel.backend.common.ResourceConflictException.class, () -> service.createCategory(input));
         input.setCode("HOTEL"); assertThrows(IllegalArgumentException.class, () -> service.createCategory(input));
-        verify(categories, times(1)).save(any());
+        verify(categories, times(1)).saveAndFlush(any());
     }
 
     @Test void catalogImagesAndPreferencesRejectInvalidOrHiddenInputs() {

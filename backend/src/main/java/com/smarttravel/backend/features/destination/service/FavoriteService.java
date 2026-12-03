@@ -1,5 +1,6 @@
 package com.smarttravel.backend.features.destination.service;
 
+import com.smarttravel.backend.features.destination.mapper.DestinationMapper;
 import com.smarttravel.backend.common.*;
 import com.smarttravel.backend.features.auth.domain.User;
 import com.smarttravel.backend.features.auth.repository.UserRepository;
@@ -16,11 +17,11 @@ public class FavoriteService {
     private final UserRepository users;
     private final FavoriteRepository favorites;
     private final DestinationRepository destinations;
-    private final DestinationService mapper;
+    private final DestinationMapper mapper;
     private final DestinationRatings ratings;
 
     public FavoriteService(UserRepository users, FavoriteRepository favorites, DestinationRepository destinations,
-                           DestinationService mapper, DestinationRatings ratings) {
+                           DestinationMapper mapper, DestinationRatings ratings) {
         this.users = users;
         this.favorites = favorites;
         this.destinations = destinations;
