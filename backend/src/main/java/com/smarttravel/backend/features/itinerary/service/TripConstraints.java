@@ -52,8 +52,19 @@ class TripConstraints {
 
     List<ItineraryResponseDto.ConstraintDto> read(Long itineraryId) {
         return constraints.findByItineraryIdOrderByConstraintTypeAscDestinationIdAsc(itineraryId).stream()
-                .map(row -> new ItineraryResponseDto.ConstraintDto(row.getDestinationId(), row.getConstraintType(), row.getDestinationSnapshot()))
+                .map(TripConstraints::toDto)
                 .toList();
+    }
+
+    Map<Long, List<ItineraryResponseDto.ConstraintDto>> readAll(List<Long> ids) {
+        if (ids.isEmpty()) return Map.of();
+        return constraints.findByItineraryIdInOrderByConstraintTypeAscDestinationIdAsc(ids).stream()
+                .collect(Collectors.groupingBy(ItineraryConstraint::getItineraryId,
+                        Collectors.mapping(TripConstraints::toDto, Collectors.toList())));
+    }
+
+    private static ItineraryResponseDto.ConstraintDto toDto(ItineraryConstraint row) {
+        return new ItineraryResponseDto.ConstraintDto(row.getDestinationId(), row.getConstraintType(), row.getDestinationSnapshot());
     }
 
     void verifyActivities(Itinerary trip, Set<Long> previousActivities) {

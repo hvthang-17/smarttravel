@@ -32,13 +32,14 @@ public class CategoryService {
         this.audit = audit;
     }
 
+    @Transactional(readOnly = true)
     public List<CategoryResponseDto> getAllCategories(String search, String status) {
         if (!CurrentUser.isAdmin() && status != null && !status.isBlank() && !"ACTIVE".equalsIgnoreCase(status.trim())) {
             throw new AccessDeniedException("Chỉ quản trị viên được xem danh mục ẩn");
         }
         List<Category> all = categoryRepository.findAllByOrderByDisplayOrderAsc();
 
-        return all.stream()
+        var filtered = all.stream()
                 .filter(c -> CurrentUser.isAdmin() || CatalogPolicy.inScope(c))
                 .filter(c -> CurrentUser.isAdmin() || "ACTIVE".equals(c.getStatus()))
                 .filter(c -> {
@@ -54,10 +55,15 @@ public class CategoryService {
                     }
                     return true;
                 })
-                .map(this::toDto)
-                .collect(Collectors.toList());
+                .toList();
+        if (filtered.isEmpty()) return List.of();
+        var counts = destinationRepository.countForCategories(filtered.stream().map(Category::getId).toList())
+                .stream().collect(Collectors.toMap(DestinationRepository.CategoryCount::getCategoryId,
+                        DestinationRepository.CategoryCount::getTotal));
+        return filtered.stream().map(category -> toDto(category, counts.getOrDefault(category.getId(), 0L))).toList();
     }
 
+    @Transactional(readOnly = true)
     public CategoryResponseDto getCategoryById(Long id) {
         Category c = categoryRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Category", "id", id));
@@ -97,20 +103,21 @@ public class CategoryService {
                 request.getStatus() != null && !request.getStatus().isBlank() ? request.getStatus().trim().toUpperCase() : "ACTIVE"
         );
 
-        Category saved = categoryRepository.save(category);
+        Category saved = categoryRepository.saveAndFlush(category);
         audit.record("CATEGORY", saved.getId(), "CREATE", java.util.Map.of("status", saved.getStatus()));
         return toDto(saved);
     }
 
     @Transactional
     public CategoryResponseDto updateCategory(Long id, UpdateCategoryRequest request) {
-        Category c = categoryRepository.findById(id)
+        Category c = categoryRepository.lockForUpdate(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Category", "id", id));
 
         CatalogPolicy.requireCode(c.getCode());
         if (request.hasField("code") && !java.util.Objects.equals(request.getCode(), c.getCode())) {
             throw new IllegalArgumentException("Mã danh mục đã được sử dụng trong hồ sơ và snapshot, không thể thay đổi");
         }
+        com.smarttravel.backend.common.CatalogVersion.require(request.getVersion(), c.getVersion());
         c.setName(request.getName().trim());
         if (request.hasField("nameEn")) c.setNameEn(nullableText(request.getNameEn()));
         if (request.hasField("description")) c.setDescription(nullableText(request.getDescription()));
@@ -120,45 +127,42 @@ public class CategoryService {
         if (request.getDisplayOrder() != null) c.setDisplayOrder(request.getDisplayOrder());
         if (request.getStatus() != null && !request.getStatus().isBlank()) c.setStatus(request.getStatus().trim().toUpperCase());
 
-        Category saved = categoryRepository.save(c);
+        Category saved = categoryRepository.saveAndFlush(c);
         audit.record("CATEGORY", saved.getId(), "UPDATE", java.util.Map.of("status", saved.getStatus()));
         return toDto(saved);
     }
 
     @Transactional
-    public CategoryResponseDto toggleStatus(Long id) {
-        Category c = categoryRepository.findById(id)
+    public CategoryResponseDto toggleStatus(Long id, com.smarttravel.backend.common.CatalogStatusRequest request) {
+        Category c = categoryRepository.lockForUpdate(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Category", "id", id));
 
-        String nextStatus = "ACTIVE".equalsIgnoreCase(c.getStatus()) ? "INACTIVE" : "ACTIVE";
+        String nextStatus = request.status();
         if ("ACTIVE".equals(nextStatus)) CatalogPolicy.requireCode(c.getCode());
         c.setStatus(nextStatus);
-        Category saved = categoryRepository.save(c);
+        Category saved = categoryRepository.saveAndFlush(c);
         audit.record("CATEGORY", saved.getId(), "STATUS", java.util.Map.of("status", saved.getStatus()));
         return toDto(saved);
     }
 
     @Transactional
     public void deleteCategory(Long id) {
-        Category c = categoryRepository.findById(id)
+        Category c = categoryRepository.lockForUpdate(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Category", "id", id));
 
         c.setStatus("INACTIVE");
-        categoryRepository.save(c);
+        categoryRepository.saveAndFlush(c);
         audit.record("CATEGORY", c.getId(), "ARCHIVE", java.util.Map.of("status", "INACTIVE"));
     }
 
     private static String nullableText(String value) { return value == null || value.isBlank() ? null : value.trim(); }
 
     private CategoryResponseDto toDto(Category c) {
-        int count = 0;
-        try {
-            count = (int) destinationRepository.countByCategoryId(c.getId());
-        } catch (Exception ignored) {
-            count = 0;
-        }
+        return toDto(c, destinationRepository.countByCategoryId(c.getId()));
+    }
 
-        return new CategoryResponseDto(
+    private CategoryResponseDto toDto(Category c, long count) {
+        var dto = new CategoryResponseDto(
                 c.getId(),
                 c.getCode(),
                 c.getSlug(),
@@ -170,10 +174,12 @@ public class CategoryService {
                 c.getColorHex(),
                 c.getDisplayOrder(),
                 c.getStatus(),
-                count,
+                Math.toIntExact(count),
                 c.getCreatedAt(),
                 c.getUpdatedAt()
         );
+        dto.setVersion(c.getVersion());
+        return dto;
     }
 
     private static final Pattern NONLATIN = Pattern.compile("[^\\w-]");

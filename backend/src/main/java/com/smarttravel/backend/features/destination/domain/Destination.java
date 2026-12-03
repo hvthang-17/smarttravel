@@ -15,6 +15,12 @@ public class Destination {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Version
+    @Column(nullable = false)
+    private Long version = 0L;
+
+    public Long getVersion() { return version; }
+
     @Column(nullable = false, length = 180)
     private String name;
 

@@ -38,10 +38,8 @@ public class DestinationReviews {
     @Transactional(readOnly = true)
     public Page<PublicReview> list(long destinationId, int page, int size) {
         requireAvailable(destinationId, false);
-        var result = reviews.findByDestinationIdAndStatusOrderByCreatedAtDescIdDesc(
-                destinationId, "PUBLISHED", pageRequest(page, size));
-        return new Page<>(result.getContent().stream().map(r -> new PublicReview(
-                r.getId(), r.getRating(), r.getComment(), r.getCreatedAt(), r.getUpdatedAt())).toList(), result.hasNext());
+        var result = reviews.publishedPage(destinationId, pageRequest(page, size));
+        return new Page<>(result.getContent(), result.hasNext());
     }
 
     @Transactional(readOnly = true)

@@ -21,6 +21,12 @@ final class ItineraryEditor {
 
     static Set<Long> apply(Itinerary itinerary, UpdateActivitiesRequest request,
                            DestinationRepository destinations, Runnable flush) {
+        return apply(itinerary, request, destinations::lockForPublicSelection, flush);
+    }
+
+    static Set<Long> apply(Itinerary itinerary, UpdateActivitiesRequest request,
+                           java.util.function.Function<Long, Optional<com.smarttravel.backend.features.destination.domain.Destination>> destinations,
+                           Runnable flush) {
         if (request.getVersion() == null) throw new IllegalArgumentException("Thiếu version lịch trình");
         if (!request.getVersion().equals(itinerary.getVersion())) {
             throw new ObjectOptimisticLockingFailureException(Itinerary.class, itinerary.getId());
@@ -43,7 +49,8 @@ final class ItineraryEditor {
     }
 
     private static void applyDay(ItineraryDay day, UpdateActivitiesRequest.DayUpdateDto update,
-                                 DestinationRepository destinations, Runnable flush) {
+                                 java.util.function.Function<Long, Optional<com.smarttravel.backend.features.destination.domain.Destination>> destinations,
+                                 Runnable flush) {
         var old = new HashMap<Long, ItineraryItem>();
         var occupied = new HashSet<Integer>();
         for (var item : day.getItems()) {
@@ -84,12 +91,12 @@ final class ItineraryEditor {
     }
 
     private static void applyItem(ItineraryItem item, UpdateActivitiesRequest.ItemUpdateDto input,
-                                  DestinationRepository destinations) {
+                                  java.util.function.Function<Long, Optional<com.smarttravel.backend.features.destination.domain.Destination>> destinations) {
         var previous = item.getDestination() == null ? null : item.getDestination().getId();
         boolean replace = item.getId() == null || (input.hasDestination() && !Objects.equals(previous, input.getDestinationId()));
         if (replace) {
             if (input.getDestinationId() == null) throw new IllegalArgumentException("Hoạt động mới hoặc thay thế cần địa điểm");
-            var destination = destinations.lockForPublicSelection(input.getDestinationId())
+            var destination = destinations.apply(input.getDestinationId())
                     .filter(d -> "ACTIVE".equals(d.getStatus()) && CatalogPolicy.available(d.getCategory()))
                     .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy địa điểm khả dụng"));
             ItineraryCalculation.snapshot(item, destination);

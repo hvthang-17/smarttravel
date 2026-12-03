@@ -10,6 +10,11 @@ import java.math.BigDecimal;
 import java.util.List;
 
 public class DestinationDto {
+    @jakarta.validation.constraints.Min(0)
+    private Long version;
+    public Long getVersion() { return version; }
+    public void setVersion(Long value) { version = value; }
+
     @com.fasterxml.jackson.annotation.JsonIgnore
     private final java.util.Set<String> suppliedFields = new java.util.HashSet<>();
     @com.fasterxml.jackson.annotation.JsonIgnore
@@ -75,6 +80,8 @@ public class DestinationDto {
     private Integer reviewCount;
 
     @Size(max = 50, message = "OSM ID must not exceed 50 characters")
+    @jakarta.validation.constraints.Pattern(regexp = "seed/[a-z0-9]+(-[a-z0-9]+)*|(node|way|relation)/[1-9][0-9]*",
+            message = "OSM ID phải là seed/<slug>, node/<id>, way/<id> hoặc relation/<id>")
     private String osmId;
 
     @NotNull(message = "Latitude is required")

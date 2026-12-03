@@ -4,7 +4,6 @@ import com.smarttravel.backend.common.ApiResponse;
 import com.smarttravel.backend.features.destination.service.ReviewModerationService;
 import com.smarttravel.backend.features.destination.dto.ReviewDtos.*;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.*;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -12,7 +11,6 @@ import org.springframework.web.bind.annotation.*;
 public class ReviewModerationController {
     private final ReviewModerationService moderation;
     public ReviewModerationController(ReviewModerationService moderation) { this.moderation = moderation; }
-    public record StatusRequest(@NotNull @Pattern(regexp = "PUBLISHED|HIDDEN") String status) {}
     @GetMapping
     public ApiResponse<Page<ModerationReview>> list(@RequestParam(defaultValue = "ALL") String status,
             @RequestParam(required = false) Long destinationId,

@@ -1,5 +1,6 @@
 package com.smarttravel.backend.features.itinerary.service;
 
+import com.smarttravel.backend.features.itinerary.dto.ShareLink;
 import com.smarttravel.backend.common.ResourceConflictException;
 import com.smarttravel.backend.features.itinerary.domain.Itinerary;
 import com.smarttravel.backend.features.itinerary.dto.PublicItinerary;
@@ -11,7 +12,6 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.net.URI;
-import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.Comparator;
@@ -20,8 +20,6 @@ import java.util.stream.IntStream;
 
 @Service
 public class TripSharing {
-    public record Link(String state, String shareToken, String shareUrl, Instant expiresAt) {}
-
     private final ItineraryRepository trips;
     private final String base;
 
@@ -38,12 +36,12 @@ public class TripSharing {
     }
 
     @Transactional
-    public Link status(long id) {
+    public ShareLink status(long id) {
         return describe(TripManagement.lockOwned(trips, id), now());
     }
 
     @Transactional
-    public Link create(long id, boolean rotate) {
+    public ShareLink create(long id, boolean rotate) {
         var trip = TripManagement.lockOwned(trips, id);
         if (!"SAVED".equals(trip.getStatus())) throw new ResourceConflictException("Hãy lưu lịch trình trước khi chia sẻ");
         var now = now();
@@ -56,7 +54,7 @@ public class TripSharing {
     }
 
     @Transactional
-    public Link revoke(long id) {
+    public ShareLink revoke(long id) {
         var trip = TripManagement.lockOwned(trips, id);
         trip.setShareToken(null);
         trip.setShareExpiresAt(null);
@@ -91,10 +89,10 @@ public class TripSharing {
         return new PublicItinerary(trip.getTitle(), trip.getStartDate(), trip.getEndDate(), days);
     }
 
-    private Link describe(Itinerary trip, LocalDateTime now) {
-        if (trip.getShareToken() == null) return new Link("NONE", null, null, null);
-        if (!active(trip, now)) return new Link("EXPIRED", null, null, null);
-        return new Link("ACTIVE", trip.getShareToken(), base + "/itineraries/shared/" + trip.getShareToken(),
+    private ShareLink describe(Itinerary trip, LocalDateTime now) {
+        if (trip.getShareToken() == null) return new ShareLink("NONE", null, null, null);
+        if (!active(trip, now)) return new ShareLink("EXPIRED", null, null, null);
+        return new ShareLink("ACTIVE", trip.getShareToken(), base + "/itineraries/shared/" + trip.getShareToken(),
                 trip.getShareExpiresAt().toInstant(ZoneOffset.UTC));
     }
 

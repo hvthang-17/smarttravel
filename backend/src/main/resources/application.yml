@@ -12,7 +12,9 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate
-    open-in-view: true
+    open-in-view: false
+    properties:
+      hibernate.default_batch_fetch_size: 32
   flyway:
     enabled: true
 server:

@@ -57,7 +57,10 @@ class DestinationReviewsTest {
         var published = request(HttpMethod.GET, path + "?size=1", null, null, 200);
         assertTrue(published.path("hasNext").asBoolean());
         assertEquals(1, published.path("items").size());
-        assertFalse(published.path("items").get(0).has("userId"));
+        var publicReview = published.path("items").get(0);
+        assertEquals("Review tester", publicReview.path("authorName").asText());
+        assertFalse(publicReview.has("userId"));
+        assertFalse(publicReview.has("email"));
         assertRating(id, 13.0 / 3, 3);
         var updated = request(HttpMethod.PUT, path + "/mine", Map.of("rating", 2, "comment", "Updated"), first, 200);
         assertEquals(review.path("id"), updated.path("id"));

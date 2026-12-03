@@ -45,7 +45,7 @@ class CatalogAuditTest {
     private JsonNode call(HttpMethod method, String path, Object body, String token, int status) throws Exception {
         HttpHeaders headers = new HttpHeaders(); headers.setContentType(MediaType.APPLICATION_JSON);
         if (token != null) headers.setBearerAuth(token);
-        var result = http.exchange("/api/v1" + path, method, new HttpEntity<>(body, headers), String.class);
+        var result = http.exchange("/api/v1" + path, method, new HttpEntity<>(CatalogTestPayload.current(http, json, method, path, body, headers), headers), String.class);
         assertEquals(status, result.getStatusCode().value(), result.getBody());
         JsonNode envelope = json.readTree(result.getBody());
         assertEquals(status < 400, envelope.path("success").asBoolean());
@@ -168,6 +168,8 @@ class CatalogAuditTest {
         doAnswer(invocation -> { invocation.callRealMethod(); throw new IllegalStateException("audit unavailable after flush"); })
                 .when(target).record(anyString(), anyLong(), anyString(), anyMap());
         call(HttpMethod.PUT, "/destinations/" + id, Map.of("name", "Should rollback", "latitude", 16.05, "longitude", 108.2), admin.token(), 500);
+        call(HttpMethod.PATCH, "/destinations/" + id + "/status", Map.of("status", "INACTIVE"), admin.token(), 500);
+        assertEquals("ACTIVE", db.queryForObject("SELECT status FROM destinations WHERE id=?", String.class, id));
         call(HttpMethod.PUT, "/admin/reviews/" + review.getId() + "/status", Map.of("status", "HIDDEN"), admin.token(), 500);
         call(HttpMethod.PUT, "/admin/users/" + owner.id(), Map.of("fullName", "Should rollback"), admin.token(), 500);
         assertEquals(point.path("name").asText(), db.queryForObject("SELECT name FROM destinations WHERE id=?", String.class, id));

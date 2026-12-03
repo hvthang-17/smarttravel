@@ -12,6 +12,14 @@ import java.util.Optional;
 
 @Repository
 public interface DestinationRepository extends JpaRepository<Destination, Long> {
+    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
+    @org.springframework.data.jpa.repository.Query("select e from Destination e where e.id = :id")
+    Optional<Destination> lockForUpdate(Long id);
+
+    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_READ)
+    @Query("select d from Destination d where d.id = :id")
+    Optional<Destination> lockForPlanningValidation(Long id);
+
     @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_READ)
     @Query("select d from Destination d join fetch d.category where d.id = :id")
     Optional<Destination> lockForPublicSelection(Long id);
@@ -38,18 +46,39 @@ public interface DestinationRepository extends JpaRepository<Destination, Long> 
     @EntityGraph(attributePaths = {"category"})
     List<Destination> findByStatus(String status);
 
-    @Query("SELECT d FROM Destination d JOIN FETCH d.category c WHERE c.id = :categoryId")
-    List<Destination> findByCategoryId(@Param("categoryId") Long categoryId);
+    @Query("""
+            select d from Destination d join fetch d.category c
+            where d.status = 'ACTIVE' and c.status = 'ACTIVE' and c.code = :code
+              and (coalesce(d.priceMaxVnd, d.priceMinVnd) is null or coalesce(d.priceMaxVnd, d.priceMinVnd) <= :budget)
+            order by case when d.featuredReason is not null then 0 else 1 end,
+                     coalesce(d.rating, 0) desc, coalesce(d.reviewCount, 0) desc, d.id
+            """)
+    List<Destination> planningCandidates(String code, long budget, org.springframework.data.domain.Pageable page);
 
-    @Query("SELECT d FROM Destination d JOIN FETCH d.category c WHERE c.id = :categoryId AND d.status = :status")
-    List<Destination> findByCategoryIdAndStatus(@Param("categoryId") Long categoryId, @Param("status") String status);
+    @Query("select count(d) from Destination d where d.category.id = :categoryId")
+    long countByCategoryId(Long categoryId);
 
-    @Query("SELECT COUNT(d) FROM Destination d WHERE d.category.id = :categoryId")
-    long countByCategoryId(@Param("categoryId") Long categoryId);
+    interface CategoryCount {
+        Long getCategoryId();
+        long getTotal();
+    }
 
-    @Query("SELECT d FROM Destination d JOIN FETCH d.category c WHERE (LOWER(c.code) = LOWER(:category) OR LOWER(c.name) = LOWER(:category) OR LOWER(c.slug) = LOWER(:category)) AND d.status = :status")
-    List<Destination> findByCategoryAndStatus(@Param("category") String category, @Param("status") String status);
+    @Query("select d.category.id as categoryId, count(d) as total from Destination d where d.category.id in :ids group by d.category.id")
+    List<CategoryCount> countForCategories(List<Long> ids);
 
-    @Query("SELECT d FROM Destination d JOIN FETCH d.category c WHERE LOWER(c.code) = LOWER(:category) OR LOWER(c.name) = LOWER(:category) OR LOWER(c.slug) = LOWER(:category)")
-    List<Destination> findByCategory(@Param("category") String category);
+    interface Stats {
+        long getTotal();
+        long getActive();
+        long getInactive();
+        Double getAverageRating();
+    }
+
+    @Query("""
+            select count(d) as total,
+                   coalesce(sum(case when d.status = 'ACTIVE' then 1 else 0 end), 0) as active,
+                   coalesce(sum(case when d.status = 'INACTIVE' then 1 else 0 end), 0) as inactive,
+                   avg(d.rating) as averageRating
+            from Destination d
+            """)
+    Stats catalogStats();
 }

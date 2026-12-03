@@ -1,5 +1,7 @@
 package com.smarttravel.backend.features.itinerary.service;
 
+import com.smarttravel.backend.features.itinerary.dto.TripPeriod;
+import com.smarttravel.backend.features.itinerary.dto.TripPage;
 import com.smarttravel.backend.common.CurrentUser;
 import com.smarttravel.backend.common.ResourceNotFoundException;
 import com.smarttravel.backend.features.auth.repository.UserRepository;
@@ -18,13 +20,10 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Locale;
 
 @Service
 public class TripManagement {
-    public record TripPage(List<ItineraryResponseDto> items, int page, boolean hasNext, long total) {}
-    public enum Period { ALL, UPCOMING, HISTORY }
     private final ItineraryRepository trips;
     private final ItineraryConstraintRepository constraints;
     private final UserRepository users;
@@ -39,7 +38,7 @@ public class TripManagement {
     }
 
     @Transactional(readOnly = true)
-    public TripPage page(String search, Period period, int page, int size) {
+    public TripPage page(String search, TripPeriod period, int page, int size) {
         if (page < 0 || page > 100_000 || size < 1 || size > 50 || search.length() > 255) {
             throw new IllegalArgumentException("Tham số tìm kiếm hoặc phân trang không hợp lệ");
         }
@@ -51,9 +50,8 @@ public class TripManagement {
                 .replace("_", "!_") + "%";
         var today = LocalDate.now(ZoneId.of("Asia/Ho_Chi_Minh"));
         var result = trips.findSavedPage(user.getId(), pattern, period.name(), today, PageRequest.of(page, size));
-        return new TripPage(result.stream().map(trip -> {
-            var dto = itineraries.toPrivateDto(trip);
-            dto.setPeriod(trip.getEndDate().isBefore(today) ? "HISTORY" : "UPCOMING");
+        return new TripPage(itineraries.toPrivateDtos(result.getContent()).stream().map(dto -> {
+            dto.setPeriod(dto.getEndDate().isBefore(today) ? "HISTORY" : "UPCOMING");
             return dto;
         }).toList(), page, result.hasNext(), result.getTotalElements());
     }

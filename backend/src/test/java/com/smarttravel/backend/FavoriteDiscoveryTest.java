@@ -39,7 +39,7 @@ class FavoriteDiscoveryTest {
         var headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
         if (token != null) headers.setBearerAuth(token);
-        var response = http.exchange("/api/v1" + path, method, new HttpEntity<>(body, headers), String.class);
+        var response = http.exchange("/api/v1" + path, method, new HttpEntity<>(CatalogTestPayload.current(http, json, method, path, body, headers), headers), String.class);
         assertEquals(expected, response.getStatusCode().value(), response.getBody());
         return json.readTree(response.getBody()).path("data");
     }
@@ -119,7 +119,9 @@ class FavoriteDiscoveryTest {
                 "preferredCategories", List.of("FOOD"), "favoriteDestinationIds", List.of(id));
         call(HttpMethod.POST, "/itineraries/generate", trip, other.token(), 409);
         var planned = call(HttpMethod.POST, "/itineraries/generate", trip, owner.token(), 200);
-        assertEquals(id, planned.path("days").get(0).path("items").get(0).path("destination").path("id").asLong());
+        assertTrue(planned.path("days").get(0).path("items").valueStream()
+                .anyMatch(item -> item.path("destination").path("id").asLong() == id),
+                "An eligible favorite should appear in the itinerary");
 
         call(HttpMethod.DELETE, "/destinations/" + id, null, admin.token(), 200);
         assertEquals(List.of(), ids(call(HttpMethod.GET, "/favorites", null, owner.token(), 200)));

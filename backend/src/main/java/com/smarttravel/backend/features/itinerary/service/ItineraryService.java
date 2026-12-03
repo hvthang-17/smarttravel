@@ -1,18 +1,21 @@
 package com.smarttravel.backend.features.itinerary.service;
 
+import com.smarttravel.backend.features.itinerary.mapper.ItineraryMapper;
 import com.smarttravel.backend.common.ResourceNotFoundException;
 import com.smarttravel.backend.common.ResourceConflictException;
 import com.smarttravel.backend.common.CurrentUser;
 import org.springframework.security.access.AccessDeniedException;
 import com.smarttravel.backend.features.auth.domain.User;
 import com.smarttravel.backend.features.auth.repository.UserRepository;
-import com.smarttravel.backend.features.destination.domain.Destination;
 import com.smarttravel.backend.features.destination.repository.DestinationRepository;
 import com.smarttravel.backend.features.itinerary.domain.Itinerary;
 import com.smarttravel.backend.features.itinerary.dto.GenerateItineraryRequest;
 import com.smarttravel.backend.features.itinerary.dto.ItineraryResponseDto;
 import com.smarttravel.backend.features.itinerary.dto.UpdateActivitiesRequest;
 import com.smarttravel.backend.features.itinerary.repository.ItineraryRepository;
+import com.smarttravel.backend.features.itinerary.dto.TripPage;
+import com.smarttravel.backend.features.itinerary.dto.TripProfileStats;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -28,97 +31,63 @@ public class ItineraryService {
     private final ItineraryRepository itineraryRepository;
     private final DestinationRepository destinationRepository;
     private final UserRepository userRepository;
-    private final com.smarttravel.backend.features.category.service.CatalogPolicy catalog;
-    private final SavedDestinationSelection savedDestinations;
     private final TripConstraints constraints;
-    private final TripGenerationInput generationInput;
-    private final ItineraryCalculation calculation;
-    private final RecommendationPlanner planner;
-    private final TravelerProfileRepository profiles;
+    private final ActivityEdit editing;
+    private final TripGeneration generation;
+    private final org.springframework.transaction.support.TransactionTemplate transaction;
 
-    public ItineraryService(ItineraryRepository itineraryRepository,
-                            DestinationRepository destinationRepository,
-                            UserRepository userRepository, com.smarttravel.backend.features.category.service.CatalogPolicy catalog,
-                            SavedDestinationSelection savedDestinations, TripConstraints constraints, TripGenerationInput generationInput,
-                            ItineraryCalculation calculation, RecommendationPlanner planner, TravelerProfileRepository profiles) {
+    public ItineraryService(ItineraryRepository itineraryRepository, DestinationRepository destinationRepository,
+                            UserRepository userRepository, TripConstraints constraints, ActivityEdit editing,
+                            TripGeneration generation, org.springframework.transaction.PlatformTransactionManager manager) {
         this.itineraryRepository = itineraryRepository;
         this.destinationRepository = destinationRepository;
         this.userRepository = userRepository;
-        this.catalog = catalog;
-        this.savedDestinations = savedDestinations;
         this.constraints = constraints;
-        this.generationInput = generationInput;
-        this.calculation = calculation;
-        this.planner = planner;
-        this.profiles = profiles;
+        this.editing = editing;
+        this.generation = generation;
+        this.transaction = new org.springframework.transaction.support.TransactionTemplate(manager);
     }
 
-    @Transactional
+    @Transactional(propagation = org.springframework.transaction.annotation.Propagation.NOT_SUPPORTED)
     public Itinerary generateItinerary(String userEmail, GenerateItineraryRequest request) {
-        User user = userRepository.lockByEmail(userEmail)
-                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy người dùng: " + userEmail));
-
-        CurrentUser.requireCurrentAccount(user);
-        if (request.getStartDate() == null || request.getEndDate() == null) throw new IllegalArgumentException("Thiếu ngày chuyến đi");
-        long daysBetween = ChronoUnit.DAYS.between(request.getStartDate(), request.getEndDate()) + 1;
-        if (daysBetween < 1 || daysBetween > 7 || request.getTravelersCount() == null
-                || request.getTravelersCount() < 1 || request.getTravelersCount() > 10
-                || request.getMaxBudgetVnd() == null || request.getMaxBudgetVnd() <= 0
-                || !List.of("relaxed", "balanced", "packed").contains(request.getPace())) {
-            throw new IllegalArgumentException("Thông tin chuyến đi không hợp lệ");
-        }
-        int totalDays = (int) daysBetween;
-        String input = generationInput.snapshot(request);
-        if (request.getGenerationKey() != null) {
-            var existing = itineraryRepository.findByUserIdAndGenerationKey(user.getId(), request.getGenerationKey());
-            if (existing.isPresent()) {
-                generationInput.verifyReplay(existing.get(), input);
-                return existing.get();
-            }
-        }
-        generationInput.validatePlanningWindow(request);
-        List<String> preferred = request.getPreferredCategories() == null
-                ? catalog.profilePreferences(profiles.findById(user.getId())
-                        .map(com.smarttravel.backend.features.profile.domain.TravelerProfile::getPreferredCategories).orElse(List.of()))
-                : catalog.preferences(request.getPreferredCategories());
-        var selection = constraints.resolve(request);
-        var favorites = savedDestinations.load(user.getId(), request.getFavoriteDestinationIds(), totalDays * 7);
-        Itinerary itinerary = new Itinerary();
-        itinerary.setUser(user);
-        itinerary.setTitle(request.getTitle().trim());
-        itinerary.setStartDate(request.getStartDate());
-        itinerary.setEndDate(request.getEndDate());
-        itinerary.setTotalDays(totalDays);
-        itinerary.setTravelersCount(request.getTravelersCount());
-        itinerary.setMaxBudgetVnd(request.getMaxBudgetVnd());
-        itinerary.setPace(request.getPace());
-        itinerary.setTransport(TripGenerationInput.transport(request));
-        itinerary.setOriginName(TripGenerationInput.origin(request));
-        itinerary.setOriginLatitude(request.getOriginLatitude());
-        itinerary.setOriginLongitude(request.getOriginLongitude());
-        itinerary.setPreferredCategoriesSnapshot(preferred);
-        itinerary.setGenerationKey(request.getGenerationKey());
-        itinerary.setGenerationInput(input);
-        planner.plan(itinerary, destinationRepository.findByStatus("ACTIVE"), selection.required(), favorites,
-                selection.excludedIds(), preferred);
-        var created = itineraryRepository.saveAndFlush(itinerary);
-        constraints.persist(created.getId(), selection);
-        return created;
-    }
-
-    @Transactional
-    public ItineraryResponseDto generateItineraryDto(String userEmail, GenerateItineraryRequest request) {
-        Itinerary itinerary = generateItinerary(userEmail, request);
-        return toPrivateDto(itinerary);
+        return generation.generate(userEmail, request);
     }
 
     @Transactional(readOnly = true)
-    public List<ItineraryResponseDto> getUserItineraryDtos(String userEmail, String status) {
+    public ItineraryResponseDto findGenerated(String email, String key) {
+        com.smarttravel.backend.features.itinerary.domain.GenerationKey.require(key);
+        var user = userRepository.findByEmail(email).orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy tài khoản"));
+        CurrentUser.requireCurrentAccount(user);
+        var trip = itineraryRepository.findByUserIdAndGenerationKey(user.getId(), key)
+                .orElseThrow(() -> new ResourceNotFoundException("Chưa tìm thấy kết quả cho yêu cầu này"));
+        return toPrivateDto(trip);
+    }
+
+    @Transactional(propagation = org.springframework.transaction.annotation.Propagation.NOT_SUPPORTED)
+    public ItineraryResponseDto generateItineraryDto(String userEmail, GenerateItineraryRequest request) {
+        Itinerary itinerary = generateItinerary(userEmail, request);
+        return transaction.execute(status -> getItineraryDtoById(itinerary.getId()));
+    }
+
+    @Transactional(readOnly = true)
+    public TripPage getUserItineraryPage(String userEmail, String status, int page, int size) {
         User user = userRepository.findByEmail(userEmail)
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy người dùng: " + userEmail));
         CurrentUser.requireCurrentAccount(user);
-        return itineraryRepository.findByUserIdAndStatusOrderByUpdatedAtDescIdDesc(user.getId(), status)
-                .stream().map(this::toPrivateDto).toList();
+        var result = itineraryRepository.findByUserIdAndStatusOrderByUpdatedAtDescIdDesc(user.getId(), status,
+                listPage(page, size));
+        return new TripPage(toPrivateDtos(result.getContent()), page, result.hasNext(), result.getTotalElements());
+    }
+
+    @Transactional(readOnly = true)
+    public TripProfileStats profileStats(String email) {
+        var user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy tài khoản"));
+        CurrentUser.requireCurrentAccount(user);
+        var today = LocalDate.now(java.time.ZoneId.of("Asia/Ho_Chi_Minh"));
+        return new TripProfileStats(itineraryRepository.countByUserIdAndStatus(user.getId(), "SAVED"),
+                itineraryRepository.countByUserIdAndStatusAndEndDateBefore(user.getId(), "SAVED", today),
+                itineraryRepository.countSavedDestinationNames(user.getId()));
     }
 
     @Transactional(readOnly = true)
@@ -135,32 +104,21 @@ public class ItineraryService {
         return toPrivateDto(itinerary);
     }
 
-    @Transactional
+    @Transactional(propagation = org.springframework.transaction.annotation.Propagation.NOT_SUPPORTED)
     public Itinerary updateActivities(String userEmail, Long itineraryId, UpdateActivitiesRequest request) {
-        Itinerary itinerary = itineraryRepository.lockById(itineraryId)
-                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy lịch trình ID: " + itineraryId));
-
-        requireOwner(itinerary, userEmail);
-
-        var previousActivities = TripConstraints.activityIds(itinerary);
-        var routeDays = ItineraryEditor.apply(itinerary, request, destinationRepository, itineraryRepository::flush);
-        constraints.verifyActivities(itinerary, previousActivities);
-        calculation.recalculate(itinerary, request.isRecalculateAll() ? null : routeDays);
-        ItineraryEditWarnings.refresh(itinerary, constraints.read(itinerary.getId()));
-        itinerary.setUpdatedAt(Instant.now());
-        return itineraryRepository.saveAndFlush(itinerary);
+        return editing.update(userEmail, itineraryId, request);
     }
 
-    @Transactional
+    @Transactional(propagation = org.springframework.transaction.annotation.Propagation.NOT_SUPPORTED)
     public ItineraryResponseDto updateActivitiesDto(String userEmail, Long itineraryId, UpdateActivitiesRequest request) {
         Itinerary updated = updateActivities(userEmail, itineraryId, request);
-        return toPrivateDto(updated);
+        return transaction.execute(status -> getItineraryDtoById(updated.getId()));
     }
 
     @Transactional(readOnly = true)
-    public List<ItineraryResponseDto> getAllItineraryDtos() {
+    public List<ItineraryResponseDto> getAllItineraryDtos(int page, int size) {
         if (!CurrentUser.isAdmin()) throw new AccessDeniedException("Admin required");
-        return itineraryRepository.findByStatusNot("DRAFT").stream().map(ItineraryMapper::toDto).toList();
+        return itineraryRepository.findByStatusNotOrderByUpdatedAtDescIdDesc("DRAFT", listPage(page, size)).stream().map(ItineraryMapper::toDto).toList();
     }
 
     @Transactional
@@ -174,9 +132,25 @@ public class ItineraryService {
         return toPrivateDto(itineraryRepository.saveAndFlush(trip));
     }
 
+    private static PageRequest listPage(int page, int size) {
+        if (page < 0 || page > 100_000 || size < 1 || size > 100) {
+            throw new IllegalArgumentException("Trang hoặc kích thước trang không hợp lệ");
+        }
+        return PageRequest.of(page, size);
+    }
+
+    List<ItineraryResponseDto> toPrivateDtos(List<Itinerary> trips) {
+        var rules = constraints.readAll(trips.stream().map(Itinerary::getId).toList());
+        return trips.stream().map(trip -> toPrivateDto(trip, rules.getOrDefault(trip.getId(), List.of()))).toList();
+    }
+
     ItineraryResponseDto toPrivateDto(Itinerary itinerary) {
+        return toPrivateDto(itinerary, constraints.read(itinerary.getId()));
+    }
+
+    private ItineraryResponseDto toPrivateDto(Itinerary itinerary, List<ItineraryResponseDto.ConstraintDto> rules) {
         var dto = ItineraryMapper.toDto(itinerary);
-        dto.setConstraints(constraints.read(itinerary.getId()));
+        dto.setConstraints(rules);
         dto.setOriginName(itinerary.getOriginName());
         dto.setOriginLatitude(itinerary.getOriginLatitude());
         dto.setOriginLongitude(itinerary.getOriginLongitude());

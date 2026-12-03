@@ -3,6 +3,11 @@ package com.smarttravel.backend.features.category.dto;
 import jakarta.validation.constraints.NotBlank;
 
 public class UpdateCategoryRequest {
+    @jakarta.validation.constraints.Min(0)
+    private Long version;
+    public Long getVersion() { return version; }
+    public void setVersion(Long value) { version = value; }
+
     @com.fasterxml.jackson.annotation.JsonIgnore
     private final java.util.Set<String> supplied = new java.util.HashSet<>();
     public boolean hasField(String name) { return supplied.contains(name); }

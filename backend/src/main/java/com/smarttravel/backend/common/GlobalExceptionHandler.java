@@ -66,6 +66,13 @@ public class GlobalExceptionHandler {
                 .body(ApiResponse.error(ex.getMessage()));
     }
 
+    @ExceptionHandler(jakarta.validation.ConstraintViolationException.class)
+    public ResponseEntity<ApiResponse<Void>> handleConstraintViolations(jakarta.validation.ConstraintViolationException ex) {
+        var errors = ex.getConstraintViolations().stream()
+                .map(error -> error.getPropertyPath() + ": " + error.getMessage()).sorted().toList();
+        return ResponseEntity.badRequest().body(ApiResponse.error("Validation failed", errors));
+    }
+
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<ApiResponse<Void>> handleIllegalArgument(IllegalArgumentException ex) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
@@ -75,6 +82,13 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(org.springframework.dao.DataIntegrityViolationException.class)
     public ResponseEntity<ApiResponse<Void>> handleIntegrity(Exception ex) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(ApiResponse.error("Dữ liệu trùng hoặc vẫn đang được tham chiếu"));
+    }
+
+    @ExceptionHandler({org.springframework.dao.DataAccessException.class, org.springframework.transaction.TransactionException.class})
+    public ResponseEntity<ApiResponse<Void>> handleStorageError(RuntimeException ex) {
+        org.slf4j.LoggerFactory.getLogger(GlobalExceptionHandler.class)
+                .error("Database operation failed: {}", ex.getClass().getSimpleName());
+        return ResponseEntity.internalServerError().body(ApiResponse.error("Không thể xử lý dữ liệu lúc này"));
     }
 
     @ExceptionHandler(Exception.class)

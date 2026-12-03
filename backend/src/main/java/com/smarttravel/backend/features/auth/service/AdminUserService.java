@@ -1,5 +1,6 @@
 package com.smarttravel.backend.features.auth.service;
 
+import com.smarttravel.backend.features.auth.dto.AdminUserPage;
 import com.smarttravel.backend.features.auth.domain.User;
 import com.smarttravel.backend.features.auth.dto.AdminCreateUserRequest;
 import com.smarttravel.backend.features.auth.dto.AdminUpdateUserRequest;
@@ -14,7 +15,6 @@ import java.util.List;
 import java.util.Set;
 import com.smarttravel.backend.common.CurrentUser;
 import com.smarttravel.backend.common.PasswordPolicy;
-import java.util.stream.Collectors;
 
 @Service
 public class AdminUserService {
@@ -38,33 +38,18 @@ public class AdminUserService {
         this.auditLogs = auditLogs;
     }
 
-    public List<AdminUserResponseDto> getAllUsers(String search, String role, String status) {
-        List<User> all = userRepository.findAll();
-
-        return all.stream()
-                .filter(u -> {
-                    if (role != null && !role.isBlank() && !role.equalsIgnoreCase("ALL") && !role.equalsIgnoreCase("Tất cả")) {
-                        if (!u.getRole().equalsIgnoreCase(role)) return false;
-                    }
-                    if (status != null && !status.isBlank() && !status.equalsIgnoreCase("ALL") && !status.equalsIgnoreCase("Tất cả")) {
-                        if (!u.getStatus().equalsIgnoreCase(status)) return false;
-                    }
-                    if (search != null && !search.isBlank()) {
-                        String query = search.trim().toLowerCase();
-                        boolean matchName = u.getFullName() != null && u.getFullName().toLowerCase().contains(query);
-                        boolean matchEmail = u.getEmail() != null && u.getEmail().toLowerCase().contains(query);
-                        return matchName || matchEmail;
-                    }
-                    return true;
-                })
-                .map(this::toDto)
-                .collect(Collectors.toList());
+    @Transactional(readOnly = true)
+    public List<AdminUserResponseDto> getAllUsers(String search, String role, String status, int page, int size) {
+        return page(search == null ? "" : search, legacyFilter(role), legacyFilter(status), page, size).items();
     }
 
-    public record UserPage(List<AdminUserResponseDto> items, boolean hasNext) {}
+    private static String legacyFilter(String value) {
+        return value == null || value.isBlank() || "Tất cả".equalsIgnoreCase(value) ? "ALL"
+                : value.toUpperCase(java.util.Locale.ROOT);
+    }
 
     @Transactional(readOnly = true)
-    public UserPage page(String search, String role, String status, int page, int size) {
+    public AdminUserPage page(String search, String role, String status, int page, int size) {
         if (search.length() > 255 || !Set.of("ALL", "ROLE_ADMIN", "ROLE_USER").contains(role)
                 || !Set.of("ALL", "ACTIVE", "LOCKED", "INACTIVE").contains(status)
                 || page < 0 || page > 100_000 || size < 1 || size > 100) {
@@ -75,7 +60,7 @@ public class AdminUserService {
         var counts = new java.util.HashMap<Long, Long>();
         if (!result.isEmpty()) itineraryRepository.countByOwners(result.stream().map(User::getId).toList())
                 .forEach(entry -> counts.put(entry.getOwnerId(), entry.getTripCount()));
-        return new UserPage(result.stream().map(u -> toDto(u, counts.getOrDefault(u.getId(), 0L))).toList(), result.hasNext());
+        return new AdminUserPage(result.stream().map(u -> toDto(u, counts.getOrDefault(u.getId(), 0L))).toList(), result.hasNext());
     }
 
     public AdminUserResponseDto getUserById(Long id) {

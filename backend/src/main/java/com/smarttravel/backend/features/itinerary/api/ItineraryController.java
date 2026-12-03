@@ -1,5 +1,10 @@
 package com.smarttravel.backend.features.itinerary.api;
 
+import com.smarttravel.backend.features.itinerary.dto.TripPeriod;
+import com.smarttravel.backend.features.itinerary.dto.ShareLink;
+import com.smarttravel.backend.features.itinerary.dto.TripPage;
+import com.smarttravel.backend.features.itinerary.dto.TripProfileStats;
+import com.smarttravel.backend.features.itinerary.dto.RenameItineraryRequest;
 import com.smarttravel.backend.common.ApiResponse;
 import com.smarttravel.backend.features.itinerary.dto.GenerateItineraryRequest;
 import com.smarttravel.backend.features.itinerary.dto.ItineraryResponseDto;
@@ -39,15 +44,32 @@ public class ItineraryController {
     }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<List<ItineraryResponseDto>>> getMyItineraries(Authentication authentication) {
-        String email = authentication.getName();
-        List<ItineraryResponseDto> dtos = itineraryService.getUserItineraryDtos(email, "SAVED");
+    public ResponseEntity<ApiResponse<List<ItineraryResponseDto>>> getMyItineraries(Authentication authentication,
+            @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "100") int size) {
+        var dtos = itineraryService.getUserItineraryPage(authentication.getName(), "SAVED", page, size).items();
         return ResponseEntity.ok(ApiResponse.success(dtos));
     }
 
+    @GetMapping("/generation/{key}")
+    public ApiResponse<ItineraryResponseDto> generated(@PathVariable String key, Authentication authentication) {
+        return ApiResponse.success(itineraryService.findGenerated(authentication.getName(), key));
+    }
+
     @GetMapping("/drafts")
-    public ApiResponse<List<ItineraryResponseDto>> getDrafts(Authentication authentication) {
-        return ApiResponse.success(itineraryService.getUserItineraryDtos(authentication.getName(), "DRAFT"));
+    public ApiResponse<List<ItineraryResponseDto>> getDrafts(Authentication authentication,
+            @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "100") int size) {
+        return ApiResponse.success(itineraryService.getUserItineraryPage(authentication.getName(), "DRAFT", page, size).items());
+    }
+
+    @GetMapping("/drafts/page")
+    public ApiResponse<TripPage> draftPage(Authentication authentication,
+            @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "20") int size) {
+        return ApiResponse.success(itineraryService.getUserItineraryPage(authentication.getName(), "DRAFT", page, size));
+    }
+
+    @GetMapping("/stats")
+    public ApiResponse<TripProfileStats> profileStats(Authentication authentication) {
+        return ApiResponse.success(itineraryService.profileStats(authentication.getName()));
     }
 
     @PutMapping("/{id}/save")
@@ -72,18 +94,17 @@ public class ItineraryController {
     }
 
     @GetMapping("/mine")
-    public ApiResponse<TripManagement.TripPage> page(
+    public ApiResponse<TripPage> page(
             @RequestParam(defaultValue = "") String search,
-            @RequestParam(defaultValue = "ALL") TripManagement.Period period,
+            @RequestParam(defaultValue = "ALL") TripPeriod period,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
         return ApiResponse.success(management.page(search, period, page, size));
     }
 
-    public record Title(@jakarta.validation.constraints.NotBlank @jakarta.validation.constraints.Size(max = 255) String title) {}
 
     @PutMapping("/{id}/title")
-    public ApiResponse<ItineraryResponseDto> rename(@PathVariable long id, @Valid @RequestBody Title request) {
+    public ApiResponse<ItineraryResponseDto> rename(@PathVariable long id, @Valid @RequestBody RenameItineraryRequest request) {
         return ApiResponse.success(management.rename(id, request.title()));
     }
 
@@ -100,18 +121,18 @@ public class ItineraryController {
     }
 
     @GetMapping("/{id}/share")
-    public ApiResponse<TripSharing.Link> shareStatus(@PathVariable long id) {
+    public ApiResponse<ShareLink> shareStatus(@PathVariable long id) {
         return ApiResponse.success(sharing.status(id));
     }
 
     @PostMapping("/{id}/share")
-    public ApiResponse<TripSharing.Link> shareItinerary(@PathVariable long id,
+    public ApiResponse<ShareLink> shareItinerary(@PathVariable long id,
             @RequestParam(defaultValue = "false") boolean rotate) {
         return ApiResponse.success(sharing.create(id, rotate));
     }
 
     @DeleteMapping("/{id}/share")
-    public ApiResponse<TripSharing.Link> revokeShare(@PathVariable long id) {
+    public ApiResponse<ShareLink> revokeShare(@PathVariable long id) {
         return ApiResponse.success(sharing.revoke(id));
     }
 

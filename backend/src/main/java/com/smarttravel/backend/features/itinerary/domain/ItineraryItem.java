@@ -16,7 +16,7 @@ public class ItineraryItem {
     @JoinColumn(name = "day_id", nullable = false)
     private ItineraryDay day;
 
-    @ManyToOne(fetch = FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "destination_id")
     private Destination destination;
 
