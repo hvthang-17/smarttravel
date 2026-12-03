@@ -1,4 +1,5 @@
 import { t } from '../../core/language';
+import { apiErrorMessage } from '../../core/apiErrorMessage';
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   CheckCircleIcon,
@@ -112,11 +113,11 @@ export const UsersView: React.FC<UsersViewProps> = ({ currentUser: propCurrentUs
         setUsers(data.items);
         setHasNext(data.hasNext);
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       if (requestId === activeRequestId.current) {
         setUsers([]);
         setHasNext(false);
-        showToast(err.message || t('Lỗi truy vấn cơ sở dữ liệu người dùng'), 'error');
+        showToast(apiErrorMessage(err, 'Lỗi truy vấn cơ sở dữ liệu người dùng'), 'error');
       }
     } finally {
       if (requestId === activeRequestId.current) {
@@ -156,8 +157,8 @@ export const UsersView: React.FC<UsersViewProps> = ({ currentUser: propCurrentUs
           : `Đã mở khóa tài khoản ${updated.fullName}`,
         'success'
       );
-    } catch (err: any) {
-      showToast(err.message || t('Không thể cập nhật trạng thái người dùng'), 'error');
+    } catch (err: unknown) {
+      showToast(apiErrorMessage(err, 'Không thể cập nhật trạng thái người dùng'), 'error');
     } finally {
       setActionPendingId(null);
     }
@@ -171,8 +172,8 @@ export const UsersView: React.FC<UsersViewProps> = ({ currentUser: propCurrentUs
       refreshGlobalStats();
       setModalMode(null);
       showToast(`Tạo thành công tài khoản ${created.fullName}`, 'success');
-    } catch (err: any) {
-      showToast(err.message || t('Không thể tạo tài khoản người dùng'), 'error');
+    } catch (err: unknown) {
+      showToast(apiErrorMessage(err, 'Không thể tạo tài khoản người dùng'), 'error');
     } finally {
       setModalLoading(false);
     }
@@ -187,8 +188,8 @@ export const UsersView: React.FC<UsersViewProps> = ({ currentUser: propCurrentUs
       setModalMode(null);
       setSelectedUser(null);
       showToast(`Cập nhật thông tin ${updated.fullName} thành công`, 'success');
-    } catch (err: any) {
-      showToast(err.message || t('Không thể cập nhật người dùng'), 'error');
+    } catch (err: unknown) {
+      showToast(apiErrorMessage(err, 'Không thể cập nhật người dùng'), 'error');
     } finally {
       setModalLoading(false);
     }
@@ -205,8 +206,8 @@ export const UsersView: React.FC<UsersViewProps> = ({ currentUser: propCurrentUs
       setIsDeleteOpen(false);
       showToast(`${t('Đã xóa tài khoản')}: ${selectedUser.fullName}`, 'success');
       setSelectedUser(null);
-    } catch (err: any) {
-      showToast(err.message || t('Không thể xóa tài khoản người dùng'), 'error');
+    } catch (err: unknown) {
+      showToast(apiErrorMessage(err, 'Không thể xóa tài khoản người dùng'), 'error');
     } finally {
       setModalLoading(false);
     }
