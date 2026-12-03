@@ -45,6 +45,37 @@ const user = { id: 1, email: 'admin@example.test', fullName: 'Admin', role: 'ROL
 const json = (data, status = 200) => new Response(JSON.stringify({ success: status < 400, data }),
   { status, headers: { 'Content-Type': 'application/json' } });
 
+test('hiding the last published review on page two falls back to page one', async () => {
+  let hidden = false;
+  const env = await app(async (url, options) => {
+    if (url.endsWith('/auth/login')) return json({ ...user, token: 'header.payload.signature' });
+    if (url.endsWith('/admin/reviews/20/status')) {
+      assert.equal(options.method, 'PUT');
+      assert.deepEqual(JSON.parse(options.body), { status: 'HIDDEN' });
+      hidden = true;
+      return json(null);
+    }
+    const params = new URL(url, 'http://fixture.local').searchParams;
+    assert.equal(params.get('status'), 'PUBLISHED');
+    if (params.get('page') === '1') return json({ items: hidden ? [] : [{ id: 20 }], hasNext: false });
+    assert.equal(params.get('page'), '0');
+    return json({ items: [{ id: 19 }], hasNext: !hidden });
+  });
+  const auth = await env.imported('authApi.ts');
+  await auth.loginApi({ email: user.email, password: 'secure-password', remember: false });
+  const { fetchReviewPage, updateReviewStatus, reviewPageAfterLoad } = await env.imported('reviewApi.ts');
+  const signal = new AbortController().signal;
+  const before = await fetchReviewPage('PUBLISHED', false, 1, null, signal);
+  assert.equal(reviewPageAfterLoad(1, before), 1);
+  await updateReviewStatus(20, 'HIDDEN');
+  const emptyPage = await fetchReviewPage('PUBLISHED', false, 1, null, signal);
+  const page = reviewPageAfterLoad(1, emptyPage);
+  assert.equal(page, 0);
+  const result = await fetchReviewPage('PUBLISHED', false, page, null, signal);
+  assert.equal(result.items[0].id, 19);
+  assert.equal(reviewPageAfterLoad(0, emptyPage), 0);
+});
+
 test('offline login fails without creating an account or storing credentials', async () => {
   const env = await app(async () => { throw new TypeError('Failed to fetch'); });
   const auth = await env.imported('authApi.ts');
@@ -149,4 +180,91 @@ test('login and session refresh retain the language returned by the server profi
   const auth = await env.imported('authApi.ts');
   assert.equal((await auth.loginApi({ email: user.email, password: 'secret123' })).language, 'en');
   assert.equal((await auth.refreshSession()).language, 'en');
+});
+
+
+test('catalog status requests send only explicit status and retain server versions', async () => {
+  const calls = [];
+  const instance = await app(async (url, options) => {
+    calls.push({ url, method: options.method, body: JSON.parse(options.body) });
+    return Response.json({ success: true, data: { id: 1, version: 4, status: 'INACTIVE' } });
+  });
+  const api = await instance.imported('api.ts');
+  const categories = await instance.imported('categoryApi.ts');
+  assert.equal((await api.updateDestinationStatus(1, 'INACTIVE')).version, 4);
+  assert.equal((await categories.toggleCategoryStatusApi(1, 'INACTIVE')).version, 4);
+  for (const call of calls) {
+    assert.equal(call.method, 'PATCH');
+    assert.deepEqual(call.body, { status: 'INACTIVE' });
+    assert.match(call.url, /\/1\/status$/);
+  }
+});
+
+test('catalog edit conflicts expose a distinct error without retrying writes', async () => {
+  let requests = 0;
+  const instance = await app(async () => {
+    requests++;
+    return Response.json({ success: false, message: 'stale' }, { status: 409 });
+  });
+  const api = await instance.imported('api.ts');
+  const categories = await instance.imported('categoryApi.ts');
+  await assert.rejects(api.updateDestination(1, { version: 0, name: 'Draft', latitude: 16, longitude: 108 }), { name: 'CatalogConflictError' });
+  await assert.rejects(categories.updateCategoryApi(1, { version: 0, name: 'Draft', icon: 'tag', colorHex: '#0077B6' }), { name: 'CatalogConflictError' });
+  assert.equal(requests, 2);
+});
+
+
+test('timeout remains active after headers while the response body stalls', async () => {
+  let expire;
+  let cleared = false;
+  let requests = 0;
+  const env = await app(async () => {
+    requests++;
+    return new Response(new ReadableStream({ start() {} }), {
+      status: 200, headers: { 'Content-Type': 'application/json' },
+    });
+  }, { setTimeout(callback) { expire = callback; return 1; }, clearTimeout() { cleared = true; } });
+  const session = await env.imported('session.ts');
+  session.setStoredAuth(user, 'valid.test.token');
+  const request = session.apiFetch('/api/v1/destinations', { method: 'POST' });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(cleared, false);
+  const rejection = assert.rejects(request, /timed out/);
+  expire();
+  await rejection;
+  assert.equal(cleared, true);
+  assert.equal(requests, 1);
+  assert.equal(session.getStoredToken(), 'valid.test.token');
+});
+
+test('a delayed body completes before timer cleanup and remains readable', async () => {
+  let stream;
+  let cleared = false;
+  const env = await app(async () => new Response(new ReadableStream({ start(controller) { stream = controller; } }), {
+    status: 201, headers: { 'Content-Type': 'application/json', 'X-Test': 'retained' },
+  }), { setTimeout() { return 1; }, clearTimeout() { cleared = true; } });
+  const session = await env.imported('session.ts');
+  const request = session.apiFetch('/api/v1/destinations');
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(cleared, false);
+  stream.enqueue(new TextEncoder().encode('{"success":true,"data":{"id":7}}'));
+  stream.close();
+  const response = await request;
+  assert.equal(cleared, true);
+  assert.equal(response.status, 201);
+  assert.equal(response.headers.get('X-Test'), 'retained');
+  assert.equal((await response.json()).data.id, 7);
+});
+
+test('caller cancellation during body loading aborts without expiring the session', async () => {
+  const env = await app(async () => new Response(new ReadableStream({ start() {} })));
+  const session = await env.imported('session.ts');
+  session.setStoredAuth(user, 'valid.test.token');
+  const controller = new AbortController();
+  const request = session.apiFetch('/api/v1/destinations', { signal: controller.signal });
+  await new Promise(resolve => setImmediate(resolve));
+  const rejection = assert.rejects(request, { name: 'AbortError' });
+  controller.abort();
+  await rejection;
+  assert.equal(session.getStoredToken(), 'valid.test.token');
 });

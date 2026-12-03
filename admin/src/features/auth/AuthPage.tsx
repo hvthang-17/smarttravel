@@ -10,7 +10,6 @@ import {
   AlertTriangleIcon,
   ShieldIcon,
   CheckCircleIcon,
-  MapPinIcon,
   InfoIcon,
 } from '../../components/Icons';
 import { loginApi, registerApi } from '../../core/authApi';
@@ -123,137 +122,14 @@ export const AuthPage: React.FC<AuthPageProps> = ({
 
   return (
     <div className="auth-layout-container">
-      {/* 1. Hero Scenic Banner (Left in Login mode, Slides to Right in Register mode) */}
-      <div className={`auth-hero-banner ${isRegister ? 'is-register' : ''}`}>
-        {/* Scenic Background 1: Golden Bridge (Bà Nà Hills) - Login Mode */}
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            backgroundImage: `linear-gradient(145deg, rgba(3, 4, 94, 0.90) 0%, rgba(0, 119, 182, 0.82) 100%), url("https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1600&q=80")`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            opacity: isRegister ? 0 : 1,
-            transition: 'opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1)',
-            zIndex: 0,
-            backgroundColor: '#03045e',
-          }}
-        />
-
-        {/* Scenic Background 2: Dragon Bridge (Cầu Rồng Sông Hàn) - Register Mode */}
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            backgroundImage: `linear-gradient(145deg, rgba(10, 25, 47, 0.92) 0%, rgba(2, 132, 199, 0.84) 100%), url("https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1600&q=80")`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            opacity: isRegister ? 1 : 0,
-            transition: 'opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1)',
-            zIndex: 0,
-            backgroundColor: '#0a192f',
-          }}
-        />
-
-        {/* Hero Banner Foreground Content */}
-        <div style={{ position: 'relative', zIndex: 1, height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div>
-            {/* Brand Header */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '28px' }}>
-              <div
-                style={{
-                  width: '42px',
-                  height: '42px',
-                  borderRadius: '10px',
-                  backgroundColor: 'rgba(255, 255, 255, 0.16)',
-                  border: '1px solid rgba(255, 255, 255, 0.28)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0,
-                }}
-              >
-                <WavesIcon size={22} color="#ffffff" strokeWidth={2.2} />
-              </div>
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ fontSize: '20px', fontWeight: 700, color: '#ffffff', letterSpacing: '-0.3px' }}>
-                    SmartTravel
-                  </span>
-                  <span
-                    style={{
-                      fontSize: '10px',
-                      fontWeight: 700,
-                      backgroundColor: 'rgba(255, 255, 255, 0.2)',
-                      color: '#ffffff',
-                      padding: '2px 6px',
-                      borderRadius: '4px',
-                      border: '1px solid rgba(255, 255, 255, 0.3)',
-                      textTransform: 'uppercase',
-                    }}
-                  >
-                    ADMIN PORTAL
-                  </span>
-                </div>
-                <div style={{ fontSize: '12px', color: '#cbd5e1' }}>{t("Dữ liệu Du lịch Thông minh Đà Nẵng")} </div>
-              </div>
-            </div>
-
-            {/* Dynamic Landmark Details Synchronized with Mode */}
-            <div key={currentView} className="animate-fade-in">
-              <div className="auth-hero-badge">
-                <MapPinIcon size={14} color="#38bdf8" />
-                <span>{isRegister ? 'Cầu Rồng Sông Hàn, Đà Nẵng' : t('Cầu Vàng Bà Nà Hills, Đà Nẵng')}</span>
-              </div>
-
-              <h2 style={{ fontSize: '26px', fontWeight: 700, lineHeight: 1.35, color: '#ffffff', margin: '0 0 16px 0', letterSpacing: '-0.4px' }}>
-                {isRegister
-                  ? 'Biểu tượng Cầu Rồng và nhịp sống đêm bên dòng sông Hàn'
-                  : t('Hệ thống điều hành và phân tích dữ liệu du lịch Đà Nẵng')}
-              </h2>
-
-              <p style={{ fontSize: '14.5px', color: '#e2e8f0', lineHeight: 1.6, margin: '0 0 28px 0' }}>
-                {isRegister
-                  ? 'Cầu Rồng bắc qua sông Hàn là kiệt tác kiến trúc biểu trưng cho khát vọng phát triển, với màn trình diễn phun lửa, phun nước sống động và chuỗi lễ hội du lịch quốc tế kết nối đôi bờ sông Hàn.'
-                  : t('Nền tảng kiểm soát cơ sở dữ liệu điểm đến, đồng bộ lịch trình khám phá di sản và điều phối phân quyền nhân sự nội bộ.')}
-              </p>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                <div className="auth-hero-feature">
-                  <div className="auth-hero-feature-icon">
-                    <CheckCircleIcon size={14} color="#ffffff" />
-                  </div>
-                  <span style={{ fontSize: '13.5px', color: '#f1f5f9' }}>
-                    {isRegister
-                      ? 'Màn trình diễn phun lửa, phun nước sống động vào các tối cuối tuần bên bờ sông Hàn'
-                      : t('Quản lý điểm đến di sản, biển đảo và ẩm thực địa phương')}
-                  </span>
-                </div>
-                <div className="auth-hero-feature">
-                  <div className="auth-hero-feature-icon">
-                    <CheckCircleIcon size={14} color="#ffffff" />
-                  </div>
-                  <span style={{ fontSize: '13.5px', color: '#f1f5f9' }}>
-                    {isRegister
-                      ? 'Đăng ký tài khoản tham gia đóng góp dữ liệu và trải nghiệm hệ thống SmartTravel'
-                      : t('Chỉ tài khoản quản trị viên được thay đổi dữ liệu và quản lý người dùng')}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Bottom Location Credit */}
-          <div style={{ fontSize: '12px', color: '#e2e8f0', borderTop: '1px solid rgba(255, 255, 255, 0.2)', paddingTop: '16px' }}>
-            {isRegister
-              ? 'Cầu Rồng Đà Nẵng & Sông Hàn lung linh về đêm • SmartTravel Portal © 2026'
-              : t('Cầu Vàng Bà Nà Hills & Bãi biển Mỹ Khê • SmartTravel Portal © 2026')}
-          </div>
+      <aside className="auth-hero-banner">
+        <div className="auth-brand"><WavesIcon size={24} color="currentColor" /> SmartTravel</div>
+        <div className="auth-intro">
+          <h2>{t('Quản trị du lịch Đà Nẵng')}</h2>
+          <p>{t('Quản lý địa điểm, lịch trình và đánh giá trên SmartTravel.')}</p>
         </div>
-      </div>
-
-      {/* 2. Form Panel (Right in Login mode, Slides to Left in Register mode) */}
-      <div className={`auth-form-panel ${isRegister ? 'is-register' : ''}`}>
+      </aside>
+      <div className="auth-form-panel">
         <div className="auth-form-wrapper">
 
           {/* Dynamic Animated View Area */}
