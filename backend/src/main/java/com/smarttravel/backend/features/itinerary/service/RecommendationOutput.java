@@ -31,7 +31,8 @@ final class RecommendationOutput {
                 + ". Hãy kiểm tra giờ mở cửa, ngân sách và thời gian đi hoặc đổi ngày.");
         var days = new ArrayList<ItineraryDay>();
         boolean pricesComplete = true;
-        boolean partial = !missingRequired.isEmpty();
+        boolean partial = !missingRequired.isEmpty() || result.routeAdjusted();
+        if (result.routeAdjusted()) warnings.add("Lịch đã giảm hoạt động sau khi kiểm tra thời gian đi thực tế. Hãy xem lại các ngày và điểm bắt buộc.");
         for (int i = 0; i < result.days().size(); i++) {
             var schedule = result.days().get(i);
             var day = new ItineraryDay();

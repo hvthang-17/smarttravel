@@ -102,6 +102,17 @@ final class RecommendationSchedule {
         return changed;
     }
 
+    Day refit(LocalDate date, List<Stop> selected) {
+        var sequence = new ArrayList<>(selected);
+        Day fitted;
+        while ((fitted = fit(date, sequence)) == null) {
+            var removable = sequence.stream().filter(stop -> !stop.required())
+                    .min(java.util.Comparator.comparingInt(Stop::rank)).orElse(sequence.getLast());
+            sequence.remove(removable);
+        }
+        return fitted;
+    }
+
     private static int start(List<Window> periods, Window allowed, int arrival, int duration) {
         for (var period : periods) {
             var window = allowed.intersect(period);

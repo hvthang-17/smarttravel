@@ -25,6 +25,10 @@ class RecommendationPlannerTest {
     private final OsrmRouting routing = mock(OsrmRouting.class);
     private final RecommendationPlanner planner = new RecommendationPlanner(routing);
 
+    @org.junit.jupiter.api.BeforeEach void routingBudget() {
+        when(routing.enrichmentDeadline()).thenAnswer(call -> System.nanoTime() + java.time.Duration.ofSeconds(3).toNanos());
+    }
+
     @ParameterizedTest
     @CsvSource({"1,relaxed,3", "1,balanced,4", "1,packed,5",
             "2,relaxed,3", "2,balanced,4", "2,packed,5",
@@ -116,7 +120,7 @@ class RecommendationPlannerTest {
         narrow.setLongitude(new BigDecimal("108.201"));
         var flexible = point(2, "BEACH", OPEN, 0L, null);
         when(routing.directions(any(), argThat(point -> point.lon().compareTo(narrow.getLongitude()) == 0),
-                eq("taxi"), anyBoolean())).thenReturn(new OsrmRouting.Leg(9000, 3600, "[[108.20,16.05],[108.201,16.05]]", "PROVIDER"));
+                eq("taxi"), anyBoolean(), anyLong())).thenReturn(new OsrmRouting.Leg(9000, 3600, "[[108.20,16.05],[108.201,16.05]]", "PROVIDER"));
         plan(trip, List.of(narrow, flexible), List.of(), Set.of());
         assertThat(items(trip)).extracting(ItineraryItem::getDestination).containsExactly(flexible);
         assertThat(items(trip).getFirst().getRouteSource()).isEqualTo("HAVERSINE");
@@ -125,6 +129,67 @@ class RecommendationPlannerTest {
 
     private void plan(Itinerary trip, List<Destination> candidates, List<Destination> required, Set<Long> excluded) {
         planner.plan(trip, candidates, required, List.of(), excluded, trip.getPreferredCategoriesSnapshot());
+    }
+
+    @Test
+    void onlySelectedEdgesCallProviderAndSlowRoutesDoNotRestartCandidateSearch() {
+        var trip = trip(1, "relaxed", 100_000L, "BEACH");
+        trip.setOriginLatitude(new BigDecimal("16.04"));
+        trip.setOriginLongitude(new BigDecimal("108.19"));
+        var catalog = IntStream.rangeClosed(1, 80).mapToObj(i -> {
+            var d = point(i, "BEACH", OPEN, 1000L, null);
+            d.setLongitude(new BigDecimal("108.20").add(BigDecimal.valueOf(i, 4)));
+            return d;
+        }).toList();
+        var estimatedTrip = trip(1, "relaxed", 100_000L, "BEACH");
+        estimatedTrip.setOriginLatitude(trip.getOriginLatitude());
+        estimatedTrip.setOriginLongitude(trip.getOriginLongitude());
+        var noNetwork = mock(OsrmRouting.class);
+        new RecommendationPlanner(noNetwork).plan(estimatedTrip, catalog, List.of(), List.of(), Set.of(), List.of("BEACH"));
+        var chosen = items(estimatedTrip).stream().map(ItineraryItem::getLongitude).toList();
+        when(routing.directions(any(), any(), eq("taxi"), anyBoolean(), anyLong())).thenAnswer(call -> {
+            OsrmRouting.Point target = call.getArgument(1);
+            assertThat(chosen).contains(target.lon());
+            return new OsrmRouting.Leg(100000, 6 * 3600, "[[108.19,16.04],[108.2,16.05]]", "PROVIDER");
+        });
+        plan(trip, catalog, List.of(), Set.of());
+        verify(routing, times(chosen.size())).directions(any(), any(), eq("taxi"), anyBoolean(), anyLong());
+        assertThat(items(trip)).hasSizeLessThan(chosen.size());
+        assertThat(trip.getGenerationStatus()).isEqualTo("PARTIAL");
+        assertThat(trip.getWarnings()).anyMatch(w -> w.contains("giảm hoạt động"));
+        assertThat(trip.getTotalEstimatedCost()).isEqualTo(items(trip).size() * 2000L);
+        for (var item : items(trip)) {
+            assertThat(item.getStartTime().plusMinutes(item.getDurationMinutes())).isBeforeOrEqualTo(LocalTime.of(22,0));
+        }
+    }
+
+    @Test
+    void tryingCandidatePlacementsNeverCallsRoutingEvenForUnselectedStops() {
+        var routes = new RecommendationRoutes(routing, "taxi");
+        var fitter = new RecommendationSchedule(null, routes, 4);
+        for (int i = 1; i <= 50; i++) {
+            var d = point(i,"BEACH",OPEN,0L,null);
+            var stop = new RecommendationSchedule.Stop(d,"BEACH",45,0L,
+                    RecommendationSchedule.readHours(d),false,false,true,100);
+            assertThat(fitter.fit(LocalDate.of(2026,11,16),List.of(stop))).isNotNull();
+        }
+        verifyNoInteractions(routing);
+    }
+
+    @Test
+    void finalRoutingKeepsRequiredStopWhenOptionalActivitiesMustBeRemoved() {
+        var trip = trip(1,"relaxed",100_000L,"BEACH");
+        trip.setOriginLatitude(new BigDecimal("16.04"));
+        trip.setOriginLongitude(new BigDecimal("108.19"));
+        var required = point(1,"BEACH",OPEN,4000L,null);
+        var optional = point(2,"BEACH",OPEN,3000L,null);
+        optional.setLongitude(new BigDecimal("108.21"));
+        when(routing.directions(any(),any(),eq("taxi"),anyBoolean(),anyLong())).thenReturn(
+                new OsrmRouting.Leg(100000,6*3600,"[[108.19,16.04],[108.2,16.05]]","PROVIDER"));
+        plan(trip,List.of(optional),List.of(required),Set.of());
+        assertThat(items(trip)).extracting(ItineraryItem::getDestination).containsExactly(required);
+        assertThat(trip.getTotalEstimatedCost()).isEqualTo(8000);
+        assertThat(trip.getGenerationStatus()).isEqualTo("PARTIAL");
     }
 
     private static List<ItineraryItem> items(Itinerary trip) {

@@ -42,9 +42,8 @@ final class RecommendationPlanner {
                 new RecommendationRoutes(routing, trip.getTransport()), minimum + 1);
         var search = new Search(trip, schedule, candidates);
         var result = search.solve();
-        for (int pass = 0; pass < 2 && schedule.enrich(result.days); pass++) {
-            result = search.solve();
-        }
+        schedule.enrich(result.days);
+        result.revalidate(trip, schedule);
         RecommendationOutput.publish(trip, candidates, result, minimum, schedule);
     }
 
@@ -239,11 +238,29 @@ final class RecommendationPlanner {
         private final Set<Long> used = new HashSet<>();
         private Long featured;
         private long cost;
+        private boolean routeAdjusted;
 
         List<Day> days() { return days; }
         Set<Long> used() { return used; }
         Long featured() { return featured; }
         long cost() { return cost; }
+        boolean routeAdjusted() { return routeAdjusted; }
+
+        void revalidate(Itinerary trip, RecommendationSchedule schedule) {
+            used.clear();
+            cost = 0;
+            for (int i = 0; i < days.size(); i++) {
+                var original = days.get(i);
+                var fitted = schedule.refit(trip.getStartDate().plusDays(i), original.stops());
+                routeAdjusted |= fitted.visits().size() < original.visits().size();
+                days.set(i, fitted);
+                for (var stop : fitted.stops()) {
+                    used.add(stop.id());
+                    if (stop.unitPrice() != null) cost += stop.unitPrice() * trip.getTravelersCount();
+                }
+            }
+            if (!used.contains(featured)) featured = null;
+        }
 
         Plan(int size) {
             days = new ArrayList<>(Collections.nCopies(size, new Day(List.of(), 0)));

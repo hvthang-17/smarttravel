@@ -37,13 +37,13 @@ public class ActivityEdit {
         write = new TransactionTemplate(manager);
     }
 
-    private record Prepared(Itinerary trip, Set<Long> routeDays) {}
+    private record Prepared(Itinerary trip, Set<Long> routeDays, Set<ActivityRoutes.Leg> routeLegs) {}
     private record Stop(Long destination, String latitude, String longitude) {}
 
     @Transactional(propagation = Propagation.NOT_SUPPORTED)
     public Itinerary update(String email, long id, UpdateActivitiesRequest request) {
         var prepared = Objects.requireNonNull(read.execute(status -> prepare(email, id, request)));
-        calculation.recalculate(prepared.trip(), prepared.routeDays());
+        calculation.recalculateAffected(prepared.trip(), prepared.routeLegs());
         return write.execute(status -> commit(email, id, request, prepared));
     }
 
@@ -60,27 +60,32 @@ public class ActivityEdit {
             }
         }
         entityManager.clear();
+        var routes = ActivityRoutes.snapshot(trip);
         var previous = TripConstraints.activityIds(trip);
         var changed = ItineraryEditor.apply(trip, request, destination -> Optional.ofNullable(replacements.get(destination)), () -> {});
         constraints.verifyActivities(trip, previous);
-        return new Prepared(trip, request.isRecalculateAll() ? null : changed);
+        return new Prepared(trip, request.isRecalculateAll() ? null : changed, ActivityRoutes.affected(trip, routes, request));
     }
 
     private Itinerary commit(String email, long id, UpdateActivitiesRequest request, Prepared prepared) {
         var trip = trips.lockById(id).orElseThrow(() -> missing(id));
         ItineraryService.requireOwner(trip, email);
         var previous = TripConstraints.activityIds(trip);
+        var routes = ActivityRoutes.snapshot(trip);
         var changed = ItineraryEditor.apply(trip, request, destinations, trips::flush);
         constraints.verifyActivities(trip, previous);
         Set<Long> routeDays = request.isRecalculateAll() ? null : changed;
         if (!Objects.equals(routeDays, prepared.routeDays())) throw changedRoute();
+        if (!ActivityRoutes.affected(trip, routes, request).equals(prepared.routeLegs())) throw changedRoute();
         for (var day : trip.getDays()) {
             if (routeDays != null && !routeDays.contains(day.getId())) continue;
             var calculated = prepared.trip().getDays().stream().filter(d -> d.getId().equals(day.getId())).findFirst().orElseThrow(ActivityEdit::changedRoute);
-            if (!path(day).equals(path(calculated))) throw changedRoute();
+            if (!path(day).equals(path(calculated))
+                    || !ActivityRoutes.path(trip, day).equals(ActivityRoutes.path(prepared.trip(), calculated))) throw changedRoute();
             var target = ordered(day); var source = ordered(calculated);
             for (int index = 0; index < target.size(); index++) {
                 var item = target.get(index); var result = source.get(index);
+                if (!prepared.routeLegs().contains(new ActivityRoutes.Leg(day.getId(), item.getSequenceOrder()))) continue;
                 item.setRouteSource(result.getRouteSource());
                 item.setRoutePolyline(result.getRoutePolyline());
                 item.setTravelDistanceM(result.getTravelDistanceM());

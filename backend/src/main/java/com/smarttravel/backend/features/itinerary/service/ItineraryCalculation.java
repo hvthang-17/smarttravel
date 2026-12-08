@@ -33,9 +33,17 @@ public final class ItineraryCalculation {
     }
 
     void recalculate(Itinerary itinerary, Set<Long> routeDays) {
+        calculate(itinerary, (day, item) -> routeDays == null || routeDays.contains(day.getId()));
+    }
+
+    void recalculateAffected(Itinerary itinerary, Set<ActivityRoutes.Leg> legs) {
+        calculate(itinerary, (day, item) -> legs.contains(new ActivityRoutes.Leg(day.getId(), item.getSequenceOrder())));
+    }
+
+    private void calculate(Itinerary itinerary, java.util.function.BiPredicate<ItineraryDay, ItineraryItem> recalculateRoute) {
         long total = 0;
         boolean complete = true;
-        long deadline = System.nanoTime() + java.time.Duration.ofSeconds(3).toNanos();
+        long deadline = routing.enrichmentDeadline();
         for (ItineraryDay day : itinerary.getDays()) {
             boolean hasDayOrigin = day.getOriginLatitude() != null && day.getOriginLongitude() != null;
             BigDecimal previousLat = hasDayOrigin ? day.getOriginLatitude() : itinerary.getOriginLatitude();
@@ -49,10 +57,10 @@ public final class ItineraryCalculation {
                     if (Long.MAX_VALUE - total < cost) throw new IllegalArgumentException("Tổng chi phí vượt giới hạn");
                     total += cost;
                 }
-                if (routeDays == null || routeDays.contains(day.getId())) {
+                if (recalculateRoute.test(day, item)) {
                     var from = RecommendationSchedule.coordinate(previousLat, previousLon);
                     var to = RecommendationSchedule.coordinate(item.getLatitude(), item.getLongitude());
-                    applyLeg(item, resolveLeg(routing, from, to, itinerary.getTransport(), System.nanoTime() < deadline));
+                    applyLeg(item, resolveLeg(routing, from, to, itinerary.getTransport(), deadline));
                 }
                 previousLat = item.getLatitude();
                 previousLon = item.getLongitude();
@@ -79,6 +87,13 @@ public final class ItineraryCalculation {
                                       String transport, boolean allowNetwork) {
         if (from == null || to == null) return null;
         var result = routing.directions(from, to, transport, allowNetwork);
+        return result == null ? estimate(from, to, transport) : result;
+    }
+
+    static OsrmRouting.Leg resolveLeg(OsrmRouting routing, OsrmRouting.Point from, OsrmRouting.Point to,
+                                      String transport, long deadline) {
+        if (from == null || to == null) return null;
+        var result = routing.directions(from, to, transport, deadline - System.nanoTime() > 0, deadline);
         return result == null ? estimate(from, to, transport) : result;
     }
 
