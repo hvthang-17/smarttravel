@@ -21,25 +21,26 @@ class DestinationCard extends StatelessWidget {
     final image = destinationImageUrl(destination.imageUrl);
     final id = destination.id;
 
-    Color badgeBg = const Color(0xFFE0F2FE);
-    Color badgeText = const Color(0xFF0284C7);
-    if (destination.category.contains('Văn hóa')) {
-      badgeBg = const Color(0xFFF3E8FF);
-      badgeText = const Color(0xFF7E22CE);
-    } else if (destination.category.contains('Ẩm thực')) {
-      badgeBg = const Color(0xFFFFEDD5);
-      badgeText = const Color(0xFFC2410C);
-    } else if (destination.category.contains('Check-in')) {
-      badgeBg = const Color(0xFFFEF3C7);
-      badgeText = const Color(0xFFB45309);
-    }
+    final (badgeBg, badgeText, fallbackIcon) = switch (destination.categoryCode) {
+      'BEACH' => (AppTheme.lagoonSurface, const Color(0xFF145D50), Icons.beach_access),
+      'CULTURE' => (const Color(0xFFF1E8F8), const Color(0xFF653485), Icons.account_balance),
+      'FOOD' => (AppTheme.secondarySurface, AppTheme.secondaryCoral, Icons.restaurant),
+      'CHECKIN' => (const Color(0xFFFBE9EA), const Color(0xFF913D50), Icons.photo_camera_outlined),
+      'CAFE' => (const Color(0xFFF1E6DC), const Color(0xFF704525), Icons.coffee),
+      'NIGHTLIFE' => (const Color(0xFFE7EAFE), const Color(0xFF3D4785), Icons.nightlife),
+      _ => (AppTheme.primarySurface, AppTheme.seaDeep, Icons.place_outlined),
+    };
+    final fallback = ColoredBox(
+      color: badgeBg,
+      child: Center(child: Icon(fallbackIcon, color: badgeText, size: 36)),
+    );
 
     return InkWell(
       onTap: destination.id == null ? null : () => context.push('/destinations/${destination.id}'),
       borderRadius: BorderRadius.circular(16),
       child: Container(
         decoration: BoxDecoration(
-          color: AppTheme.surfaceCard,
+          color: Color.lerp(AppTheme.surfaceCard, badgeBg, .55),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: AppTheme.borderSubtle),
           boxShadow: [
@@ -62,7 +63,7 @@ class DestinationCard extends StatelessWidget {
                       ? Image.network(
                           image,
                           fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) => _buildFallbackCover(),
+                          errorBuilder: (_, __, ___) => fallback,
                           loadingBuilder: (context, child, progress) {
                             if (progress == null) return child;
                             return Container(
@@ -73,7 +74,7 @@ class DestinationCard extends StatelessWidget {
                             );
                           },
                         )
-                      : _buildFallbackCover(),
+                      : fallback,
 
                   if (id != null) Positioned(
                     top: 4,
@@ -134,31 +135,4 @@ class DestinationCard extends StatelessWidget {
     );
   }
 
-  Widget _buildFallbackCover() {
-    return Container(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            AppTheme.primaryBlue.withValues(alpha: 0.5),
-            const Color(0xFF023E8A).withValues(alpha: 0.8),
-          ],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-      ),
-      child: Center(
-        child: Icon(
-          destination.category.contains('Biển')
-              ? Icons.beach_access
-              : destination.category.contains('Ẩm thực')
-                  ? Icons.restaurant
-                  : destination.category.contains('Văn hóa')
-                      ? Icons.account_balance
-                      : Icons.landscape,
-          size: 36,
-          color: Colors.white.withValues(alpha: 0.85),
-        ),
-      ),
-    );
-  }
 }
