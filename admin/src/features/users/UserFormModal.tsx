@@ -1,18 +1,19 @@
 import { t } from '../../core/language';
 import { useDialogFocus } from '../../components/useDialogFocus';
-import React, { useState, useEffect } from 'react';
+import React from 'react';
+import { useUserForm } from './useUserForm';
+import { UserStatusFields } from './UserStatusFields';
 import {
   XIcon,
   EyeIcon,
   EyeOffIcon,
   ShieldCheckIcon,
-  ShieldIcon,
   UserIcon,
 } from '../../components/Icons';
 import { CreateUserData, ManagedUser, UpdateUserData } from '../../core/userApi';
 import { RoleType } from '../../types/auth';
 
-interface UserFormModalProps {
+export interface UserFormModalProps {
   isOpen: boolean;
   mode: 'create' | 'edit';
   user: ManagedUser | null;
@@ -31,108 +32,14 @@ export const UserFormModal: React.FC<UserFormModalProps> = ({
   onSubmitCreate,
   onSubmitEdit,
 }) => {
-  const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
-  const [role, setRole] = useState<RoleType>('ROLE_USER');
-  const [status, setStatus] = useState<'ACTIVE' | 'LOCKED'>('ACTIVE');
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const {
+    fullName, setFullName, email, setEmail, password,
+    setPassword, showPassword, setShowPassword, role, setRole,
+    status, setStatus, errors, setErrors, handleSubmit,
+    handleBackdropClick,
+  } = useUserForm({ isOpen, mode, user, loading, onClose, onSubmitCreate, onSubmitEdit });
   const dialogRef = useDialogFocus(isOpen);
-
-  // Reset or initialize form values
-  useEffect(() => {
-    if (isOpen) {
-      if (mode === 'edit' && user) {
-        setFullName(user.fullName || '');
-        setEmail(user.email || '');
-        setPassword('');
-        setRole(user.role || 'ROLE_USER');
-        setStatus(user.status === 'LOCKED' ? 'LOCKED' : 'ACTIVE');
-      } else {
-        setFullName('');
-        setEmail('');
-        setPassword('');
-        setRole('ROLE_USER');
-        setStatus('ACTIVE');
-      }
-      setShowPassword(false);
-      setErrors({});
-    }
-  }, [isOpen, mode, user]);
-
-  // Handle Escape key
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOpen && !loading) {
-        onClose();
-      }
-    };
-    if (isOpen) {
-      window.addEventListener('keydown', handleKeyDown);
-    }
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, loading, onClose]);
-
   if (!isOpen) return null;
-
-  const validate = (): boolean => {
-    const nextErrors: Record<string, string> = {};
-
-    if (!fullName.trim()) {
-      nextErrors.fullName = t('Họ và tên không được để trống');
-    } else if (fullName.trim().length < 2) {
-      nextErrors.fullName = t('Họ và tên phải có tối thiểu 2 ký tự');
-    }
-
-    if (mode === 'create') {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!email.trim()) {
-        nextErrors.email = t('Email không được để trống');
-      } else if (!emailRegex.test(email.trim())) {
-        nextErrors.email = t('Địa chỉ email không đúng định dạng');
-      }
-
-      if (!password) {
-        nextErrors.password = t('Mật khẩu khởi tạo không được để trống');
-      } else if (password.length < 8 || password.length > 72) {
-        nextErrors.password = t('Mật khẩu phải có 8–72 ký tự');
-      }
-    } else if (password && (password.length < 8 || password.length > 72)) {
-      nextErrors.password = t('Mật khẩu mới phải có 8–72 ký tự');
-    }
-
-    setErrors(nextErrors);
-    return Object.keys(nextErrors).length === 0;
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!validate() || loading) return;
-
-    if (mode === 'create' && onSubmitCreate) {
-      await onSubmitCreate({
-        fullName: fullName.trim(),
-        email: email.trim().toLowerCase(),
-        password,
-        role,
-        status,
-      });
-    } else if (mode === 'edit' && user && onSubmitEdit) {
-      await onSubmitEdit(user.id, {
-        fullName: fullName.trim(),
-        role,
-        status,
-        ...(password ? { password } : {}),
-      });
-    }
-  };
-
-  const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (e.target === e.currentTarget && !loading) {
-      onClose();
-    }
-  };
 
   const rolesList: { key: RoleType; label: string; desc: string; icon: React.ReactNode }[] = [
     {
@@ -326,65 +233,7 @@ export const UserFormModal: React.FC<UserFormModalProps> = ({
               </div>
             </div>
 
-            {/* Status Selection */}
-            <div className="user-form-group" style={{ marginBottom: 0 }}>
-              <label className="user-form-label">{t("Trạng thái tài khoản")}</label>
-              <div style={{ display: 'flex', gap: '12px' }}>
-                <label
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    padding: '8px 14px',
-                    borderRadius: '8px',
-                    border: status === 'ACTIVE' ? '1.5px solid #059669' : '1px solid #e2e8f0',
-                    backgroundColor: status === 'ACTIVE' ? '#ecfdf5' : '#ffffff',
-                    cursor: loading ? 'not-allowed' : 'pointer',
-                    fontSize: '13px',
-                    fontWeight: 500,
-                    color: status === 'ACTIVE' ? '#065f46' : '#475569',
-                    flex: 1,
-                  }}
-                >
-                  <input
-                    type="radio"
-                    name="user-status"
-                    value="ACTIVE"
-                    checked={status === 'ACTIVE'}
-                    onChange={() => setStatus('ACTIVE')}
-                    disabled={loading}
-                  />
-                  <span>{t("Đang hoạt động")}</span>
-                </label>
-
-                <label
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    padding: '8px 14px',
-                    borderRadius: '8px',
-                    border: status === 'LOCKED' ? '1.5px solid #dc2626' : '1px solid #e2e8f0',
-                    backgroundColor: status === 'LOCKED' ? '#fef2f2' : '#ffffff',
-                    cursor: loading ? 'not-allowed' : 'pointer',
-                    fontSize: '13px',
-                    fontWeight: 500,
-                    color: status === 'LOCKED' ? '#991b1b' : '#475569',
-                    flex: 1,
-                  }}
-                >
-                  <input
-                    type="radio"
-                    name="user-status"
-                    value="LOCKED"
-                    checked={status === 'LOCKED'}
-                    onChange={() => setStatus('LOCKED')}
-                    disabled={loading}
-                  />
-                  <span>{t("Tạm khóa tài khoản")}</span>
-                </label>
-              </div>
-            </div>
+            <UserStatusFields status={status} setStatus={setStatus} loading={loading} />
           </div>
 
           {/* Modal Footer */}
