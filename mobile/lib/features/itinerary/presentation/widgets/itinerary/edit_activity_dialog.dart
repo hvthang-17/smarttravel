@@ -54,7 +54,7 @@ class _EditActivityDialogState extends State<EditActivityDialog> {
               validator: (value) {
                 final time = value?.trim() ?? '';
                 return time.isEmpty || RegExp(r'^(?:[01]\d|2[0-3]):[0-5]\d$').hasMatch(time)
-                    ? null : 'Nhập giờ theo dạng HH:mm';
+                    ? null : AppLanguage.text(context, 'Nhập giờ theo dạng HH:mm');
               },
             ),
             TextFormField(
@@ -66,7 +66,7 @@ class _EditActivityDialogState extends State<EditActivityDialog> {
                 if (value == null || value.isEmpty) return null;
                 final minutes = int.tryParse(value);
                 return minutes != null && minutes >= 1 && minutes <= 1440
-                    ? null : 'Nhập từ 1 đến 1440 phút';
+                    ? null : AppLanguage.text(context, 'Nhập từ 1 đến 1440 phút');
               },
             ),
             TextFormField(

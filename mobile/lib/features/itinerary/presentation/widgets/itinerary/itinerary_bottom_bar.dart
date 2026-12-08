@@ -23,7 +23,7 @@ class ItineraryBottomBar extends StatelessWidget {
     return SafeArea(top: false, child: Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: const BoxDecoration(
-        color: Colors.white,
+        color: AppTheme.primarySurface,
         border: Border(top: BorderSide(color: AppTheme.borderSubtle)),
       ),
       child: Wrap(

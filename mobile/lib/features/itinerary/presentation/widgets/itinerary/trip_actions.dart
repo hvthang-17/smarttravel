@@ -4,7 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:smarttravel_mobile/features/auth/presentation/providers/auth_provider.dart';
 import '../../../data/models/itinerary_model.dart';
-import '../../../data/repositories/itinerary_repository.dart';
+import 'package:smarttravel_mobile/features/itinerary/presentation/providers/itinerary_repository_provider.dart';
+import 'package:smarttravel_mobile/features/itinerary/data/models/trip_failure.dart';
 import '../../providers/itinerary_provider.dart';
 import 'share_itinerary_dialog.dart';
 
@@ -66,7 +67,13 @@ class _TripActionsState extends ConsumerState<TripActions> {
       })));
     } catch (error) {
       if (mounted && ref.read(authNotifierProvider).token == token) {
-        messenger.showSnackBar(SnackBar(content: AppText(error.toString().replaceFirst('Exception: ', ''))));
+        final fallback = switch (action) {
+          _Action.rename => 'Không đổi được tên chuyến đi. Hãy thử lại.',
+          _Action.copy => 'Không sao chép được chuyến đi. Hãy thử lại.',
+          _Action.delete => 'Không xóa được chuyến đi. Hãy thử lại.',
+          _ => 'Chưa thực hiện được thao tác. Hãy thử lại.',
+        };
+        messenger.showSnackBar(SnackBar(content: AppText(tripFailureText(error, fallback))));
       }
     } finally {
       if (mounted) setState(() => _busy = false);

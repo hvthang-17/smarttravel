@@ -1,6 +1,9 @@
 import 'package:smarttravel_mobile/core/localization/app_language.dart';
+import 'package:smarttravel_mobile/core/utils/vietnamese_currency.dart';
 import 'package:smarttravel_mobile/core/utils/destination_categories.dart';
 import 'package:flutter/material.dart';
+
+import 'budget_limit_notice.dart';
 
 class BudgetHealthMeter extends StatelessWidget {
   final int totalEstimatedCost;
@@ -33,19 +36,6 @@ class BudgetHealthMeter extends StatelessWidget {
     return greenSafe;
   }
 
-  String _formatVnd(int amount) {
-    final str = amount.toString();
-    final buffer = StringBuffer();
-    int count = 0;
-    for (int i = str.length - 1; i >= 0; i--) {
-      buffer.write(str[i]);
-      count++;
-      if (count % 3 == 0 && i != 0) {
-        buffer.write('.');
-      }
-    }
-    return buffer.toString().split('').reversed.join('');
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -56,9 +46,9 @@ class BudgetHealthMeter extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const AppText('Chưa đủ dữ liệu chi phí', style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF334155))),
           const SizedBox(height: 8),
-          AppText('Chi phí đã biết: ${_formatVnd(totalEstimatedCost)} VNĐ'),
+          AppText('Chi phí đã biết: ${formatVndAmount(totalEstimatedCost)} VNĐ'),
           const AppText('Chưa thể kết luận ngân sách còn lại. Một số hoạt động chưa có giá.'),
-          ...categoryBreakdown.entries.map((entry) => AppText('${categoryLabel(entry.key)}: ${_formatVnd(entry.value)} VNĐ (đã biết)')),
+          ...categoryBreakdown.entries.map((entry) => AppText('${categoryLabel(entry.key)}: ${formatVndAmount(entry.value)} VNĐ (đã biết)')),
           if (onAdjustBudget != null) TextButton(onPressed: onAdjustBudget, child: const AppText('Điều chỉnh ngân sách')),
         ]),
       );
@@ -90,7 +80,6 @@ class BudgetHealthMeter extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Header Row
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -139,7 +128,6 @@ class BudgetHealthMeter extends StatelessWidget {
 
           const SizedBox(height: 12),
 
-          // Big number: Used / Max
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
@@ -148,7 +136,7 @@ class BudgetHealthMeter extends StatelessWidget {
               textBaseline: TextBaseline.alphabetic,
               children: [
                 AppText(
-                  '${_formatVnd(totalEstimatedCost)} ',
+                  '${formatVndAmount(totalEstimatedCost)} ',
                   style: TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.w700,
@@ -156,7 +144,7 @@ class BudgetHealthMeter extends StatelessWidget {
                   ),
                 ),
                 AppText(
-                  '/ ${_formatVnd(maxBudgetVnd)} VNĐ',
+                  '/ ${formatVndAmount(maxBudgetVnd)} VNĐ',
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
@@ -169,7 +157,6 @@ class BudgetHealthMeter extends StatelessWidget {
 
           const SizedBox(height: 10),
 
-          // Progress bar
           ClipRRect(
             borderRadius: BorderRadius.circular(999),
             child: LinearProgressIndicator(
@@ -182,7 +169,6 @@ class BudgetHealthMeter extends StatelessWidget {
 
           const SizedBox(height: 8),
 
-          // Status & Remaining
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -196,8 +182,8 @@ class BudgetHealthMeter extends StatelessWidget {
               ),
               AppText(
                 isOverbudget
-                    ? 'Vượt: ${_formatVnd(-remainingVnd)} VNĐ'
-                    : 'Còn lại: ${_formatVnd(remainingVnd)} VNĐ',
+                    ? 'Vượt: ${formatVndAmount(-remainingVnd)} VNĐ'
+                    : 'Còn lại: ${formatVndAmount(remainingVnd)} VNĐ',
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -207,83 +193,14 @@ class BudgetHealthMeter extends StatelessWidget {
             ],
           ),
 
-          // Overbudget Warning Banner (US-04, US-05)
-          if (isOverbudget) ...[
-            const SizedBox(height: 14),
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: const Color(0xFFFDF2F0),
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: redOverbudget),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Icon(
-                    Icons.warning_amber_rounded,
-                    color: redOverbudget,
-                    size: 20,
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const AppText(
-                          'Cảnh báo vượt ngân sách dự kiến',
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                            color: redOverbudget,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        AppText(
-                          'Tổng chi phí vượt ${_formatVnd(-remainingVnd)} VNĐ so với hạn mức ban đầu. Hãy cân nhắc điều chỉnh hoặc tăng ngân sách.',
-                          style: const TextStyle(
-                            fontSize: 12,
-                            color: Color(0xFF475569),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
+          if (isOverbudget || isWarning)
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: BudgetLimitNotice(
+                excess: isOverbudget ? formatVndAmount(-remainingVnd) : null,
               ),
             ),
-          ] else if (isWarning) ...[
-            const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              decoration: BoxDecoration(
-                color: const Color(0xFFFEF9E7),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: yellowWarning),
-              ),
-              child: const Row(
-                children: [
-                  Icon(
-                    Icons.info_outline,
-                    color: Color(0xFFB45309),
-                    size: 18,
-                  ),
-                  SizedBox(width: 8),
-                  Expanded(
-                    child: AppText(
-                      'Chi phí đã chạm ngưỡng ≥ 85% hạn mức.',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Color(0xFFB45309),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
 
-          // Category breakdown mini preview
           if (categoryBreakdown.isNotEmpty) ...[
             const Divider(height: 24, color: Color(0xFFE2E8F0)),
             const AppText(
@@ -306,7 +223,7 @@ class BudgetHealthMeter extends StatelessWidget {
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: AppText(
-                    '${entry.key}: ${_formatVnd(entry.value)} đ',
+                    '${categoryLabel(entry.key)}: ${formatVndAmount(entry.value)} đ',
                     style: const TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w500,

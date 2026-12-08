@@ -1,4 +1,5 @@
 import 'package:smarttravel_mobile/core/localization/app_language.dart';
+import 'package:smarttravel_mobile/core/utils/vietnamese_currency.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:smarttravel_mobile/core/theme/app_theme.dart';
@@ -13,34 +14,18 @@ class MyTripCard extends StatelessWidget {
     required this.trip,
   });
 
-  String _formatVnd(int amount) {
-    final str = amount.toString();
-    final buffer = StringBuffer();
-    int count = 0;
-    for (int i = str.length - 1; i >= 0; i--) {
-      buffer.write(str[i]);
-      count++;
-      if (count % 3 == 0 && i != 0) {
-        buffer.write('.');
-      }
-    }
-    return buffer.toString().split('').reversed.join('');
-  }
 
   @override
   Widget build(BuildContext context) {
-    Color dotColor = AppTheme.primaryBlue;
     String statusLabel = 'Hiện tại / sắp tới';
     Color statusBg = const Color(0xFFE0F2FE);
-    Color statusText = const Color(0xFF0284C7);
+    Color statusText = AppTheme.seaDeep;
 
     if (trip.status == 'DRAFT') {
-      dotColor = AppTheme.secondaryCoral;
       statusLabel = 'Nháp';
       statusBg = const Color(0xFFFFEDD5);
-      statusText = const Color(0xFFC2410C);
+      statusText = AppTheme.secondaryCoral;
     } else if (trip.period == 'HISTORY') {
-      dotColor = const Color(0xFF94A3B8);
       statusLabel = 'Đã đi';
       statusBg = const Color(0xFFF1F5F9);
       statusText = AppTheme.textMuted;
@@ -83,43 +68,22 @@ class MyTripCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Row(
-                        children: [
-                          Container(
-                            width: 8,
-                            height: 8,
-                            decoration: BoxDecoration(color: dotColor, shape: BoxShape.circle),
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: AppText(
-                              trip.title,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                                color: AppTheme.textPrimary,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                      decoration: BoxDecoration(color: statusBg, borderRadius: BorderRadius.circular(12)),
-                      child: AppText(
-                        statusLabel,
-                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: statusText),
-                      ),
-                    ),
-                  ],
+                Text(trip.title,
+                  maxLines: 3, overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700, color: AppTheme.textPrimary,
+                  )),
+                const SizedBox(height: 6),
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: statusBg, borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    child: AppText(statusLabel, style: TextStyle(
+                      fontSize: 11, fontWeight: FontWeight.w700, color: statusText,
+                    )),
+                  ),
                 ),
                 const SizedBox(height: 10),
                 Row(
@@ -142,7 +106,7 @@ class MyTripCard extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   decoration: BoxDecoration(
-                    color: AppTheme.bgCanvas,
+                    color: AppTheme.secondarySurface,
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(color: AppTheme.borderSubtle),
                   ),
@@ -154,7 +118,7 @@ class MyTripCard extends StatelessWidget {
                           const Icon(Icons.payments_outlined, size: 18, color: AppTheme.primaryBlue),
                           const SizedBox(width: 8),
                           Flexible(child: AppText(
-                            '${_formatVnd(trip.totalEstimatedCost)} VNĐ${trip.costComplete ? '' : ' (đã biết)'}',
+                            '${formatVndAmount(trip.totalEstimatedCost)} VNĐ${trip.costComplete ? '' : ' (đã biết)'}',
                             style: const TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.bold,

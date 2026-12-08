@@ -1,14 +1,10 @@
 import 'package:dio/dio.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:smarttravel_mobile/core/network/api_client.dart';
-import 'package:smarttravel_mobile/features/auth/presentation/providers/auth_provider.dart';
 import 'package:smarttravel_mobile/features/itinerary/data/models/itinerary_model.dart';
+import 'package:smarttravel_mobile/features/itinerary/data/models/trip_failure.dart';
 import 'package:smarttravel_mobile/features/itinerary/data/models/trip_management_models.dart';
 
-final itineraryRepositoryProvider = Provider<ItineraryRepository>((ref) {
-  final token = ref.watch(authNotifierProvider.select((session) => session.token));
-  return ItineraryRepository(ref.read(dioProvider), sessionToken: token);
-});
+part 'itinerary_sharing_api.dart';
+part 'itinerary_generation_api.dart';
 
 class ItineraryConflictException implements Exception {
   const ItineraryConflictException();
@@ -16,10 +12,19 @@ class ItineraryConflictException implements Exception {
   String toString() => 'Lịch trình đã thay đổi trên máy chủ. Bản sửa của bạn vẫn được giữ.';
 }
 
+class GenerationRejected implements Exception {
+  const GenerationRejected(this.message, this.status);
+  final String message;
+  final int? status;
+  @override
+  String toString() => message;
+}
+
 class ItineraryRepository {
   final Dio dio;
   final String? sessionToken;
   List<ItineraryResponseModel>? _savedTrips;
+  static const detailCacheCapacity = 64;
   final _savedDetails = <int, ItineraryResponseModel>{};
   final _cachedTripReads = <int>{};
   final _tripPages = <(String, String, int), SavedTripPage>{};
@@ -43,7 +48,7 @@ class ItineraryRepository {
       _tripPages[key] = result;
       if (_tripPages.length > 16) _tripPages.remove(_tripPages.keys.first);
       for (final trip in result.items) {
-        _savedDetails[trip.id] = trip;
+        _cacheDetail(trip);
       }
       return result;
     } on DioException catch (error) {
@@ -52,7 +57,7 @@ class ItineraryRepository {
         return SavedTripPage(cached.items, cached.hasNext, cached.total, cached: true);
       }
       if ([401, 403].contains(error.response?.statusCode)) _tripPages.clear();
-      throw Exception(_message(error, 'Không tải được danh sách chuyến đi.'));
+      throw TripFailure.fromDio(error, 'Không tải được danh sách chuyến đi.');
     }
   }
 
@@ -71,7 +76,7 @@ class ItineraryRepository {
       _savedTrips = _savedTrips?.where((trip) => trip.id != id).toList();
       _tripPages.clear();
     } on DioException catch (error) {
-      throw Exception(_message(error, 'Không thể xóa lịch trình.'));
+      throw TripFailure.fromDio(error, 'Không xóa được chuyến đi. Hãy thử lại.');
     }
   }
 
@@ -85,14 +90,12 @@ class ItineraryRepository {
       _tripPages.clear();
       return trip;
     } on DioException catch (error) {
-      throw Exception(_message(error, 'Không thể cập nhật lịch trình.'));
+      throw TripFailure.fromDio(error, 'Không thể cập nhật lịch trình. Hãy thử lại.');
     }
   }
 
-  String _message(DioException error, String fallback) {
-    final body = error.response?.data;
-    return body is Map && body['message'] is String ? body['message'] as String : fallback;
-  }
+  String _message(DioException error, String fallback) =>
+      TripFailure.fromDio(error, fallback).message;
 
   bool usedCachedTrip(int id) => _cachedTripReads.contains(id);
 
@@ -102,23 +105,52 @@ class ItineraryRepository {
           error.type != DioExceptionType.cancel &&
           error.type != DioExceptionType.badCertificate);
 
+  void _cacheDetail(ItineraryResponseModel trip) {
+    if (trip.status != 'SAVED') return;
+    _savedDetails.remove(trip.id);
+    _savedDetails[trip.id] = trip;
+    if (_savedDetails.length > detailCacheCapacity) {
+      _cachedTripReads.remove(_savedDetails.keys.first);
+      _savedDetails.remove(_savedDetails.keys.first);
+    }
+  }
+
+  ItineraryResponseModel? _cachedDetail(int id) {
+    final trip = _savedDetails.remove(id);
+    if (trip != null) _savedDetails[id] = trip;
+    return trip;
+  }
+
   void _rememberDetail(ItineraryResponseModel trip) {
     if (trip.status != 'SAVED') return;
     _cachedTripReads.remove(trip.id);
-    _savedDetails[trip.id] = trip;
+    _cacheDetail(trip);
     final trips = _savedTrips;
     if (trips == null) return;
     _savedTrips = List.unmodifiable(trips.any((saved) => saved.id == trip.id)
         ? trips.map((saved) => saved.id == trip.id ? trip : saved)
-        : [trip, ...trips]);
+        : [trip, ...trips].take(detailCacheCapacity));
   }
 
-  Future<List<ItineraryResponseModel>> getDrafts(String token) async {
-    final response = await dio.get<Map<String, dynamic>>('/itineraries/drafts',
-      options: Options(headers: {'Authorization': 'Bearer $token'}));
-    final items = response.data?['data'] as List<dynamic>?;
-    if (items == null) throw const FormatException('Không đọc được bản nháp');
-    return items.whereType<Map<String, dynamic>>().map(ItineraryResponseModel.fromJson).toList();
+  Future<SavedTripPage> getDraftPage(String token, int page) async {
+    final response = await dio.get<Map<String, dynamic>>('/itineraries/drafts/page',
+      options: Options(headers: {'Authorization': 'Bearer $token'}),
+      queryParameters: {'page': page});
+    final data = response.data?['data'];
+    if (data is! Map<String, dynamic>) {
+      throw const FormatException('Không đọc được bản nháp');
+    }
+    return SavedTripPage.fromJson(data);
+  }
+
+  Future<({int total, int completed, int destinations})> getProfileStats() async {
+    final response = await dio.get<Map<String, dynamic>>('/itineraries/stats', options: _privateOptions());
+    final data = response.data?['data'] as Map<String, dynamic>;
+    return (
+      total: data['total'] as int,
+      completed: data['completed'] as int,
+      destinations: data['destinations'] as int,
+    );
   }
 
   Future<ItineraryResponseModel> saveDraft(int id, String token) async {
@@ -134,46 +166,17 @@ class ItineraryRepository {
       _tripPages.clear();
       return trip;
     } on DioException catch (error) {
-      final body = error.response?.data;
-      throw Exception(body is Map ? body['message'] ?? 'Không thể lưu lịch trình' : 'Không thể kết nối máy chủ');
+      throw TripFailure.fromDio(error, 'Không thể lưu lịch trình. Hãy thử lại.');
     }
   }
 
-  Future<ItineraryResponseModel> generateItinerary(ItineraryRequestModel request) async {
-    try {
-      final response = await dio.post<Map<String, dynamic>>(
-        '/itineraries/generate',
-        data: request.toJson(),
-      );
+  Future<ItineraryResponseModel?> findGenerated(String key) =>
+      _generation.find(key, _privateOptions());
 
-      final responseData = response.data;
-      if (responseData != null && responseData['data'] != null) {
-        return ItineraryResponseModel.fromJson(
-          responseData['data'] as Map<String, dynamic>,
-        );
-      }
-      throw Exception('Không nhận được dữ liệu lịch trình từ máy chủ');
-    } on DioException catch (e) {
-      final errData = e.response?.data;
-      if (errData is Map && errData['message'] != null) {
-        throw Exception(errData['message']);
-      }
-      if (e.response?.statusCode == 401) {
-        throw Exception('Vui lòng đăng nhập để tạo lịch trình');
-      }
-      if (e.type == DioExceptionType.connectionTimeout ||
-          e.type == DioExceptionType.receiveTimeout ||
-          e.type == DioExceptionType.sendTimeout) {
-        throw Exception('Quá thời gian kết nối tới máy chủ. Vui lòng thử lại sau.');
-      }
-      if (e.type == DioExceptionType.connectionError) {
-        throw Exception('Không thể kết nối tới máy chủ backend. Vui lòng kiểm tra kết nối mạng.');
-      }
-      throw Exception('Lỗi kết nối máy chủ: ${e.message}');
-    } catch (e) {
-      throw Exception('Tạo lịch trình thất bại: ${e.toString()}');
-    }
-  }
+  Future<ItineraryResponseModel> generateItinerary(ItineraryRequestModel request) =>
+      _generation.generate(request, _privateOptions());
+
+  late final _generation = _ItineraryGenerationApi(dio);
 
   Future<List<ItineraryResponseModel>> getMyItineraries() async {
     usedCachedList = false;
@@ -185,10 +188,10 @@ class ItineraryRepository {
         final trips = list
             .map((item) => ItineraryResponseModel.fromJson(item as Map<String, dynamic>))
             .toList();
-        _savedTrips = List.unmodifiable(trips.where((trip) => trip.status == 'SAVED'));
-        _savedDetails
-          ..clear()
-          ..addEntries(_savedTrips!.map((trip) => MapEntry(trip.id, trip)));
+        _savedTrips = List.unmodifiable(trips.where((trip) => trip.status == 'SAVED').take(detailCacheCapacity));
+        for (final trip in _savedTrips!) {
+          _cacheDetail(trip);
+        }
         return trips;
       }
       return [];
@@ -202,24 +205,9 @@ class ItineraryRepository {
         _savedDetails.clear();
         _cachedTripReads.clear();
       }
-      final errData = e.response?.data;
-      if (errData is Map && errData['message'] != null) {
-        throw Exception(errData['message']);
-      }
-      if (e.response?.statusCode == 401 || e.response?.statusCode == 403) {
-        throw Exception('Phiên đăng nhập đã hết hạn hoặc chưa đăng nhập. Vui lòng đăng nhập lại.');
-      }
-      if (e.type == DioExceptionType.connectionTimeout ||
-          e.type == DioExceptionType.receiveTimeout ||
-          e.type == DioExceptionType.sendTimeout) {
-        throw Exception('Quá thời gian chờ phản hồi từ máy chủ (Timeout). Vui lòng kiểm tra kết nối mạng hoặc đảm bảo backend đang chạy.');
-      }
-      if (e.type == DioExceptionType.connectionError) {
-        throw Exception('Không thể kết nối tới máy chủ backend. Vui lòng kiểm tra mạng hoặc địa chỉ API.');
-      }
-      throw Exception('Lỗi kết nối máy chủ (${e.response?.statusCode ?? 'mạng'}): ${e.message}');
-    } catch (e) {
-      throw Exception('Không thể tải danh sách lịch trình: ${e.toString()}');
+      throw TripFailure.fromDio(e, 'Không tải được danh sách chuyến đi.');
+    } on FormatException {
+      throw const TripFailure('Không đọc được danh sách chuyến đi. Hãy tải lại.');
     }
   }
 
@@ -237,7 +225,7 @@ class ItineraryRepository {
       }
       return null;
     } on DioException catch (e) {
-      final saved = _savedDetails[id];
+      final saved = _cachedDetail(id);
       if (_allowsOfflineFallback(e) && saved != null) {
         _cachedTripReads.add(id);
         return saved;
@@ -246,9 +234,9 @@ class ItineraryRepository {
         _savedDetails.remove(id);
         _savedTrips = _savedTrips?.where((trip) => trip.id != id).toList();
       }
-      throw Exception('Không thể tải chi tiết lịch trình: ${e.toString()}');
-    } catch (e) {
-      throw Exception('Không thể tải chi tiết lịch trình: ${e.toString()}');
+      throw TripFailure.fromDio(e, 'Không tải được lịch trình. Hãy thử lại.');
+    } on FormatException {
+      throw const TripFailure('Không đọc được lịch trình. Hãy tải lại.');
     }
   }
 
@@ -277,38 +265,21 @@ class ItineraryRepository {
           (codes is! List || !codes.contains('ITINERARY_CONSTRAINT_CONFLICT'))) {
         throw const ItineraryConflictException();
       }
-      throw Exception(e.response?.data is Map ? e.response?.data['message'] ?? 'Không thể lưu lịch trình' : 'Không thể kết nối máy chủ');
-    } catch (e) {
-      throw Exception('Cập nhật lịch trình thất bại: ${e.toString()}');
+      if (codes is List && codes.contains('ITINERARY_CONSTRAINT_CONFLICT')) {
+        throw const TripFailure('Bản sửa phải giữ điểm bắt buộc và bỏ điểm đã loại.');
+      }
+      throw TripFailure.fromDio(e, 'Chưa lưu được thay đổi. Bản sửa vẫn được giữ.');
+    } on FormatException {
+      throw const TripFailure('Chưa xác nhận được thay đổi. Hãy tải lại lịch trình.');
     }
   }
 
-  Future<TripShareLink> shareStatus(int id) => _shareRequest(id, 'GET');
+  Future<TripShareLink> shareStatus(int id) => _sharing.change(id, _privateOptions('GET'));
   Future<TripShareLink> shareItinerary(int id, {bool rotate = false}) =>
-      _shareRequest(id, 'POST', rotate: rotate);
-  Future<TripShareLink> revokeShare(int id) => _shareRequest(id, 'DELETE');
+      _sharing.change(id, _privateOptions('POST'), rotate: rotate);
+  Future<TripShareLink> revokeShare(int id) =>
+      _sharing.change(id, _privateOptions('DELETE'));
+  Future<SharedTrip> getSharedItinerary(String token) => _sharing.read(token);
 
-  Future<TripShareLink> _shareRequest(int id, String method, {bool rotate = false}) async {
-    try {
-      final response = await dio.request<Map<String, dynamic>>('/itineraries/$id/share',
-        options: _privateOptions(method), queryParameters: {if (rotate) 'rotate': true});
-      return TripShareLink.fromJson(response.data!['data'] as Map<String, dynamic>, dio.options.baseUrl);
-    } on DioException catch (error) {
-      throw Exception(_message(error, 'Không thể cập nhật liên kết chia sẻ.'));
-    }
-  }
-
-  Future<SharedTrip> getSharedItinerary(String token) async {
-    if (!RegExp(r'^(?:[0-9a-f]{16}|[0-9a-f]{32})$').hasMatch(token)) {
-      throw const SharedTripUnavailable(expired: false);
-    }
-    try {
-      final response = await dio.get<Map<String, dynamic>>('/itineraries/shared/$token');
-      return SharedTrip.fromJson(response.data!['data'] as Map<String, dynamic>);
-    } on DioException catch (error) {
-      final status = error.response?.statusCode;
-      if (status == 404 || status == 410) throw SharedTripUnavailable(expired: status == 410);
-      throw Exception(_message(error, 'Không thể tải lịch trình được chia sẻ.'));
-    }
-  }
+  late final _sharing = _ItinerarySharingApi(dio, _message);
 }

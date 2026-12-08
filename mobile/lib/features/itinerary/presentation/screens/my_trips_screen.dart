@@ -4,14 +4,15 @@ import '../providers/itinerary_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:smarttravel_mobile/core/theme/app_theme.dart';
+import 'package:smarttravel_mobile/core/widgets/load_error_panel.dart';
 import 'package:smarttravel_mobile/features/auth/data/models/user_model.dart';
 import 'package:smarttravel_mobile/features/auth/presentation/providers/auth_provider.dart';
 import 'package:smarttravel_mobile/features/itinerary/data/models/itinerary_model.dart';
-import 'package:smarttravel_mobile/features/itinerary/data/repositories/itinerary_repository.dart';
+import 'package:smarttravel_mobile/features/itinerary/presentation/providers/itinerary_repository_provider.dart';
+import 'package:smarttravel_mobile/features/itinerary/data/models/trip_failure.dart';
 import 'package:smarttravel_mobile/features/itinerary/presentation/widgets/itinerary/itinerary_guest_view.dart';
 import 'package:smarttravel_mobile/features/itinerary/presentation/widgets/itinerary/my_trip_card.dart';
 import 'package:smarttravel_mobile/features/itinerary/presentation/widgets/itinerary/my_trips_empty_state.dart';
-import 'package:smarttravel_mobile/features/itinerary/presentation/widgets/itinerary/my_trips_summer_tip.dart';
 
 class MyTripsScreen extends ConsumerStatefulWidget {
   const MyTripsScreen({super.key});
@@ -86,7 +87,7 @@ class _MyTripsScreenState extends ConsumerState<MyTripsScreen> {
     } catch (e) {
       if (mounted && request == _request && ref.read(authNotifierProvider).token == token) {
         setState(() {
-          _errorMessage = e.toString().replaceFirst('Exception: ', '');
+          _errorMessage = tripFailureText(e, 'Không tải được danh sách chuyến đi. Hãy thử lại.');
           _isLoading = false;
         });
       }
@@ -130,7 +131,7 @@ class _MyTripsScreenState extends ConsumerState<MyTripsScreen> {
       return Scaffold(
         backgroundColor: AppTheme.bgCanvas,
         appBar: AppBar(
-          backgroundColor: Colors.white,
+          backgroundColor: AppTheme.primarySurface,
           elevation: 0,
           title: const AppText(
             'Lịch Trình',
@@ -141,12 +142,10 @@ class _MyTripsScreenState extends ConsumerState<MyTripsScreen> {
       );
     }
 
-    final userName = userState.fullName?.isNotEmpty == true ? userState.fullName! : 'Minh';
-
     return Scaffold(
       backgroundColor: AppTheme.bgCanvas,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: AppTheme.primarySurface,
         elevation: 0,
         title: const AppText(
           'Lịch Trình',
@@ -158,24 +157,10 @@ class _MyTripsScreenState extends ConsumerState<MyTripsScreen> {
             icon: const Icon(Icons.edit_note),
             onPressed: () => context.push('/trip-drafts'),
           ),
-          Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: Semantics(
-              label: 'Hồ sơ người dùng',
-              button: true,
-              child: InkWell(
-                onTap: () => context.push('/profile'),
-                borderRadius: BorderRadius.circular(16),
-                child: CircleAvatar(
-                  radius: 16,
-                  backgroundColor: AppTheme.primaryBlue,
-                  child: AppText(
-                    userName.isNotEmpty ? userName[0].toUpperCase() : 'M',
-                    style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold),
-                  ),
-                ),
-              ),
-            ),
+          IconButton(
+            tooltip: AppLanguage.text(context, 'Hồ sơ'),
+            icon: const Icon(Icons.person_outline),
+            onPressed: () => context.push('/profile'),
           ),
         ],
       ),
@@ -195,15 +180,40 @@ class _MyTripsScreenState extends ConsumerState<MyTripsScreen> {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Wrap(spacing: 8, children: [
-            for (final (period, label) in [('ALL', 'Tất cả'), ('UPCOMING', 'Hiện tại / sắp tới'), ('HISTORY', 'Lịch sử')])
-              ChoiceChip(label: AppText(label), selected: _period == period, onSelected: (_) {
-                if (_period == period) return;
-                setState(() => _period = period);
-                _searchTrips(_query);
-              }),
-          ]),
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+          child: Material(
+            color: AppTheme.primarySurface,
+            borderRadius: BorderRadius.circular(14),
+            child: Padding(
+              padding: const EdgeInsets.all(4),
+              child: IntrinsicHeight(
+                child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  for (final (period, label) in [('ALL', 'Tất cả'), ('UPCOMING', 'Sắp tới'), ('HISTORY', 'Lịch sử')])
+                    Expanded(
+                      child: Semantics(
+                        selected: _period == period,
+                        child: TextButton(
+                          style: TextButton.styleFrom(
+                            minimumSize: const Size(0, 48),
+                            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+                            backgroundColor: _period == period ? AppTheme.seaDeep : Colors.transparent,
+                            foregroundColor: _period == period ? Colors.white : AppTheme.seaDeep,
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                          ),
+                          onPressed: () {
+                            if (_period == period) return;
+                            setState(() => _period = period);
+                            _searchTrips(_query);
+                          },
+                          child: AppText(label, textAlign: TextAlign.center,
+                            semanticsLabel: period == 'UPCOMING' ? 'Hiện tại / sắp tới' : null),
+                        ),
+                      ),
+                    ),
+                ]),
+              ),
+            ),
+          ),
         ),
         if (_isLoading) const LinearProgressIndicator(),
         Expanded(child: _errorMessage != null && _trips.isEmpty
@@ -259,8 +269,6 @@ class _MyTripsScreenState extends ConsumerState<MyTripsScreen> {
                       if (_more)
                         OutlinedButton(onPressed: _isLoading ? null : () => _loadTrips(append: true),
                           child: const AppText('Tải thêm chuyến đi')),
-                      const SizedBox(height: 12),
-                      const MyTripsSummerTip(),
                       const SizedBox(height: 32),
                     ],
                   ),
@@ -269,59 +277,9 @@ class _MyTripsScreenState extends ConsumerState<MyTripsScreen> {
     );
   }
 
-  Widget _buildErrorView() {
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 72,
-              height: 72,
-              decoration: const BoxDecoration(
-                color: Color(0xFFFEE2E2),
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(
-                Icons.cloud_off_rounded,
-                size: 36,
-                color: Color(0xFFDC2626),
-              ),
-            ),
-            const SizedBox(height: 18),
-            const AppText(
-              'Không thể tải lịch trình',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF0F172A),
-              ),
-            ),
-            const SizedBox(height: 8),
-            AppText(
-              _errorMessage ?? 'Đã có lỗi xảy ra trong quá trình kết nối tới máy chủ.',
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 13.5,
-                color: Color(0xFF64748B),
-                height: 1.4,
-              ),
-            ),
-            const SizedBox(height: 20),
-            FilledButton.icon(
-              style: FilledButton.styleFrom(
-                backgroundColor: AppTheme.primaryBlue,
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              ),
-              onPressed: _loadTrips,
-              icon: const Icon(Icons.refresh, size: 18),
-              label: const AppText('Thử lại', style: TextStyle(fontWeight: FontWeight.w600)),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget _buildErrorView() => LoadErrorPanel(
+    title: 'Không thể tải lịch trình',
+    message: _errorMessage ?? 'Kiểm tra kết nối rồi thử tải lại.',
+    onRetry: _loadTrips,
+  );
 }

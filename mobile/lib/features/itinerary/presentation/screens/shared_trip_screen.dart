@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../data/models/trip_management_models.dart';
-import '../../data/repositories/itinerary_repository.dart';
+import 'package:smarttravel_mobile/features/itinerary/presentation/providers/itinerary_repository_provider.dart';
 
 final sharedTripProvider = FutureProvider.autoDispose.family<SharedTrip, String>(
   (ref, token) => ref.read(itineraryRepositoryProvider).getSharedItinerary(token),
