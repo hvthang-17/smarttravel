@@ -66,7 +66,7 @@ export function resolveImageUrl(url?: string | null): string {
 /**
  * Lấy danh sách danh mục trực tiếp từ database thông qua Backend REST API
  */
-export async function fetchCategoriesApi(options?: CategoryFilterOptions): Promise<Category[]> {
+export async function fetchCategoriesApi(options?: CategoryFilterOptions, signal?: AbortSignal): Promise<Category[]> {
   const params = new URLSearchParams();
   if (options?.search?.trim()) {
     params.append('search', options.search.trim());
@@ -76,6 +76,7 @@ export async function fetchCategoriesApi(options?: CategoryFilterOptions): Promi
   }
 
   const response = await apiFetch(`${API_BASE_URL}/categories?${params.toString()}`, {
+    signal,
     headers: {
       'Content-Type': 'application/json',
     },
