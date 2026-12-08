@@ -1,6 +1,7 @@
 import 'package:smarttravel_mobile/core/localization/app_language.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:smarttravel_mobile/core/theme/app_theme.dart';
 import 'package:smarttravel_mobile/features/weather/data/models/weather_model.dart';
 import 'package:smarttravel_mobile/features/weather/presentation/providers/weather_provider.dart';
 import 'package:smarttravel_mobile/features/weather/presentation/widgets/weather_detail_bottom_sheet.dart';
@@ -57,6 +58,7 @@ class WeatherPill extends ConsumerWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(20),
         child: Container(
+          constraints: const BoxConstraints(minHeight: 48),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
             color: const Color(0xFFE0F2FE),
@@ -87,12 +89,16 @@ class WeatherPill extends ConsumerWidget {
                   const Icon(Icons.near_me, size: 12, color: Color(0xFF0284C7)),
                   const SizedBox(width: 4),
                 ],
-                AppText(
-                  text,
-                  style: const TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xFF0284C7),
+                Flexible(
+                  child: AppText(
+                    text,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: AppTheme.seaDeep,
+                    ),
                   ),
                 ),
               ],
