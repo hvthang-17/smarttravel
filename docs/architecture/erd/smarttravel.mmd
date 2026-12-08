@@ -1,5 +1,5 @@
 erDiagram
-    %% Current V1 column inventory: 12 tables, including former V11/V12 fields.
+    %% Current V1-V11 column inventory: 12 tables; V9 adds catalog versions.
     %% Column names follow the executable Flyway migration chain.
     %% App rating/count are derived from published reviews, not stored columns.
     %% Current V1 creates 12 tables and includes users.auth_version.
@@ -16,6 +16,7 @@ erDiagram
     }
     categories {
         bigint id PK
+        bigint version
         varchar code UK
         varchar slug UK
         varchar name
@@ -31,10 +32,13 @@ erDiagram
     }
     destinations {
         bigint id PK
+        bigint version
         bigint category_id FK
         varchar name
         varchar name_en
         text description_en
+        boolean substring_requires_scan "generated"
+        boolean discovery_requires_scan "generated from name/name_en"
         decimal latitude
         decimal longitude
         bigint price_min_vnd

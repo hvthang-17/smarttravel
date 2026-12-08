@@ -1,6 +1,10 @@
 # Schema và ý nghĩa dữ liệu SmartTravel
 
+[Cổng tài liệu](../README.md) · [Trạng thái hiện tại](../planning/requirements-status.md)
+
 Rà soát ngày 16/11/2026. Mô tả schema hiện hành trong [V1](../../backend/src/main/resources/db/migration/V1__init_schema.sql), thay thế đề xuất 33 bảng. [ERD đầy đủ](erd/smarttravel.mmd) liệt kê cột vật lý; [trạng thái yêu cầu](../planning/requirements-status.md) phân biệt đã triển khai với đã nghiệm thu. Database cũ có lịch sử migration khác vẫn cần phương án nâng cấp riêng.
+
+Chuỗi dựng mới hiện gồm **V1–V9**. V1–V8 là baseline đã gộp: version catalog có trong V1, lý do tiêu biểu/giờ CULTURE ở V3/V5/V6. V9 mới thêm `discovery_requires_scan` generated từ name/name_en, B-tree `(discovery_requires_scan,id)` và fulltext ngram `(name,name_en)`; không sửa V1–V8. DB test sau V9 có 12 bảng ứng dụng/140 cột (không tính bảng Flyway). DB có đúng baseline V1–V8 có thể chạy V9 này; DB từng áp dụng chuỗi cũ khác phải đối chiếu riêng, không repair checksum mù. [Truy vấn và kiểm chứng](../reports/engineering/discovery-search-performance.md).
 
 ## 1. Phạm vi và nguyên tắc
 
@@ -34,6 +38,10 @@ Schema hiện hành có **12 bảng vật lý**, bao gồm đánh giá nội b�
 | password_reset_tokens | V1 | Quên mật khẩu theo luồng đăng nhập của PRD |
 
 [ERD đầy đủ](erd/smarttravel.mmd) liệt kê toàn bộ cột của 12 bảng trong V1 hiện tại, gồm auth_version, generation input, constraint snapshot và metadata gợi ý. description là mô tả tiếng Việt có sẵn, description_en là tiếng Anh; tương tự name/name_en. Các trường đã loại khỏi thiết kế không được đưa lại vào ERD. Trường app_rating/app_review_count chỉ tính khi trả API nên không là cột trong sơ đồ. ERD thể hiện PK/FK/UK; độ dài, nullable, CHECK và unique ghép được giải thích trong báo cáo hoặc giữ theo V1 khi không có điều chỉnh.
+
+ERD cũng bao gồm hai cột `version` bổ sung bởi V9. PUT nội dung catalog bắt buộc gửi version đã đọc: thiếu trả 400, cũ trả 409. PATCH `/{id}/status` ở cả categories/destinations chỉ nhận `{ "status": "ACTIVE" | "INACTIVE" }`; gửi lại cùng trạng thái không đảo ngược. Thay đổi trạng thái tăng version khi có cập nhật, khiến form nội dung cũ phải đối chiếu lại; không chấp nhận tên/tọa độ qua endpoint trạng thái. Audit và cập nhật nằm trong cùng transaction.
+
+Catalog có cột generated `destinations.substring_requires_scan` cho nhánh tìm chuỗi con Unicode, index `(substring_requires_scan,id)` và FULLTEXT ngram `(name,address,description)` trong baseline V1 dựng mới. Xem [hành vi tìm kiếm và giới hạn](../reports/features/catalog-and-discovery.md#tối-ưu-tìm-kiếm-và-bảng-chọn-ngày-03122026).
 
 ## 3. Tài khoản và sở thích
 
@@ -243,7 +251,7 @@ Schema hỗ trợ yêu cầu, không tự chứng minh thuật toán, API hay gi
 | V2__seed_system_data.sql | Seed sáu danh mục và dữ liệu hệ thống |
 | V3–V8 | Seed lần lượt BEACH, FOOD, CULTURE, CHECKIN, CAFE, NIGHTLIFE; giá và giờ theo schema hiện tại |
 
-Chuỗi hiện hành chỉ có 8 script V1–V8. V11/V12 đã được gộp vào V1 và bỏ khỏi thư mục theo yêu cầu người dùng; không có file V9–V12 hiện hành. V1 đã từng được viết lại theo yêu cầu trực tiếp của người dùng; đó là thay đổi baseline, không phải bằng chứng database cũ đã được nâng cấp. Entity/service và seed tiếp tục dùng cùng cấu trúc cột; nhận định cũ “chưa chạy được Flyway” không còn mô tả mã nguồn hiện hành.
+Chuỗi hiện hành có 9 script V1–V9. V11/V12 cũ đã được gộp vào V1 và bỏ khỏi thư mục theo yêu cầu người dùng; V9 hiện hành là index discovery mới, khác V9 version catalog trong chuỗi lịch sử. V1 đã từng được viết lại theo yêu cầu trực tiếp của người dùng; đó là thay đổi baseline, không phải bằng chứng database cũ đã được nâng cấp. Entity/service và seed tiếp tục dùng cùng cấu trúc cột; nhận định cũ “chưa chạy được Flyway” không còn mô tả mã nguồn hiện hành.
 
 ### Database mới và database đã tồn tại
 
