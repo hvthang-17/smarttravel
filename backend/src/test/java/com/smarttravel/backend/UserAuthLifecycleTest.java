@@ -47,6 +47,7 @@ class UserAuthLifecycleTest {
 
     @DynamicPropertySource
     static void properties(DynamicPropertyRegistry registry) {
+        registry.add("app.reset.email-provider", () -> "resend");
         registry.add("app.reset.email-endpoint", () -> "http://127.0.0.1:" + EMAIL.getAddress().getPort() + "/emails");
         registry.add("app.reset.email-api-key", () -> "local-test-key");
         registry.add("app.reset.email-from", () -> "SmartTravel <reset@example.test>");
