@@ -1,12 +1,13 @@
 import { AdminPageHeader } from '../../components/AdminPageHeader';
-import { t } from '../../core/language';
+import { t, uiLocale } from '../../core/language';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { dashboard } from '../../core/operationsApi';
 import type { DashboardMetrics } from '../../core/operationsApi';
 import '../audit/operations.css';
 
-const number = new Intl.NumberFormat('vi-VN');
+const number = { format: (value: number) => new Intl.NumberFormat(uiLocale()).format(value) };
+
 
 export function DashboardView() {
   const [days, setDays] = useState(7);
