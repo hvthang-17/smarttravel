@@ -6,6 +6,7 @@ import com.smarttravel.backend.common.ResourceNotFoundException;
 import com.smarttravel.backend.features.category.service.CatalogPolicy;
 import com.smarttravel.backend.features.destination.dto.DestinationDto;
 import com.smarttravel.backend.features.destination.repository.DestinationRepository;
+import com.smarttravel.backend.features.destination.repository.DestinationDiscoveryRead;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,11 +18,14 @@ public class DiscoveryService {
     private final DestinationRepository destinations;
     private final DestinationMapper mapper;
     private final DestinationRatings ratings;
+    private final DestinationDiscoveryRead discovery;
 
-    public DiscoveryService(DestinationRepository destinations, DestinationMapper mapper, DestinationRatings ratings) {
+    public DiscoveryService(DestinationRepository destinations, DestinationMapper mapper, DestinationRatings ratings,
+                            DestinationDiscoveryRead discovery) {
         this.destinations = destinations;
         this.mapper = mapper;
         this.ratings = ratings;
+        this.discovery = discovery;
     }
 
     public DiscoveryResult find(String search, List<String> categories, Long min, Long max, int page, int size) {
@@ -33,7 +37,7 @@ public class DiscoveryService {
         if (query.length() > 180) throw new IllegalArgumentException("Từ khóa không được quá 180 ký tự");
         Set<String> codes = categories == null || categories.isEmpty() ? CatalogPolicy.CODES : new LinkedHashSet<>(categories);
         codes.forEach(CatalogPolicy::requireCode);
-        var slice = destinations.discover(query, codes, min, max, PageRequest.of(page, size));
+        var slice = discovery.find(query, codes, min, max, PageRequest.of(page, size));
         return new DiscoveryResult(ratings.enrich(slice.getContent().stream().map(mapper::toDto).toList()), page, slice.hasNext());
     }
 
