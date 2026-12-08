@@ -1,0 +1,1122 @@
+{
+  "checkedAt": "2026-12-03",
+  "method": "Google Maps POI photography matched by feature ID or venue name/address; Beer Plaza uses a venue-specific news article. HTTP image Content-Type checked. External URL availability and reuse rights are not guaranteed by these checks.",
+  "coordinateReview": [
+    "seed/food-quan-bun-lien-an-khe",
+    "seed/food-quan-cay-ngo-dong",
+    "seed/food-cua-dat-hai-san",
+    "seed/food-mi-quang-co-tuyet-hoa-son",
+    "seed/culture-chua-ba-da",
+    "seed/culture-dinh-lang-nam-o"
+  ],
+  "images": [
+    {
+      "osmId": "seed/food-mi-quang-1a",
+      "name": "Mì Quảng 1A",
+      "sourceUrl": "https://www.google.com/maps/place/M%C3%AC+Qu%E1%BA%A3ng+1A/@16.0723936,108.2088159,15z/data=!3m1!4b1!4m6!3m5!1s0x31421836d7dce35f:0x982758e60344283b!8m2!3d16.0723938!4d108.2191157!16s%2Fg%2F1tcw12ct?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcyZquf9tvkj-nPP4458tDGwQtFQ7hc2mvoeKvJyWAhIilqgX25i51av5dTnGBwl1ATZtBHX2rFmMhvWKP1ipRiTqI785e5w_M4Dwi8lGs-z2cm1Fz9VNsbZkFyM6HcgaS1n91LvzfOjBhB=w1200-h800-k-no",
+      "matchedName": "Mì Quảng 1A",
+      "matchedAddress": "Mì Quảng 1A, 5 Hải Phòng, Hải Châu, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-madame-lan",
+      "name": "Nhà hàng Madame Lân",
+      "sourceUrl": "https://www.google.com/maps/search/Nh%C3%A0%20h%C3%A0ng%20Madame%20L%C3%A2n%2004%20B%E1%BA%A1ch%20%C4%90%E1%BA%B1ng%2C%20P.%20Th%E1%BA%A1ch%20Thang%2C%20Q.%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfWhKEiwKk3F6fEFith1v2a5379cdGWCuhbLMG8ljsC1RoJSLruYHVdOf6qrsY8ukAyI7XLYTNAo3BfHXSXuno0KNhQwPXNeurr85HHeyzCOOJiesibS4qM2zbFmlVO_uIAx244=w1200-h800-k-no",
+      "matchedName": "Nhà hàng Madame Lân",
+      "matchedAddress": "Nhà hàng Madame Lân, 04 Bạch Đằng, Hải Châu, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.162
+    },
+    {
+      "osmId": "seed/food-cho-han",
+      "name": "Khu ẩm thực Chợ Hàn",
+      "sourceUrl": "https://www.google.com/maps/search/Khu%20%E1%BA%A9m%20th%E1%BB%B1c%20Ch%E1%BB%A3%20H%C3%A0n%20119%20Tr%E1%BA%A7n%20Ph%C3%BA%2C%20P.%20H%E1%BA%A3i%20Ch%C3%A2u%20I%2C%20Q.%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfeM7KZOmtBVtt-yB6Duvv-bAiMxLklPSXsHCts96akcfi5PLdXzD4Bf21rKgAUhCmzCfqTxkUsb5_h2GnqcHlO0dMvkgwKpiVM46b9K9GpMz7ds404sZMXkZfIXEBOMK8RNH8G=w1200-h800-k-no",
+      "matchedName": "Chợ Hàn",
+      "matchedAddress": "Chợ Hàn, 119 Trần Phú, Hải Châu, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.011
+    },
+    {
+      "osmId": "seed/food-bun-cha-ca-hon",
+      "name": "Bún chả cá Hờn",
+      "sourceUrl": "https://www.google.com/maps/place/B%C3%BAn+ch%E1%BA%A3+c%C3%A1+H%E1%BB%9Dn/@16.0741012,108.221255,17z/data=!3m1!4b1!4m6!3m5!1s0x31421830bf37a769:0x8f1eba28598104ed!8m2!3d16.0741012!4d108.221255!16s%2Fg%2F11r8_gz51?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLejVJzW2Eo-GQTxZ076WtYmjilFGlty8JtjniEWnQ1NcqhwcGu7B7lebtQ4JrKTckzT9BaQ-ALhjwKcGxP-DUKZIRHlShGd56R_rNda4fjbNP6BdoueOUo8X9gKq-D4XwT8WNPjix-tYec=w1200-h800-k-no",
+      "matchedName": "Bún chả cá Hờn",
+      "matchedAddress": "Bún chả cá Hờn, 113/3 Nguyễn Chí Thanh, Hải Châu, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-bun-mam-van",
+      "name": "Bún Mắm Vân",
+      "sourceUrl": "https://www.google.com/maps/search/B%C3%BAn%20M%E1%BA%AFm%20V%C3%A2n%20K23/14%20Tr%E1%BA%A7n%20K%E1%BA%BF%20X%C6%B0%C6%A1ng%2C%20P.%20H%E1%BA%A3i%20Ch%C3%A2u%20II%2C%20Q.%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLeLbAiu2znuZ49edfJe0tUm6d6p62UAnAK-BS1EoxqpKN0xeCM18Yb7ZREGJ2f8bJViAtW1R4tBTJ5WUZy3ezdHGewpGnUE0gBlzQ8eBupkyGsMKlFQJPc8mjZLEozZrxHKrRzQ=w1200-h800-k-no",
+      "matchedName": "Bún Mắm Vân",
+      "matchedAddress": "Bún Mắm Vân, 23/14 Trần Kế Xương, Hải Châu, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.057
+    },
+    {
+      "osmId": "seed/food-cho-con",
+      "name": "Khu ẩm thực Chợ Cồn",
+      "sourceUrl": "https://www.google.com/maps/place/Ch%E1%BB%A3+C%E1%BB%93n/@16.0677927,108.2144834,17z/data=!3m1!4b1!4m6!3m5!1s0x314218358f50a1bb:0x4b451504a6ccd4df!8m2!3d16.0677927!4d108.2144834!16s%2Fg%2F12jsfsz42?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdTNp6OiJ2BcZZ93ONOCBT-WZ87sO3jChoYveK184uRts_Yyow-pCkT114hyEQ3lfCkF4S7w-rbHxGVe1eQu6Wx19A5SpHRostuBigbp3vvvWO_PLdA39kU0O4BKgvrvr8G5AFaZsjCQI8=w1200-h800-k-no",
+      "matchedName": "Chợ Cồn",
+      "matchedAddress": "Chợ Cồn, 90 Hùng Vương, Hải Châu, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-mi-quang-ba-ngan",
+      "name": "Mì Quảng Bà Ngân",
+      "sourceUrl": "https://www.google.com/maps/search/M%C3%AC%20Qu%E1%BA%A3ng%20B%C3%A0%20Ng%C3%A2n%20108%20%C4%90%E1%BB%91ng%20%C4%90a%2C%20P.%20Thu%E1%BA%ADn%20Ph%C6%B0%E1%BB%9Bc%2C%20Q.%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfgDvzOBn0s9sHPzzkg2zF5Z77FeLiAIsBs63YEC63yqDL1PTffhTsbrOt3osfeoVRySR52pX5sLsWu3tjHaULO5gsUS0BAqV6IdOwlYmpHq4ZFvm-oJ96rUPWgyFOOfYtzhOpr=w1200-h800-k-no",
+      "matchedName": "Mì Quảng Bà Ngân",
+      "matchedAddress": "Mì Quảng Bà Ngân, 108 Đống Đa, Hải Châu, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.278
+    },
+    {
+      "osmId": "seed/food-mi-quang-nhung",
+      "name": "Mì Quảng Nhung",
+      "sourceUrl": "https://www.google.com/maps/search/M%C3%AC%20Qu%E1%BA%A3ng%20Nhung%20135%20Nguy%E1%BB%85n%20T%E1%BA%A5t%20Th%C3%A0nh%2C%20P.%20Thanh%20B%C3%ACnh%2C%20Q.%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfiliuqaIvBIac5aV9tN4Ly3dzz3GO6J6nLVO67IHltTluRLUNyYIa5JG1cK7xZ6Cvh7obGj-HRNG6cYCGOtHbRoH2NkIVd7_bS3x9WvlgjVpxene_cYyggcxarYF9WWa7CM2pIPxnburQ=w1200-h800-k-no",
+      "matchedName": "Mì Quảng Nhung",
+      "matchedAddress": "Mì Quảng Nhung, 135 Nguyễn Tất Thành, Hải Châu, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.0
+    },
+    {
+      "osmId": "seed/food-com-ga-a-hai",
+      "name": "Cơm gà A Hải",
+      "sourceUrl": "https://www.google.com/maps/place/C%C6%A1m+g%C3%A0+A+H%E1%BA%A3i/@16.0653555,108.2198541,17z/data=!3m1!4b1!4m6!3m5!1s0x31421834a6cb26e9:0xe672cf329924a1e6!8m2!3d16.0653555!4d108.2198541!16s%2Fg%2F1hc5jl5_3?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLejues9LsEx6kWPb8dxMDw3qi9WjpO2utbphy5tMyZIt_lMl-OIc4uRP5ZYpe5zScxgePFRucVoe5x44TtNQ6JDv2qxhKm1G8La2PhR2k1NvfwUMMb2PgO0igi1aOKUF8XfmyaOvA=w1200-h800-k-no",
+      "matchedName": "Cơm gà A Hải",
+      "matchedAddress": "Cơm gà A Hải, 100 Thái Phiên, Hải Châu, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-bep-trang",
+      "name": "Mì Quảng Ếch bếp Trang",
+      "sourceUrl": "https://www.google.com/maps/place/M%C3%AC+Qu%E1%BA%A3ng+%E1%BA%BEch+b%E1%BA%BFp+Trang/@16.0628382,108.2160468,17z/data=!3m1!4b1!4m6!3m5!1s0x314219caeead191d:0x7bf5a315d7a2e786!8m2!3d16.0628382!4d108.2160468!16s%2Fg%2F11h4mpk4m1?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLeDhClFKr8TmhvFyGpgX959QFE3u59qaeRBcfKAmNUqkpyfx_HUiVZgM_y8o31zv8LDCM9i_-PVlmraNo8s6Fgnd7i5ui20eMWNmcO__KxjISQLEwDmEmrCbp1fexKqcRqdbHKqhPEsRlo=w1200-h800-k-no",
+      "matchedName": "Mì Quảng Ếch bếp Trang",
+      "matchedAddress": "Mì Quảng Ếch bếp Trang, 441 Ông Ích Khiêm, Hải Châu, Đà Nẵng 55000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-che-lien-hoang-dieu",
+      "name": "Chè Liên Đà Nẵng",
+      "sourceUrl": "https://www.google.com/maps/place/Ch%C3%A8+Li%C3%AAn+%C4%90%C3%A0+N%E1%BA%B5ng/@16.0602729,108.2172477,17z/data=!3m1!4b1!4m6!3m5!1s0x3142194843ac4935:0xd8340f4852222e9f!8m2!3d16.0602729!4d108.2172477!16s%2Fg%2F11ght1wf47?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdaw_qWHWDmrp82WnSbFoK6eMQryKCrLvzYVLjkRLfvTbfnIbH9sZBRcD8mrPpLdcLae0eRQxaunNL_AZwB53uvW4DUVSflH3qhG2Yt4btoecUwy_K51IFXbclown-RKIrlHCRhpM2VUi4=w1200-h800-k-no",
+      "matchedName": "Chè Liên Đà Nẵng",
+      "matchedAddress": "Chè Liên Đà Nẵng, 189 Hoàng Diệu, Hải Châu, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-banh-xeo-ba-duong",
+      "name": "Bánh Xèo Bà Dưỡng",
+      "sourceUrl": "https://www.google.com/maps/place/B%C3%A1nh+X%C3%A8o+B%C3%A0+D%C6%B0%E1%BB%A1ng/@16.058877,108.2058662,15z/data=!3m1!4b1!4m6!3m5!1s0x314219ca278828ad:0xe50ace1cbe8f6f9f!8m2!3d16.0588772!4d108.216166!16s%2Fg%2F11csqxxgqn?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcOKEsZlZgkh2HZJngwr9c9tkIsIwNK5sXgdf_MIWJ00jsXUz2qzv419ElLQhSA4XE1WeOsh9vWPk6gFSK-jo9rS2D-BO7VtrYJh_ObV8lMVacvqkIL6dUJXmYnnj06kGEnCCk7=w1200-h800-k-no",
+      "matchedName": "Bánh Xèo Bà Dưỡng",
+      "matchedAddress": "Bánh Xèo Bà Dưỡng, 280/23 Hoàng Diệu, Hải Châu, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-banh-beo-tam",
+      "name": "Bánh bèo Tâm",
+      "sourceUrl": "https://www.google.com/maps/search/B%C3%A1nh%20b%C3%A8o%20T%C3%A2m%20291%20Nguy%E1%BB%85n%20Ch%C3%AD%20Thanh%2C%20P.%20B%C3%ACnh%20Hi%C3%AAn%2C%20Q.%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLeLrOUj7nxlAkpgksYkEy9aBFW6OdJ2WqLkDLRMOlTP1SGbbN9dMOTOuy5Bpoylcu3ocMZRXV6dJsNTeVkOE2qfgJlCmFydPpzU4SyDCXdZILXPHB5T3zP8tHJIHIPG05XfS3YCvF33zQGN=w1200-h800-k-no",
+      "matchedName": "Bánh bèo Tâm",
+      "matchedAddress": "Bánh bèo Tâm, 291 Nguyễn Chí Thanh, Hải Châu, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.333
+    },
+    {
+      "osmId": "seed/food-com-nha-vui",
+      "name": "Cơm nhà vui",
+      "sourceUrl": "https://www.google.com/maps/search/C%C6%A1m%20nh%C3%A0%20vui%2086%20%C4%90%C6%B0%E1%BB%9Dng%202%20Th%C3%A1ng%209%2C%20P.%20B%C3%ACnh%20Thu%E1%BA%ADn%2C%20Q.%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLePX7XolAfSGa1XeC6KIeVObi0d8B3cPN23ORJ-RUCWDaHQTOHoAwm5YF2OhC4HiN0d8C24tLJbmsHqbdqyN_qQjH6u2nAUuEDk_0jF2L_gai-BxJgNdUcZzxjnmkm4kw3P9GuQaw=w1200-h800-k-no",
+      "matchedName": "Cơm nhà vui",
+      "matchedAddress": "Cơm nhà vui, 86 Đ. 2 Tháng 9, Hải Châu, Đà Nẵng 10000, Việt Nam",
+      "distanceFromSeedKm": 0.051
+    },
+    {
+      "osmId": "seed/food-banh-trang-kep-di-hoa",
+      "name": "Bánh Tráng Kẹp Dì Hoa",
+      "sourceUrl": "https://www.google.com/maps/search/B%C3%A1nh%20Tr%C3%A1ng%20K%E1%BA%B9p%20D%C3%AC%20Hoa%2062/2A%20N%C3%BAi%20Th%C3%A0nh%2C%20P.%20H%C3%B2a%20Thu%E1%BA%ADn%20%C4%90%C3%B4ng%2C%20Q.%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcP2lQ1oVNfuQGaKYb9EVWAda9dmwiYqWw7pl7gLRvuGwTn2-hZPyDd3-CSRnrSWcqstWtDdy7HTkfNZ-hhLLsbfw8E0zKdNsnEl-dWI4R1SlldxItvlQ-bSAQ7hnzF2CJTVbSccsBS4vc3=w1200-h800-k-no",
+      "matchedName": "Bánh Tráng Kẹp Dì Hoa",
+      "matchedAddress": "Bánh Tráng Kẹp Dì Hoa, 62/2a Núi Thành, Hòa Cường, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.017
+    },
+    {
+      "osmId": "seed/food-bep-vung",
+      "name": "Bếp Vừng",
+      "sourceUrl": "https://www.google.com/maps/search/B%E1%BA%BFp%20V%E1%BB%ABng%2058%20L%C3%AA%20%C4%90%C3%ACnh%20Th%C3%A1m%2C%20P.%20H%C3%B2a%20Thu%E1%BA%ADn%20%C4%90%C3%B4ng%2C%20Q.%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdhZUoGj76QqqbKaU6QvZ1zza41ru1GWPZIZCbUuGLHAPqCAxoZ42D6klNhSPPmzzSE2PzIursgfk9R5nAM5bz_D2f7Hx9FSvzJ-otuGmFVmfsUDOqEaTSiwuqU45AsKqgDG3Hdd_6Aj-1w=w1200-h800-k-no",
+      "matchedName": "Bếp Vừng",
+      "matchedAddress": "Bếp Vừng, 58 Lê Đình Thám, Hòa Cường, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.488
+    },
+    {
+      "osmId": "seed/food-banh-trang-ba-huong",
+      "name": "Bánh tráng thịt heo Bà Hường",
+      "sourceUrl": "https://www.google.com/maps/search/B%C3%A1nh%20tr%C3%A1ng%20th%E1%BB%8Bt%20heo%20B%C3%A0%20H%C6%B0%E1%BB%9Dng%20126%20Duy%20T%C3%A2n%2C%20P.%20H%C3%B2a%20Thu%E1%BA%ADn%20T%C3%A2y%2C%20Q.%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLexQsWsj1ueqcsPbnpZ05IKqjgFFXmyF-CRJo2Zw7GPWb6Snj31UhhSKyBMC8w50he4OIqWd2KvHPd_tUCrWYB-zrMxi1W8xEgpK59ptIqMx3vsVabgZfEoStFcWFheA1OXYqh_FK5Imuqo=w1200-h800-k-no",
+      "matchedName": "Bánh tráng thịt heo Bà Hường",
+      "matchedAddress": "Bánh tráng thịt heo Bà Hường, 126 Duy Tân, Hòa Cường, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.758
+    },
+    {
+      "osmId": "seed/food-soho-buffet",
+      "name": "SOHO Buffet & Alacarte",
+      "sourceUrl": "https://www.google.com/maps/search/SOHO%20Buffet%20%26%20Alacarte%20L%C3%B4%201%2B2%20C%C3%B4ng%20vi%C3%AAn%20B%E1%BA%AFc%20T%C6%B0%E1%BB%A3ng%20%C4%90%C3%A0i%2C%20%C4%90%C6%B0%E1%BB%9Dng%202%20Th%C3%A1ng%209%2C%20P.%20H%C3%B2a%20C%C6%B0%E1%BB%9Dng%20B%E1%BA%AFc%2C%20Q.%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcMqbm0tpdjPS3Dn-hFZOd5Ku3PF3WB1_bIOTVP-Wz21GFa_rAyenEO2zoFDCnzKol5aBv_wH9LU7EHquk2I8U7c2zObFcXEq2Rpz5lCOTWI11Ie7ypUjC74sKaUY10ShRnGE2e=w1200-h800-k-no",
+      "matchedName": "SOHO Buffet & Alacarte",
+      "matchedAddress": "SOHO Buffet & Alacarte, Lô 1+2_A5.6 Khu Công Viên Bắc Đài Tưởng Niệm, Hòa Cường, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.231
+    },
+    {
+      "osmId": "seed/food-den-dau",
+      "name": "Đèn Dầu",
+      "sourceUrl": "https://www.google.com/maps/search/%C4%90%C3%A8n%20D%E1%BA%A7u%20222%20%C4%90%C6%B0%E1%BB%9Dng%202%20Th%C3%A1ng%209%2C%20P.%20H%C3%B2a%20C%C6%B0%E1%BB%9Dng%20B%E1%BA%AFc%2C%20Q.%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcKYHJDa3_JyoeI7B9SFe1Q24kUgCuzKtr0V_hcjiaMH0xZFdDfNkx9LnNYVAc0N0xhjKAhk3bpYFo-o9MVF6Z4K8SoXeP595q91-c-4esvM490bodKiEJ287WPDT7ITq9kbp27NlNA7jH1=w1200-h800-k-no",
+      "matchedName": "Đèn Dầu",
+      "matchedAddress": "Đèn Dầu, 222 Đ. 2 Tháng 9, Hòa Cường, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.402
+    },
+    {
+      "osmId": "seed/food-son-duong-2",
+      "name": "Nhà hàng Sơn Dương 2 Đà Nẵng",
+      "sourceUrl": "https://www.google.com/maps/place/Nh%C3%A0+h%C3%A0ng+S%C6%A1n+D%C6%B0%C6%A1ng+2+%C4%90%C3%A0+N%E1%BA%B5ng/@16.0321956,108.2150888,17z/data=!3m1!4b1!4m6!3m5!1s0x31421929e711d1cb:0x39ac2b8f788a941f!8m2!3d16.0321956!4d108.2150888!16s%2Fg%2F11p67fm30_?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcWkx9dVgc25Mj0tSmTmAKsnDXNc_7j-tCbaqVWUNDLL82qFeIJs24snTl1nKHZyM69Owe99cFEwxu4l3MRWvsmOPRgqNNBtBdL5VhtrbfVFh__FEUnLbrBVRHEmzUAxU7cb4XI=w1200-h800-k-no",
+      "matchedName": "Nhà hàng Sơn Dương 2 Đà Nẵng",
+      "matchedAddress": "Nhà hàng Sơn Dương 2 Đà Nẵng, 202-204 Xô Viết Nghệ Tĩnh, Hòa Cường, Đà Nẵng 55000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-bun-cha-ca-ba-lu",
+      "name": "Quán Bún Chả Cá Bà Lữ",
+      "sourceUrl": "https://www.google.com/maps/search/Qu%C3%A1n%20B%C3%BAn%20Ch%E1%BA%A3%20C%C3%A1%20B%C3%A0%20L%E1%BB%AF%20319%20H%C3%B9ng%20V%C6%B0%C6%A1ng%2C%20P.%20V%C4%A9nh%20Trung%2C%20Q.%20Thanh%20Kh%C3%AA%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcls7i_Vif10hRVH5iAoemduB8mVl3FLpUgAITo_Ly3MUiKj3mPRIzRnaQDDLNdTnpjKWQGsY0IX4i1PiIR6Y7gUcgFXzKuGV-c2g6HyRyD3UfNC0GwE9sfXjb18yP06kzcnhh5A218GV0m=w1200-h800-k-no",
+      "matchedName": "Bún Chả Cá Bà Lữ",
+      "matchedAddress": "Bún Chả Cá Bà Lữ, 319 Hùng Vương, Thanh Khê, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.0
+    },
+    {
+      "osmId": "seed/food-che-lien-hai-phong",
+      "name": "Chè Liên - CN Hải Phòng",
+      "sourceUrl": "https://www.google.com/maps/search/Ch%C3%A8%20Li%C3%AAn%20-%20CN%20H%E1%BA%A3i%20Ph%C3%B2ng%20175%20H%E1%BA%A3i%20Ph%C3%B2ng%2C%20P.%20T%C3%A2n%20Ch%C3%ADnh%2C%20Q.%20Thanh%20Kh%C3%AA%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLf11f3yTqJsM8xz0WWtixpC67u2czhaC6UznqIJrBwAdE0bz0cR_Ij2tpEk-nKvknUnpKoMTy6YPBQvYGHmEL2OLbRLrLbpexcmWlpJpS4I_5ONRQTKLOCycPTscSBW4EqMuT1ZC-g64dRu=w1200-h800-k-no",
+      "matchedName": "Chè Liên - CN Hải Phòng",
+      "matchedAddress": "Chè Liên - CN Hải Phòng, 175 Hải Phòng, Thanh Khê, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.0
+    },
+    {
+      "osmId": "seed/food-banh-xeo-nam-hien",
+      "name": "Năm Hiền - Nam Hìn | Bánh Xèo Tôm Nhảy",
+      "sourceUrl": "https://www.google.com/maps/search/N%C4%83m%20Hi%E1%BB%81n%20-%20Nam%20H%C3%ACn%20%7C%20B%C3%A1nh%20X%C3%A8o%20T%C3%B4m%20Nh%E1%BA%A3y%2046%20Phan%20Thanh%2C%20P.%20Th%E1%BA%A1c%20Gi%C3%A1n%2C%20Q.%20Thanh%20Kh%C3%AA%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLc2K-MR-Ws4XG0xQRRElfmXpKfDG0NQTtXrbXgnBCWWwR3g-fiLmVDjpo8saKHASJq3I6R9nGn45JmDLaiAmNn__atCjk_qLbUzwUP0JivtLvYIfTXUn6nLACvPpbYEbPe1RTE-Xg=w1200-h800-k-no",
+      "matchedName": "Năm Hiền - Nam Hìn | Bánh Xèo Tôm Nhảy",
+      "matchedAddress": "Năm Hiền - Nam Hìn | Bánh Xèo Tôm Nhảy, 46 Phan Thanh, Thanh Khê, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.341
+    },
+    {
+      "osmId": "seed/food-bun-ba-dieu",
+      "name": "Quán Bún Bà Diệu",
+      "sourceUrl": "https://www.google.com/maps/search/Qu%C3%A1n%20B%C3%BAn%20B%C3%A0%20Di%E1%BB%87u%2017%20Tr%E1%BA%A7n%20T%E1%BB%91ng%2C%20P.%20V%C4%A9nh%20Trung%2C%20Q.%20Thanh%20Kh%C3%AA%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLemldm6_V9HNSSkbHcZnB8KejB6utq1fZQUFVFZ6RQ60AUx976qlH-54b298mBoJ1ScKWMvdZ0mvxByOmGBkZ6GULENQaLDl9nLDAONp1L-W3058ce_rjA-xUwXMBt_9xp_SkAq3A=w1200-h800-k-no",
+      "matchedName": "Quán Bún Bà Diệu",
+      "matchedAddress": "Quán Bún Bà Diệu, 17 Trần Tống, Thanh Khê, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.36
+    },
+    {
+      "osmId": "seed/food-bun-rieu-ut-phuong",
+      "name": "Bún Riêu Cua Đồng Út Phương",
+      "sourceUrl": "https://www.google.com/maps/search/B%C3%BAn%20Ri%C3%AAu%20Cua%20%C4%90%E1%BB%93ng%20%C3%9At%20Ph%C6%B0%C6%A1ng%2084/4%20V%C3%B5%20V%C4%83n%20T%E1%BA%A7n%2C%20P.%20Ch%C3%ADnh%20Gi%C3%A1n%2C%20Q.%20Thanh%20Kh%C3%AA%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdctLjURGDwicNsjnv4G6z5EPZwuZaco8oNrs-dx98kvvmAZXwkmWFSOpgPt7oxbWufa26zUOXy3fYhPOS4y9f259zfOaK2-9B83IFR2iGcTvwl0NT8X_5gyvB9y-KXc4sYE5Qh=w1200-h800-k-no",
+      "matchedName": "Bún Riêu Cua Đồng Út Phương",
+      "matchedAddress": "Bún Riêu Cua Đồng Út Phương, 84/4 Võ Văn Tần, Thanh Khê, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.057
+    },
+    {
+      "osmId": "seed/food-khong-gian-xua",
+      "name": "Khu Văn hóa Du lịch Không Gian Xưa",
+      "sourceUrl": "https://www.google.com/maps/search/Khu%20V%C4%83n%20h%C3%B3a%20Du%20l%E1%BB%8Bch%20Kh%C3%B4ng%20Gian%20X%C6%B0a%20402%20%C4%90i%E1%BB%87n%20Bi%C3%AAn%20Ph%E1%BB%A7%2C%20P.%20H%C3%B2a%20Kh%C3%AA%2C%20Q.%20Thanh%20Kh%C3%AA%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLeTMkPCRBQgjTca8aGpNdU2oku5tCHZ_MCzZOObpuWzlngRfKeviao1BrI6sBhaAIUXrDeqHmRzqPwO0beJ6qXlfVeO7xkwqqLHEzs1IPhmqax5e6Y_SLdvoXAA2UYGHy8HlCdewfYloRdq=w1200-h800-k-no",
+      "matchedName": "Khu Văn hóa Du lịch Không Gian Xưa",
+      "matchedAddress": "Khu Văn hóa Du lịch Không Gian Xưa, 402 Điện Biên Phủ, Thanh Khê, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.213
+    },
+    {
+      "osmId": "seed/food-quan-bun-lien-an-khe",
+      "name": "Quán bún Liên",
+      "sourceUrl": "https://www.google.com/maps/search/Qu%C3%A1n%20b%C3%BAn%20Li%C3%AAn%20466%20Tr%C6%B0%E1%BB%9Dng%20Chinh%2C%20P.%20An%20Kh%C3%AA%2C%20Q.%20Thanh%20Kh%C3%AA%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdoNc2NK92MqnPLASQrOksEGE4Tn9FLhY2mbB_4NOTPZtlTLhZR_t-39JLK_xhgP2HXl1ernE50IKBWjtLebIai20IzBDQYk5MGOiZ1hwBwy1XNfwBCcFU0kPrqoj5zguDIc3Ypdw=w1200-h800-k-no",
+      "matchedName": "Quán bún Liên",
+      "matchedAddress": "Quán bún Liên, 466 Trường Chinh, An Khê, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 1.166
+    },
+    {
+      "osmId": "seed/food-hai-san-son-bien-dong",
+      "name": "Nhà hàng hải sản Sơn Biển Đông",
+      "sourceUrl": "https://www.google.com/maps/search/Nh%C3%A0%20h%C3%A0ng%20h%E1%BA%A3i%20s%E1%BA%A3n%20S%C6%A1n%20Bi%E1%BB%83n%20%C4%90%C3%B4ng%20619%20Nguy%E1%BB%85n%20T%E1%BA%A5t%20Th%C3%A0nh%2C%20P.%20Xu%C3%A2n%20H%C3%A0%2C%20Q.%20Thanh%20Kh%C3%AA%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfWOrPq74Lm1jBukdGiKHetVb8EszbVGDFNMdOCbACt9r2wUqb-m3SKPCCm8_k3sRLKXQ8FoEJv2TSxRh7zhvyysPQl0Ov1WrGnDYTZovCW9VEfuhfZkI_JAourW9HMPWrMvMbI-XzpobXO=w1200-h800-k-no",
+      "matchedName": "Nhà hàng hải sản Sơn Biển Đông",
+      "matchedAddress": "Nhà hàng hải sản Sơn Biển Đông, 619 Nguyễn Tất Thành, Thanh Khê, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.524
+    },
+    {
+      "osmId": "seed/food-goi-ca-6-hao",
+      "name": "Gỏi cá 6 Hào",
+      "sourceUrl": "https://www.google.com/maps/place/G%E1%BB%8Fi+c%C3%A1+6+H%C3%A0o/@16.0720081,108.2059634,17z/data=!3m1!4b1!4m6!3m5!1s0x3142184e9157b231:0x50dcfdab0134e68b!8m2!3d16.0720081!4d108.2059634",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfXoZtLd06xi8cz-Ro2dkuCmdeyT7aswFZK4WjDOLPzlkcvpQoN4V7aRDgqCTQYFP6xkzWfZ7AQJxBE8g4B82lvhECuYFlCoRJrAkQiGo-yf3yI_IKwb7hxB6f03wofARZcwZ8aVw=w1200-h800-k-no",
+      "matchedName": "Gỏi cá 6 Hào",
+      "matchedAddress": "Gỏi cá 6 Hào, 232 Trần Cao Vân, Thanh Khê, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-com-ga-hao-lu",
+      "name": "Cơm Gà Hảo Lù",
+      "sourceUrl": "https://www.google.com/maps/place/C%C6%A1m+G%C3%A0+H%E1%BA%A3o+L%C3%B9/@16.071526,108.2045657,17z/data=!3m1!4b1!4m6!3m5!1s0x314219b987242dcf:0x3e2d86b89fd5473c!8m2!3d16.071526!4d108.2045657",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLc9rRv6Ciw0IMTGRRAKqWnEZwfI2ZDmLura82dlbix4Kulyeo4wNACnx-ridhwnBL-5tDM-J_gWUiFPw-4bUoh7lEgfS5CXg8COzmF9ssB9RKRGtioojZwfy7DDhmnXni6eHIlvCddx_WMN=w1200-h800-k-no",
+      "matchedName": "Cơm Gà Hảo Lù",
+      "matchedAddress": "Cơm Gà Hảo Lù, 119 Trần Cao Vân, Thanh Khê, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-oc-dem-tran-cao-van",
+      "name": "Ốc đêm Trần Cao Vân",
+      "sourceUrl": "https://www.google.com/maps/place/%E1%BB%90c+%C4%91%C3%AAm+Tr%E1%BA%A7n+Cao+V%C3%A2n/@16.0713945,108.1934495,17z/data=!3m1!4b1!4m6!3m5!1s0x3142190a416ed959:0x5f1c3a0684dfadf3!8m2!3d16.0713945!4d108.1934495",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcd5fFLbuG59RDXBOFGuRNoP_wjV_Ps2jewB2BpsaGs9YnFLtdI4MVWcPAnV9JL7HDtAMesgW3kQQpmydhyxDks7SOBlTymI92YYuC9vx8HKK268pTpWflMvRElp5WrLBu34nidin2CtzH3=w1200-h800-k-no",
+      "matchedName": "Ốc đêm Trần Cao Vân",
+      "matchedAddress": "Ốc đêm Trần Cao Vân, 566 Trần Cao Vân, Thanh Khê, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-pho-nuong-thanh-khe",
+      "name": "PHỐ NƯỚNG (Dũng Sĩ Thanh Khê)",
+      "sourceUrl": "https://www.google.com/maps/place/PH%E1%BB%90+N%C6%AF%E1%BB%9ANG+(+D%C5%A9ng+S%C4%A9+Thanh+Kh%C3%AA)/@16.0714182,108.1791751,17z/data=!3m1!4b1!4m6!3m5!1s0x31421968b95ca9bf:0x84b0d8f020762535!8m2!3d16.0714182!4d108.1791751",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLeWCdWTQQ6KdbddU4cFIo-Pr-kI7O6g4b8HSZMe3icUQv6FjuxcQdG7JVkHLztKXKWXx81pMma_h2-pwFAIv9DhNzmS1FgghUc4b0FjiESXv_-JAev_cYmsQDz47zYDfm4MeBPjuhIRX15B=w1200-h800-k-no",
+      "matchedName": "PHỐ NƯỚNG ( Dũng Sĩ Thanh Khê)",
+      "matchedAddress": "PHỐ NƯỚNG ( Dũng Sĩ Thanh Khê), 43 Dũng Sĩ Thanh Khê, Thanh Khê, Đà Nẵng 50000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-hai-san-nam-danh",
+      "name": "Hải sản Năm Đảnh",
+      "sourceUrl": "https://www.google.com/maps/place/H%E1%BA%A3i+s%E1%BA%A3n+N%C4%83m+%C4%90%E1%BA%A3nh/@16.1022965,108.2430988,15z/data=!3m1!4b1!4m6!3m5!1s0x314217e3980e8991:0xe10070aa2c0a3e13!8m2!3d16.1022967!4d108.2533986!16s%2Fg%2F11dfjyg4kt?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdRpL3bNm5XCwxlqKByy6yNxAaXawIN_vHiwzGedshVqIf2duY4SrrvqUB41aPTt0Gw0zX5XLyCxgxvGwROJoGS9_m4McZv-nP_T7BFOQDD4G0mADy5zMwztsopBpyaByU4kN11X3_gjLd8=w1200-h800-k-no",
+      "matchedName": "Hải sản Năm Đảnh",
+      "matchedAddress": "Hải sản Năm Đảnh, 139/59/38 Trần Quang Khải, Sơn Trà, Đà Nẵng, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-hai-san-ba-ro",
+      "name": "Hải sản tươi sống Bà Rô",
+      "sourceUrl": "https://www.google.com/maps/search/H%E1%BA%A3i%20s%E1%BA%A3n%20t%C6%B0%C6%A1i%20s%E1%BB%91ng%20B%C3%A0%20R%C3%B4%20115%20L%C3%BD%20T%E1%BB%AD%20T%E1%BA%A5n%2C%20P.%20Th%E1%BB%8D%20Quang%2C%20Q.%20S%C6%A1n%20Tr%C3%A0%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLddbDLs76_gX6oadfiDJduLqzXzUjDjENAyKLhJqUrioCnmxRkEjZrzNgOlTsXGWNpSNHClSM4CR6sYJQND2vCsAFcJvIrsEwvKFKvuCzvGMXsF9nWVTfQ1vJ57W45tHcdfgscD0JeyPVlP=w1200-h800-k-no",
+      "matchedName": "Hải sản tươi sống Bà Rô",
+      "matchedAddress": "Hải sản tươi sống Bà Rô, 115 Lý Tử Tấn, Sơn Trà, Đà Nẵng, Việt Nam",
+      "distanceFromSeedKm": 0.736
+    },
+    {
+      "osmId": "seed/food-hai-san-quang-truong",
+      "name": "Hải sản Quang Trường",
+      "sourceUrl": "https://www.google.com/maps/search/H%E1%BA%A3i%20s%E1%BA%A3n%20Quang%20Tr%C6%B0%E1%BB%9Dng%2004%20H%E1%BB%93%20Th%E1%BA%A5u%2C%20P.%20M%C3%A2n%20Th%C3%A1i%2C%20Q.%20S%C6%A1n%20Tr%C3%A0%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdhxAudkHm2rM6vbgzJSOn2ksIySGzFcj6yHdyEuhs76X4UUEkGU2up8LFUSLokQyE_cICtY4PgoB_y6ANOPCCtW6I-RrH-PFEkd78x_Gl2wGWEemLd2rshL2CrhFfsPQ4Vm3T8WY3vPW4=w1200-h800-k-no",
+      "matchedName": "Hải sản Quang Trường",
+      "matchedAddress": "Hải sản Quang Trường, 04 Hồ Thấu, Sơn Trà, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.125
+    },
+    {
+      "osmId": "seed/food-moc-quan-seafood",
+      "name": "Mộc quán Seafood Đà Nẵng",
+      "sourceUrl": "https://www.google.com/maps/search/M%E1%BB%99c%20qu%C3%A1n%20Seafood%20%C4%90%C3%A0%20N%E1%BA%B5ng%2026%20T%C3%B4%20Hi%E1%BA%BFn%20Th%C3%A0nh%2C%20P.%20Ph%C6%B0%E1%BB%9Bc%20M%E1%BB%B9%2C%20Q.%20S%C6%A1n%20Tr%C3%A0%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLc-f6ay1weB7bfP0-mhIf6UPC3R8DWTDsLQMG86UceHgJpZXG9A6ynJxwV0pS1zvpCa1XOTB1NTtCs5-08a5PLY-3DoT5RV8bRXC2AhBArhjj8sQ4cKBIKkz2XFtGaNLUkVlU1l0A=w1200-h800-k-no",
+      "matchedName": "Mộc quán Seafood Đà Nẵng",
+      "matchedAddress": "Mộc quán Seafood Đà Nẵng, 26 Tô Hiến Thành, An Hải, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.438
+    },
+    {
+      "osmId": "seed/food-my-hanh-seafood",
+      "name": "Hải sản My Hanh Seafood",
+      "sourceUrl": "https://www.google.com/maps/search/H%E1%BA%A3i%20s%E1%BA%A3n%20My%20Hanh%20Seafood%2003-05%20V%C3%B5%20Nguy%C3%AAn%20Gi%C3%A1p%2C%20P.%20Ph%C6%B0%E1%BB%9Bc%20M%E1%BB%B9%2C%20Q.%20S%C6%A1n%20Tr%C3%A0%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLelK2YYUSFFelHSQ172zzBQ_DkQXV5dYJuBpj5t4eDk72h8-Wm6RSR97uhmnztK9c6fHm5PllqN6Wgy4apkWvSYtyQ3Vf5M6q0NGm39viZpQ42OPzfYNsl6We3eMTS48yYv2U-O=w1200-h800-k-no",
+      "matchedName": "My Hanh Seafood",
+      "matchedAddress": "My Hanh Seafood, 03-05 Võ Nguyên Giáp, An Hải, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.324
+    },
+    {
+      "osmId": "seed/food-bep-cuon-da-nang",
+      "name": "Bếp Cuốn Đà Nẵng",
+      "sourceUrl": "https://www.google.com/maps/place/B%E1%BA%BFp+Cu%E1%BB%91n+%C4%90%C3%A0+N%E1%BA%B5ng/@16.0579628,108.2451505,17z/data=!3m1!4b1!4m6!3m5!1s0x314217f4632748f9:0xdc14dcdba4c73425!8m2!3d16.0579628!4d108.2451505!16s%2Fg%2F11hz90gsyw?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdtiVhCu3Se7qDmXrBXlATqv96UMyd8wXrzS2KhlUpQh8RjKYCdbnwy6T1NLX7lA-LsUC5GbFiMdkjXDAfnd4vpEz2TedQji-8m7iYRJmk4GophsuyolC5h_5U2fhGpIVLw7k-4=w1200-h800-k-no",
+      "matchedName": "Bếp Cuốn Đà Nẵng",
+      "matchedAddress": "Bếp Cuốn Đà Nẵng, 31-33 Trần Bạch Đằng, An Hải, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-nha-hang-lao-dai",
+      "name": "Nhà Hàng Lão Đại",
+      "sourceUrl": "https://www.google.com/maps/place/Nh%C3%A0+H%C3%A0ng+L%C3%A3o+%C4%90%E1%BA%A1i/@16.0620191,108.235918,17z/data=!3m1!4b1!4m6!3m5!1s0x314219d5305a5279:0x1e7b79f26dff1c9d!8m2!3d16.0620191!4d108.235918!16s%2Fg%2F11cjp585f9?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcKb4E5-vM-zEHWO1Jfy_-iwbUZxixkm_OZ3h6039JWbW7hwG3bTuj7lv2TrBwN43PXpoZNPDypR0_WKjHoRNB6bTeFpXyUHim9rYHv9ldsr3nH-05J-ACPxGbXxjLrmuQpEUwx=w1200-h800-k-no",
+      "matchedName": "Nhà Hàng Lão Đại",
+      "matchedAddress": "Nhà Hàng Lão Đại, 100 Võ Văn Kiệt, An Hải, Đà Nẵng 100000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-my-quang-be-lien",
+      "name": "Mỳ Quảng Bé Liên",
+      "sourceUrl": "https://www.google.com/maps/place/M%E1%BB%B3+Qu%E1%BA%A3ng+B%C3%A9+Li%C3%AAn/@16.0585217,108.2366992,17z/data=!3m1!4b1!4m6!3m5!1s0x314219f06b1f671d:0x7c071cf15bdcfee!8m2!3d16.0585217!4d108.2366992!16s%2Fg%2F11sb3fm8s7?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcjRrAvnkHqJi6jiGVkEy-ZzLUPfhd7Fqs9gVEB4TqupHiUeJzaFROueJUBN_BPONI-JUc3ItJUrgQsHGhOJOJDxSxpfDThtkESgA9r4xNtDSC3cCnsWtS-6Gw-tUVxLZPm0SfBktHvMt3C=w1200-h800-k-no",
+      "matchedName": "Mỳ Quảng Bé Liên",
+      "matchedAddress": "Mỳ Quảng Bé Liên, 192 Phạm Cự Lượng, An Hải, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-banh-canh-ruong-ha-thi-than",
+      "name": "Bánh Canh Ruộng",
+      "sourceUrl": "https://www.google.com/maps/place/B%C3%A1nh+Canh+Ru%E1%BB%99ng/@16.0586762,108.2318439,17z/data=!3m1!4b1!4m6!3m5!1s0x3142196930eab33d:0x49116ee973284dfc!8m2!3d16.0586762!4d108.2318439!16s%2Fg%2F11fqc9d1vx?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLftUfhWc_d21sahauYuso7SyidJKfFNyKSKkWO_68ucd9NqZS2ymrAcIeCxooaiJ_8k1-n0a4pyV73D-hSk6fV5JVFUhdR9iH71gOWirw3WmvJ7N_fz2Is4K9hZc5LI5Eui5ZYTLrXF0GHM=w1200-h800-k-no",
+      "matchedName": "Bánh Canh Ruộng",
+      "matchedAddress": "Bánh Canh Ruộng, 20 Hà Thị Thân, An Hải, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-com-lau-phai",
+      "name": "Cơm lâuphai (lâu phai) - Hue Traditional Restaurant",
+      "sourceUrl": "https://www.google.com/maps/place/C%C6%A1m+l%C3%A2uphai+(l%C3%A2u+phai)+-+Hue+Traditional+Restaurant/@16.0659343,108.2297965,17z/data=!3m1!4b1!4m6!3m5!1s0x31421925c2d93673:0x540708b02f1e52c9!8m2!3d16.0659343!4d108.2297965!16s%2Fg%2F11yq9jvzfm?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLet8t4tS4tot3purlw6su0MyMRrbHOYz-F1sMcDwA9DCYc-3cWznrieUcVhzVQ-ilFRfhsxxUGy-XbnfRaQ-6do4-aPfwNEPtBw0SjyGjxkz5PJSwz2g1km4Hb9VXEesChJWyEudtZXN41q=w1200-h800-k-no",
+      "matchedName": "Cơm lâuphai (lâu phai) - Hue Traditional Restaurant",
+      "matchedAddress": "Cơm lâuphai (lâu phai) - Hue Traditional Restaurant, 401-403-405, Đ. Trần Hưng Đạo, An Hải, Đà Nẵng 50000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-nha-an-vietnamese",
+      "name": "Nhà An - Vietnamese local food restaurant and vegan",
+      "sourceUrl": "https://www.google.com/maps/place/Nh%C3%A0+An+-+Vietnamese+local+food+restaurant+and+vegan/@16.0749852,108.2430715,17z/data=!3m1!4b1!4m6!3m5!1s0x3142170d14f5ea4f:0x1eaf14f4ee0f185f!8m2!3d16.0749852!4d108.2430715!16s%2Fg%2F11m5rzc793?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLd3h-kz-4bLXyvtN9lpzjeOmKE7I-dguchoviX5TPoTH9ySBD7cDVgOaxiOrEKwwS_ydUjqDr_ldXxz2VH-cmx3_Y4jFwikaOYTRLITWaeiiP6-wErqYQnTqPKFu94On5ZvOhXvE0ZuU5VV=w1200-h800-k-no",
+      "matchedName": "Nhà An - Vietnamese local food restaurant and vegan",
+      "matchedAddress": "Nhà An - Vietnamese local food restaurant and vegan, 101 Hồ Nghinh, An Hải, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-banh-canh-co-cuc",
+      "name": "Bánh canh Cô Cúc",
+      "sourceUrl": "https://www.google.com/maps/place/B%C3%A1nh+canh+C%C3%B4+C%C3%BAc/@16.089997,108.2288699,17z/data=!3m1!4b1!4m6!3m5!1s0x314219005dcfaf55:0xacdefebf346322b4!8m2!3d16.089997!4d108.2288699!16s%2Fg%2F11yd95sf8l?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLf1w3I5GmvT_duvZR72-FKrYhUbkdCpPSo761tZM8Y0cH-cf7Tyti4puSO4MmHoP5aRHAdb1jutQmQNDe0bMhucDLyxCPXG5nGwx39uZ83qwhikV4YN9xsHVefyYvFmCxkTu7Dg5cX1hoFk=w1200-h800-k-no",
+      "matchedName": "Bánh canh Cô Cúc",
+      "matchedAddress": "36RH+2G8 Bánh canh Cô Cúc, 82 Bùi Dương Lịch, Sơn Trà, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-kem-bo-co-van",
+      "name": "Kem Bơ Cô Vân - Chợ Bắc Mỹ An",
+      "sourceUrl": "https://www.google.com/maps/search/Kem%20B%C6%A1%20C%C3%B4%20V%C3%A2n%20-%20Ch%E1%BB%A3%20B%E1%BA%AFc%20M%E1%BB%B9%20An%20Ch%E1%BB%A3%20B%E1%BA%AFc%20M%E1%BB%B9%20An%2C%20%C4%90%C6%B0%E1%BB%9Dng%20Nguy%E1%BB%85n%20B%C3%A1%20L%C3%A2n%2C%20P.%20M%E1%BB%B9%20An%2C%20Q.%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdLrUBGhP2JwtCsjKIFMfHGfqGdLKrEQsyZxdzX4lWac49exZHAn5OlyC9VZD-eWj3HJaHLpWXLrdul8sAX6hVA31lL3R3biMBeNhko_MbMobgkWzD9ucFdv2oy_XoB0aueXwBTQQexRw4=w1200-h800-k-no",
+      "matchedName": "Kem Bơ Cô Vân chợ Bắc Mỹ An ( Avocado ice cream Ms.VAN at Bac My An market )",
+      "matchedAddress": "Kem Bơ Cô Vân chợ Bắc Mỹ An ( Avocado ice cream Ms.VAN at Bac My An market ), Chợ, Ngũ Hành Sơn, Đà Nẵng, Việt Nam",
+      "distanceFromSeedKm": 0.535
+    },
+    {
+      "osmId": "seed/food-hai-san-thoi-co",
+      "name": "Hải Sản Thời Cổ",
+      "sourceUrl": "https://www.google.com/maps/search/H%E1%BA%A3i%20S%E1%BA%A3n%20Th%E1%BB%9Di%20C%E1%BB%95%20354/1%20V%C3%B5%20Nguy%C3%AAn%20Gi%C3%A1p%2C%20P.%20M%E1%BB%B9%20An%2C%20Q.%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLc9ngNx_EfS9B0vpXLuGfFF6QPs2UAWo_lYW04xJHr3KL07uq6-ktM5Piu0GybsbzrzvdBDNFF5r79vy2Bj1t9RlKuBYXDGZEFSd1gymTnJvIjhtJI0ns2qeHSytq8FqU9BohJ9KAz_kLCX=w1200-h800-k-no",
+      "matchedName": "Quán Hải Sản Thời Cổ Đà Nẵng - Seafood Restaurant",
+      "matchedAddress": "Quán Hải Sản Thời Cổ Đà Nẵng - Seafood Restaurant, 354/1 Võ Nguyên Giáp, Ngũ Hành Sơn, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.198
+    },
+    {
+      "osmId": "seed/food-mi-quang-dung",
+      "name": "Mì Quảng Dung",
+      "sourceUrl": "https://www.google.com/maps/search/M%C3%AC%20Qu%E1%BA%A3ng%20Dung%20121%20%C4%90%E1%BB%97%20B%C3%A1%2C%20P.%20M%E1%BB%B9%20An%2C%20Q.%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLc_5vUQwlhSoGy6OkMGYR5VYx74g3GzHX3DjaK5e9AcRg1ZcDwcGcrV5nJ0phrVTQ0UrZ2ULUoWo3IiGP-qEUjUs_9ZzZoRrTq4np0Imkt4po2Dk9Uu5zQdIUqp5YgkxPPqP7Ye5sDac-0=w1200-h800-k-no",
+      "matchedName": "Mì Quảng Dung",
+      "matchedAddress": "Mì Quảng Dung, 121 Đỗ Bá, Ngũ Hành Sơn, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.631
+    },
+    {
+      "osmId": "seed/food-nha-bep-khue-my",
+      "name": "Nhà Hàng Nhà Bếp Khuê Mỹ",
+      "sourceUrl": "https://www.google.com/maps/search/Nh%C3%A0%20H%C3%A0ng%20Nh%C3%A0%20B%E1%BA%BFp%20Khu%C3%AA%20M%E1%BB%B9%20416%20V%C3%B5%20Nguy%C3%AAn%20Gi%C3%A1p%2C%20P.%20Khu%C3%AA%20M%E1%BB%B9%2C%20Q.%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLelP-pYTsWTBRTGXQsq_kHyY6PQfbVHpF2ujceoyhaamQDuQVdXVisV6EQyrHtq3DWjoM-Hm_14zba0FcgXBigZyMtJEMZt5G6Cs2xfjj1usXCKR5S0aEzJIg9x4cfEyH1X1pRBLiIyM3Hp=w1200-h800-k-no",
+      "matchedName": "Nhà Hàng Nhà Bếp Khuê Mỹ",
+      "matchedAddress": "Nhà Hàng Nhà Bếp Khuê Mỹ, 416 Võ Nguyên Giáp, Ngũ Hành Sơn, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.422
+    },
+    {
+      "osmId": "seed/food-quan-cay-ngo-dong",
+      "name": "QUÁN CÂY NGÔ ĐỒNG",
+      "sourceUrl": "https://www.google.com/maps/search/QU%C3%81N%20C%C3%82Y%20NG%C3%94%20%C4%90%E1%BB%92NG%20223%20%C4%90%C6%B0%E1%BB%9Dng%20L%C3%AA%20V%C4%83n%20Hi%E1%BA%BFn%2C%20P.%20Khu%C3%AA%20M%E1%BB%B9%2C%20Q.%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLda_m1B5wWu2AmjW6GBie0x6mW3urHalEWJoxLdZXmd9EFMK_BnxEq6Qz0wOVb85hpuekb2oW06DvnO3cgcYcxR0zfUPi3NH1KTPFXLc6VWRAQu8xzOTXU8mSgTq_fFrV8XLfHaZ8bTS7nf=w1200-h800-k-no",
+      "matchedName": "QUÁN CÂY NGÔ ĐỒNG",
+      "matchedAddress": "QUÁN CÂY NGÔ ĐỒNG, 223 Đ. Lê Văn Hiến, phường, Ngũ Hành Sơn, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 1.5
+    },
+    {
+      "osmId": "seed/food-cua-dat-hai-san",
+      "name": "Cua Đất Hải Sản Tươi Sống Bình Dân",
+      "sourceUrl": "https://www.google.com/maps/search/Cua%20%C4%90%E1%BA%A5t%20H%E1%BA%A3i%20S%E1%BA%A3n%20T%C6%B0%C6%A1i%20S%E1%BB%91ng%20B%C3%ACnh%20D%C3%A2n%20320%20Tr%C6%B0%E1%BB%9Dng%20Sa%2C%20P.%20H%C3%B2a%20H%E1%BA%A3i%2C%20Q.%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLex5YK4nGoLAoFlIvCNNebojd2s-EPoDfKd9Mf2FdISJwWniLi4LB8e2WoQnGq69Je8W3P7WvBeYntIoY-wAiYSD9pswwnb_ZWLZTtans403xOoSLuXOYQmmZ8nT9rPC5ld5_Dbv_hA_Bk=w1200-h800-k-no",
+      "matchedName": "Cua Đất Hải Sản Tươi Sống Bình Dân",
+      "matchedAddress": "Cua Đất Hải Sản Tươi Sống Bình Dân, 320 Trường Sa, Ngũ Hành Sơn, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 1.361
+    },
+    {
+      "osmId": "seed/food-my-quang-co-hoa-1976",
+      "name": "Mỳ quảng Cô Hoa since 1976",
+      "sourceUrl": "https://www.google.com/maps/search/M%E1%BB%B3%20qu%E1%BA%A3ng%20C%C3%B4%20Hoa%20since%201976%2010%20S%C6%A1n%20Th%E1%BB%A7y%203%2C%20P.%20H%C3%B2a%20H%E1%BA%A3i%2C%20Q.%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLftuskw812AlyNdW2R3uPoNO54HRZdC99sfLitE6d3-hWwI2zb29uiDOwQ1wcOdQDFsCukfi9vSopJLLT2ll-uzQ1ELxLmdcRrtyrEmMmHbPcgL-aMke0FVIMimhjTvS0ozh5QW=w1200-h800-k-no",
+      "matchedName": "Mỳ quảng Cô Hoa since 1976",
+      "matchedAddress": "Mỳ quảng Cô Hoa since 1976, 10 Sơn Thủy 3, Ngũ Hành Sơn, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.082
+    },
+    {
+      "osmId": "seed/food-an-vat-ba-tam",
+      "name": "Quán Ăn Vặt Bà Tám",
+      "sourceUrl": "https://www.google.com/maps/place/Qu%C3%A1n+%C4%82n+V%E1%BA%B7t+B%C3%A0+T%C3%A1m/@15.9910685,108.2380557,15z/data=!3m1!4b1!4m6!3m5!1s0x3142109835289cb7:0x516bb21517b8b81f!8m2!3d15.9910687!4d108.2483555!16s%2Fg%2F11gfjw11tf?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdWiKsVjkh6QReHRhgGwPSUIiSNBqFy-9Q1DvtLWx86-yV_UcjkDmW7v4TEm7s1_iYIwChOYg_6JRmBuUCG62gPh3AzuVvZb57zU6itdtd4UIgv1K1G41WFSYPG1jbmnSB427np=w1200-h800-k-no",
+      "matchedName": "Quán Ăn Vặt Bà Tám",
+      "matchedAddress": "Quán Ăn Vặt Bà Tám, 245 Đường Mai Đăng Chơn, Ngũ Hành Sơn, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-lau-nam-tran-pho",
+      "name": "Lẩu Nấm Trần Phố - Liên Chiểu",
+      "sourceUrl": "https://www.google.com/maps/place/L%E1%BA%A9u+N%E1%BA%A5m+Tr%E1%BA%A7n+Ph%E1%BB%91+-+Li%C3%AAn+Chi%E1%BB%83u/@16.0660006,108.1448995,15z/data=!3m1!4b1!4m6!3m5!1s0x314219c245ae2c2d:0xa45133114521ac78!8m2!3d16.0660008!4d108.1551993!16s%2Fg%2F11rpdd61mc?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLe3A3ad-oL1HoxUqTXS_j66fXyo-mtIU1ZIGNHG9rVwQ9JZUXi9jS6DawCw8GBuEjV5_28n4kMORcEvmWiArRu44x3mZIVYp7roopv45RgSBNVMS4iKhyRx5srG4IArAiX49uqf=w1200-h800-k-no",
+      "matchedName": "Lẩu Nấm Trần Phố - Liên Chiểu",
+      "matchedAddress": "Lẩu Nấm Trần Phố - Liên Chiểu, 1 Nguyễn Sinh Sắc, Hòa Khánh, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-quan-van-thanh-tinh",
+      "name": "Quán Vân (Bánh Bèo Nậm Lọc Cô Vân)",
+      "sourceUrl": "https://www.google.com/maps/place/Qu%C3%A1n+V%C3%A2n/@16.0609931,108.1625571,15z/data=!3m1!4b1!4m6!3m5!1s0x3142191b69aad3d9:0xb596e6b002ed9734!8m2!3d16.0609933!4d108.1728569!16s%2Fg%2F1pzx88x98?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLeClhwVka3OGTRB8wpoexTGTSC4aDPR9M-dbyxIU0NLcSOfyyIYfkCxPmMs-I8GJYPMzXjADp-h702RqYh1IlT5gk1om8omfbzGg7fg1MS58w6lDvkOKSiQ1cOd8HHqIjhR9Lz0=w1200-h800-k-no",
+      "matchedName": "Quán Vân",
+      "matchedAddress": "Quán Vân, 57-59 Thanh Tịnh, Thanh Khê, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-mi-quang-ba-bich",
+      "name": "Quán Mì Quảng Bà Bích",
+      "sourceUrl": "https://www.google.com/maps/place/Qu%C3%A1n+M%C3%AC+Qu%E1%BA%A3ng+B%C3%A0+B%C3%ADch/@16.0712348,108.1398033,15z/data=!3m1!4b1!4m6!3m5!1s0x314218d613423463:0xb37aff93e09215f8!8m2!3d16.071235!4d108.1501031!16s%2Fg%2F1wcx9kr6?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcGOuvz0zrmUODx-KEvpnM2ToZDiQmRdkiP0h_geHUdXFzBdqcjC_A_vhzhCAWkCFo_yAvYbQPYtIASX1E0taPfcYLN99R646xnYK3pWEGPTu3xSdh8k7SERVpYY-vQVY_2_oVFmhIxY2I=w1200-h800-k-no",
+      "matchedName": "Quán Mì Quảng Bà Bích",
+      "matchedAddress": "Quán Mì Quảng Bà Bích, 1 Đặng Dung, Liên Chiểu, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-com-ga-gia-vinh-au-co",
+      "name": "Cơm Gà Gia Vĩnh - Âu Cơ",
+      "sourceUrl": "https://www.google.com/maps/place/C%C6%A1m+G%C3%A0+Gia+V%C4%A9nh+-+C%C6%A1m+Chi%C3%AAn+Gi%C3%B2n+Ngon+-+%C3%82u+C%C6%A1,+Li%C3%AAn+Chi%E1%BB%83u/@16.0704469,108.1376166,15z/data=!3m1!4b1!4m6!3m5!1s0x3142194d7f8861a9:0x65f21716880219e0!8m2!3d16.0704471!4d108.1479164!16s%2Fg%2F11v6895y5q?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcgskzCF_Uhekxfg8P0K0WrikcDWXRDrNrtmJF0lqIVe7r3QD9ePRosWVF32BAzda5evduiF_R0kiJFPxzX25fHxxtfpFEkM_JmUYxfrDgg-1p_MQxs0wo8Z2Bgn6A02qebRmWiQA=w1200-h800-k-no",
+      "matchedName": "Cơm Gà Gia Vĩnh - Cơm Chiên Giòn Ngon - Âu Cơ, Liên Chiểu",
+      "matchedAddress": "Cơm Gà Gia Vĩnh - Cơm Chiên Giòn Ngon - Âu Cơ, Liên Chiểu, 37 Âu Cơ, Liên Chiểu, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-com-ga-3-lu",
+      "name": "Quán Cơm Gà 3 Lu",
+      "sourceUrl": "https://www.google.com/maps/place/Qu%C3%A1n+C%C6%A1m+G%C3%A0+3+Lu/@16.0683739,108.1410033,15z/data=!3m1!4b1!4m6!3m5!1s0x31421929b1192499:0x4668e86025924cdf!8m2!3d16.0683741!4d108.1513031!16s%2Fg%2F11b67p28d5?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLf9WgSV8AjDFC_fMLPJNTD_-Ukva7EKV8GlmjUBqGHBhebNW4s_4vclGYbaP6_BVXId7r8RsDIsSVM5HAG1wbZw5Q8NeMuXVDPgXlkDb0i_K5-i1BsFg8QArZI3lec1Zxd_fGiWmA=w1200-h800-k-no",
+      "matchedName": "Quán Cơm Gà 3 Lu",
+      "matchedAddress": "Quán Cơm Gà 3 Lu, 105 Đặng Dung, Hòa Khánh, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-quan-hoa-banh-canh-vit",
+      "name": "Quán Hoa - Bánh Canh Vịt",
+      "sourceUrl": "https://www.google.com/maps/place/Qu%C3%A1n+Hoa+-+B%C3%A1nh+Canh+V%E1%BB%8Bt/@16.0681845,107.9864877,11z/data=!4m10!1m2!2m1!1zcXXDoW4gxINuIFBo4bqhbSBOaMawIFjGsMahbmcgxJDDoCBO4bq1bmc!3m6!1s0x31421925eed59739:0xe66354c60a20b8ba!8m2!3d16.0637727!4d108.1541893!16s%2Fg%2F11g88bhbqp?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfUaZaw61AQ-5Ub1PMXx30jpZOxIclehHVnw7vZaZfN7nbu9Lb2dEIjOIIYzbJ12kP1abPrJgYQtq6TLOiNvECyoSNliZ2K7Ab3lacCxescaCEQrOj9yq9wIZzUcRzIS_VJNHHf=w1200-h800-k-no",
+      "matchedName": "Quán Hoa - Bánh Canh Vịt",
+      "matchedAddress": "Quán Hoa - Bánh Canh Vịt, 56 Phạm Như Xương, Hòa Khánh, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-goi-ca-thanh-huong",
+      "name": "Gỏi Cá Thanh Hương - Nam Ô",
+      "sourceUrl": "https://www.google.com/maps/place/G%E1%BB%8Fi+C%C3%A1+Thanh+H%C6%B0%C6%A1ng+-+Nam+%C3%94/@16.1153684,108.1159306,15z/data=!3m1!4b1!4m6!3m5!1s0x31421f58a9dcaa95:0xa074421fbbaefb83!8m2!3d16.1153686!4d108.1262304!16s%2Fg%2F1tgmsrpb?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfR_BvNM8_4MU9oBCY2m5HeSAgsHnWhYD2bhClDi0CN8yGAnKboPr8clzm8KRj0dhODi_Nln5KyrcRsqOdEyd2j4URS0GXNIkPpR1UYWMYRfwM2KeKp74KM7JlUunAYrkLcOMI=w1200-h800-k-no",
+      "matchedName": "Gỏi Cá Thanh Hương - Nam Ô",
+      "matchedAddress": "Gỏi Cá Thanh Hương - Nam Ô, 1029 Nguyễn Lương Bằng, Nam Ô 1, Hải Vân, Đà Nẵng 55000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-hai-lam-chan-cau",
+      "name": "HẢI LÂM CHÂN CẦU QUÁN",
+      "sourceUrl": "https://www.google.com/maps/place/H%E1%BA%A2I+L%C3%82M+CH%C3%82N+C%E1%BA%A6U+QU%C3%81N/@16.1226351,108.1121601,15z/data=!3m1!4b1!4m6!3m5!1s0x314221033746cbd9:0xddb03c6f24ff3545!8m2!3d16.1226353!4d108.1224599!16s%2Fg%2F11g20j7160?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdfwz3IM0w4rnUB6j1q787knBrgEJ4aen-BxJ2upZ49JocOhb5WXesGCMC8oTl-Vn18ipNbM6_X5ASNHmaURtprS8Ww6wBMbqBZ5KvW7t9yHQXVATaIC8d-dwib78rTbVyPPpIpw48PAHaI=w1200-h800-k-no",
+      "matchedName": "HẢI LÂM CHÂN CẦU QUÁN",
+      "matchedAddress": "44FC+3X4 HẢI LÂM CHÂN CẦU QUÁN, Hải Vân, Đà Nẵng, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-hai-san-ngoc-gioi",
+      "name": "Quán Hải Sản Ngọc Giỏi",
+      "sourceUrl": "https://www.google.com/maps/place/Qu%C3%A1n+H%E1%BA%A3i+S%E1%BA%A3n+Ng%E1%BB%8Dc+Gi%E1%BB%8Fi/@16.1224378,108.1086395,15z/data=!4m10!1m2!2m1!1zaOG6o2kgc-G6o24gSMOyYSBIaeG7h3AgQuG6r2MgTGnDqm4gQ2hp4buDdQ!3m6!1s0x31421f7858ffb977:0xd51a63b9a858582b!8m2!3d16.1168306!4d108.114372!16s%2Fg%2F11v5b86zk_?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdWkluKBM8cPT8Mz3-noWd_akAFQZ9s4X-8ARoaDudSyIzBNtQTDd3mH8L6sba2lq4oVxlxFcTPy6PxeFRZOu9hELG8WaCwxAm4qYZLZx0kX-eA1zj9WrOyJOgp94yt-MGcEmK4UlakKOw=w1200-h800-k-no",
+      "matchedName": "Quán Hải Sản Ngọc Giỏi",
+      "matchedAddress": "Quán Hải Sản Ngọc Giỏi, Đường Ngô Xuân Thu, Hải Vân, Đà Nẵng, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-hai-san-tu-do-cam-le",
+      "name": "Hải Sản Tự Do",
+      "sourceUrl": "https://www.google.com/maps/place/H%E1%BA%A3i+S%E1%BA%A3n+T%E1%BB%B1+Do/@16.0226099,108.1920836,15z/data=!3m1!4b1!4m6!3m5!1s0x314219c2485f8e11:0xeb47d44cdc4b3228!8m2!3d16.0226101!4d108.2023834!16s%2Fg%2F11rdc3trp6?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfaB6R0gyG9CscKTPVtydmB6O_aKSCHuHmfcnAREGCYMGGK-UKKIB5G79ezKEayR4fuE0i4kCNIjBGhqHSovXHsQ_H7CWaFuX0CQf3Ye-voThqvPJmZk-prX17_aiCra5Xqgquc=w1200-h800-k-no",
+      "matchedName": "Hải Sản Tự Do",
+      "matchedAddress": "Hải Sản Tự Do, 149-151 Lê Đại Hành, Cẩm Lệ, Đà Nẵng 50708, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-nha-hang-thong-gia",
+      "name": "NHÀ HÀNG THỐNG GIA",
+      "sourceUrl": "https://www.google.com/maps/place/NH%C3%80+H%C3%80NG+TH%E1%BB%90NG+GIA/@16.0225939,108.1199811,12z/data=!4m10!1m2!2m1!1zRMOqIE5naMSpYSBUaMSDbmcgTG9uZyDEkMOgIE7hurVuZw!3m6!1s0x31421a2106d4a139:0x3f47fa5ec19211a4!8m2!3d16.0123492!4d108.20753!16s%2Fg%2F11c1t5gngs?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdf9ukFTc_31XPAoqi4wY3LeAOTh6pHaVBppLfoLg9dMkGHHaR6mdvvjmCRZpQvwQmFe9XwEb5k-A5KtFIk5STeZXhozRl9IpUg79rEq1uxhDcizG5_pHUeS1KrW4aqo1SkHT-oxAsseL8=w1200-h800-k-no",
+      "matchedName": "NHÀ HÀNG THỐNG GIA",
+      "matchedAddress": "NHÀ HÀNG THỐNG GIA, 432 Thăng Long, Cẩm Lệ, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-nha-hang-cham-hoa-xuan",
+      "name": "Nhà Hàng Cham",
+      "sourceUrl": "https://www.google.com/maps/place/Nh%C3%A0+H%C3%A0ng+Cham/@16.0240986,108.2145731,15z/data=!3m1!4b1!4m6!3m5!1s0x314219930f2708d3:0xba8e7d85fa88abcb!8m2!3d16.0240988!4d108.2248729!16s%2Fg%2F11n7cr4td9?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdkleKK01Nbl_vIzg-V0iLbKBDqvN8v0FBfvkjHcUL2afuGvLjiVpudPBt1M4BFdOoUTCsyreH-9ld8e2vZm536ULOMI4c3l3OUA0Q0475E8Zx3Jd0Y2HU2l-MC1502xAfDIkq0=w1200-h800-k-no",
+      "matchedName": "Nhà Hàng Cham",
+      "matchedAddress": "Nhà Hàng Cham, 3 Lê Quang Hòa, Hòa Xuân, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-banh-beo-lo-cui",
+      "name": "Bánh Bèo Lò Củi",
+      "sourceUrl": "https://www.google.com/maps/place/B%C3%A1nh+B%C3%A8o+L%C3%B2+C%E1%BB%A7i/@16.0078854,108.2139049,16z/data=!4m10!1m2!2m1!1zQsOhbmggQsOobyBMw7IgQ-G7p2kgSMOyYSBYdcOibiBD4bqpbSBM4buHIMSQw6AgTuG6tW5n!3m6!1s0x31421b2fc3fccb87:0xcd31e7010b15548f!8m2!3d16.0027455!4d108.2193322!16s%2Fg%2F11sj5l8hg9?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcj5EQTtLpNPvUNnymuLB9fYLG8p4ExZ7jiyhTGA7mEzoDga2zEf0oDWflFodTHaPYpyORu5ZpJsleWWGb_uEYbNqM7iKMb6ylhlWXiMg8WWyPooEj5dFtARezAP3PYAPWlA8RxV4xBZGg=w1200-h800-k-no",
+      "matchedName": "Bánh Bèo Lò Củi",
+      "matchedAddress": "Bánh Bèo Lò Củi, 14 Cồn Dầu 6, Hòa Xuân, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-quan-be-mui",
+      "name": "Quán nhậu Bé Mùi",
+      "sourceUrl": "https://www.google.com/maps/place/Qu%C3%A1n+nh%E1%BA%ADu+B%C3%A9+M%C3%B9i/@16.0085794,108.1910962,15z/data=!3m1!4b1!4m6!3m5!1s0x31421be3ac41f697:0x2d643ae6def3e080!8m2!3d16.0085796!4d108.201396!16s%2Fg%2F11ghtd7x0l?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcC46EgSd32Ga_S0rM7-gy7Qnmv9a0Q3_8JqDftfsXUzQGLDMxAqO1DAn6cl2Nbpbxh3739IqHlgYJCdWmsKZ8TXgVOsrqY5U4PnGFm7mvsXYzH7lWjaifgl2EYAR87CSHgqp17fQ=w1200-h800-k-no",
+      "matchedName": "Quán nhậu Bé Mùi",
+      "matchedAddress": "2652+CHJ Quán nhậu Bé Mùi, Cẩm Lệ, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-banh-xeo-co-luyen",
+      "name": "Bánh xèo Cô Luyến",
+      "sourceUrl": "https://www.google.com/maps/place/B%C3%A1nh+x%C3%A8o+C%C3%B4+Luy%E1%BA%BFn/@16.0084373,108.1783408,15z/data=!3m1!4b1!4m6!3m5!1s0x31421bd2c81f3719:0xe05f54b99158cd87!8m2!3d16.0084375!4d108.1886406!16s%2Fg%2F11mvm7_vml?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLf7UxNK4prfA_s9Em32jmwuq7V5-i9wX-5gheaDaZ1t_w4aD-jOxbpgBnGQMVmD35eLE_DQAo7k-W8fYSz6JOipIDVrxLVmeylCUbQiCM60AzFPf6aNcR2kGu1z6hp83q4XuGSrdQ=w1200-h800-k-no",
+      "matchedName": "Bánh xèo Cô Luyến",
+      "matchedAddress": "255Q+9FC Bánh xèo Cô Luyến, Tổ 15, Cẩm Lệ, Đà Nẵng, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-be-thui-7-nga",
+      "name": "Quán Bê Thui Nóng 7 Nga",
+      "sourceUrl": "https://www.google.com/maps/place/Qu%C3%A1n+B%C3%AA+Thui+N%C3%B3ng+7+Nga/@16.0544853,108.1422288,13z/data=!4m10!1m2!2m1!1zcXXDoW4gxINuIFnDqm4gVGjhur8gxJDDoCBO4bq1bmc!3m6!1s0x31421910790014a9:0x3245a03f9099b5ea!8m2!3d16.0544853!4d108.1772477!16s%2Fg%2F11c5ssmd2v?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfUi4iGYwAagrN366ohicbMy1l1yphGuMI3imkC4FqmRwaJiBH_6j1XbMqgRpKQco_j1-d2qvDQMmiZDVg46qfhVj2e5dEdlSukjBESgUgLbsDRJWafr-kGMYUE648EOWOkmo3a=w1200-h800-k-no",
+      "matchedName": "Quán Bê Thui Nóng 7 Nga",
+      "matchedAddress": "Quán Bê Thui Nóng 7 Nga, 71 Yên Thế, An Khê, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-new-hoa-vien",
+      "name": "Nhà Hàng New Hoa Viên",
+      "sourceUrl": "https://www.google.com/maps/place/Nh%C3%A0+H%C3%A0ng+New+Hoa+Vi%C3%AAn/@16.0351139,108.1799105,17z/data=!3m1!4b1!4m6!3m5!1s0x31421976e19596f7:0xc1662902b36bf51e!8m2!3d16.0351139!4d108.1799105!16s%2Fg%2F1pztp_2r5?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcEZwK19kf5KdbIwzCpPvC51lbqqzb5VlMA_6DyHV_V6G7kLCYKvfg0jBgceJKXKb0f9bGcKWhXRuowK67pUYril_t3s3Gk60zFRAA0votTtuwYVH0ffydoglEUH6Ys4bDLb9Q=w1200-h800-k-no",
+      "matchedName": "Nhà Hàng New Hoa Viên",
+      "matchedAddress": "Nhà Hàng New Hoa Viên, 214, Đường Lê Trọng Tấn, An Khê, Đà Nẵng, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-mi-quang-ba-tinh",
+      "name": "Mì Quảng Bà Tỉnh",
+      "sourceUrl": "https://www.google.com/maps/search/M%C3%AC%20Qu%E1%BA%A3ng%20B%C3%A0%20T%E1%BB%89nh%20%C4%90%C6%B0%E1%BB%9Dng%20Qu%E1%BA%A3ng%20X%C6%B0%C6%A1ng%2C%20Th%C3%B4n%20T%C3%BAy%20Loan%20%C4%90%C3%B4ng%201%2C%20X%C3%A3%20H%C3%B2a%20Phong%2C%20H.%20H%C3%B2a%20Vang%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLc37VoGn-R2Wk0kwb5FZ5Z5qJxUvCYBNyi-NQ_U1UGqEtGMvYP_kpXfG_5PMQv5OPEp8zHzfrAmDhHzyocN9yXj5bGG9GMjnXLbFx3kGi7P9sKcxY1I-pG62pDUuNnYe7hQpjI=w1200-h800-k-no",
+      "matchedName": "Mì Quảng Bà Tỉnh",
+      "matchedAddress": "Mì Quảng Bà Tỉnh, Quảng Xương, Bà Nà, Đà Nẵng, Việt Nam",
+      "distanceFromSeedKm": 0.0
+    },
+    {
+      "osmId": "seed/food-nho-hoa-vang",
+      "name": "Nhà Hàng Nhớ Hòa Vang",
+      "sourceUrl": "https://www.google.com/maps/place/Nh%C3%A0+H%C3%A0ng+Nh%E1%BB%9B+H%C3%B2a+Vang/@15.9968229,108.1503523,17z/data=!3m1!4b1!4m6!3m5!1s0x31421b95ca03b067:0x13d745ab765d7bb1!8m2!3d15.9968229!4d108.1503523!16s%2Fg%2F11trrgtt9s?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfi2iD6bS_vUepQ1kYMDfdaQfQN3OHynZTzRLM4WcL1WCkBgtEKp-_R_oBSpGRsYRxfe7PlpNAyWw80xWnAK-WNCTSS_N_HGHRO8bUK7EFy82_TcHuT-oodhZdhdRWaZ6Uje_0=w1200-h800-k-no",
+      "matchedName": "Nhà Hàng Nhớ Hòa Vang",
+      "matchedAddress": "Nhà Hàng Nhớ Hòa Vang, Đường Cầu Đỏ - Túy Loan, Bà Nà, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-thao-nga-quan",
+      "name": "Thảo Nga Quán",
+      "sourceUrl": "https://www.google.com/maps/search/Th%E1%BA%A3o%20Nga%20Qu%C3%A1n%20Qu%E1%BB%91c%20l%E1%BB%99%201A%2C%20Th%C3%B4n%20T%C3%A2y%20An%2C%20X%C3%A3%20H%C3%B2a%20Ch%C3%A2u%2C%20H.%20H%C3%B2a%20Vang%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLchD1VVa_4ezZAwDh-qrDUtCOS3zdgUtIBCztjdtZ31yHYbcodd7RxzidRMiCK3JI9AFTqr6dr7mX8qb5ghrtYkBYLUNP9v-KZABgBhmeKLR6UX7Kezqht5dXVNKNhU10uzHw=w1200-h800-k-no",
+      "matchedName": "Thảo Nga Quán",
+      "matchedAddress": "Thảo Nga Quán, Unnamed Road, Hòa Châu, Hòa Xuân, Đà Nẵng, Việt Nam",
+      "distanceFromSeedKm": 0.0
+    },
+    {
+      "osmId": "seed/food-mi-quang-tinh-hoa-phuoc",
+      "name": "Mì Quảng Tĩnh - Hòa Phước",
+      "sourceUrl": "https://www.google.com/maps/search/M%C3%AC%20Qu%E1%BA%A3ng%20T%C4%A9nh%20-%20H%C3%B2a%20Ph%C6%B0%E1%BB%9Bc%20Qu%E1%BB%91c%20l%E1%BB%99%201A%2C%20Th%C3%B4n%20Qu%C3%A1%20Gi%C3%A1ng%202%20%28Mi%E1%BA%BFu%20B%C3%B4ng%29%2C%20X%C3%A3%20H%C3%B2a%20Ph%C6%B0%E1%BB%9Bc%2C%20H.%20H%C3%B2a%20Vang%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdYVtjA2f8Qxno--AZeU8DEM3B7mktU0S12G67M2JTa66dTfes6BWfbM9tkH8MgPC7EWpvLaqWo16I21fXEkPme6dJqo1fqGX47pB7In11Gohvoi1UnER4j0AToQim24CxiPp4pFg=w1200-h800-k-no",
+      "matchedName": "Mì Quảng Tĩnh - Hòa Phước",
+      "matchedAddress": "Mì Quảng Tĩnh - Hòa Phước, chợ Mới Ba xã, QL1A, Hòa Xuân, Đà Nẵng 556710, Việt Nam",
+      "distanceFromSeedKm": 0.0
+    },
+    {
+      "osmId": "seed/food-ut-xuan-hoa-tien",
+      "name": "QUÁN NHẬU ÚT XUÂN",
+      "sourceUrl": "https://www.google.com/maps/search/QU%C3%81N%20NH%E1%BA%ACU%20%C3%9AT%20XU%C3%82N%20%C4%90T605%2C%20Th%C3%B4n%20L%E1%BB%87%20S%C6%A1n%20Nam%2C%20X%C3%A3%20H%C3%B2a%20Ti%E1%BA%BFn%2C%20H.%20H%C3%B2a%20Vang%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLeVXPDhvS69OE7fjGZDwm9L00vtUtm58UKElJ0PAHw2NR69-XyXeyJf44yUpoA4-ra4yVVjlAPblcBO6dKUC5G8fuKorSjtqzYsm2vXXgbUG_Ll72MhgDhJN-ld-CSLZAlT3xI=w1200-h800-k-no",
+      "matchedName": "QUÁN NHẬU ÚT XUÂN",
+      "matchedAddress": "QUÁN NHẬU ÚT XUÂN, ĐT605, Lệ Sơn, Hòa Tiến, Đà Nẵng, Việt Nam",
+      "distanceFromSeedKm": 0.0
+    },
+    {
+      "osmId": "seed/food-quan-dieu-huong-hoa-khuong",
+      "name": "Quán Diệu Hương",
+      "sourceUrl": "https://www.google.com/maps/search/Qu%C3%A1n%20Di%E1%BB%87u%20H%C6%B0%C6%A1ng%20Qu%E1%BB%91c%20l%E1%BB%99%2014B%2C%20Th%C3%B4n%20Ph%C3%BA%20S%C6%A1n%20T%C3%A2y%2C%20X%C3%A3%20H%C3%B2a%20Kh%C6%B0%C6%A1ng%2C%20H.%20H%C3%B2a%20Vang%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfBa6c1NKyHfmf08FFiAoM5wOwIagW6cOZA-W10SJ_eW_QMHdxkxdwWBrNmU3tk89m6As2yAchNGnkUkNX1MzfQofOUwTGDGolQGMpId0b1B2UPCVQ-qZ6Se4K3fQUywt5SL8e3=w1200-h800-k-no",
+      "matchedName": "Quán Diệu Hương",
+      "matchedAddress": "W4MM+VQH Quán Diệu Hương, QL14B, Hòa Tiến, Đà Nẵng, Việt Nam",
+      "distanceFromSeedKm": 0.0
+    },
+    {
+      "osmId": "seed/food-quan-phuong-hanh-hoa-phu",
+      "name": "Quán Phượng Hạnh",
+      "sourceUrl": "https://www.google.com/maps/search/Qu%C3%A1n%20Ph%C6%B0%E1%BB%A3ng%20H%E1%BA%A1nh%20Km%2018%20Qu%E1%BB%91c%20l%E1%BB%99%2014G%2C%20Th%C3%B4n%20Ph%C3%BA%20T%C3%BAc%2C%20X%C3%A3%20H%C3%B2a%20Ph%C3%BA%2C%20H.%20H%C3%B2a%20Vang%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfLT4tnNE_XYq5mnSR5xUHmw-sdCWpaPqoc3TkNqutuhTs9Tcck0iJOlDsSpfGuAm9S29rucPOV7wJyGVzS0-TgRyXi9_IHCMS1SPl75sthH5-qtgM0uIfIrTRBz-3j5AAEpDo1AFBb7FeC=w1200-h800-k-no",
+      "matchedName": "Quán Phượng Hạnh",
+      "matchedAddress": "Quán Phượng Hạnh, Thôn, Phú Túc, Hòa Vang, Đà Nẵng 123457, Việt Nam",
+      "distanceFromSeedKm": 0.0
+    },
+    {
+      "osmId": "seed/food-beer-plaza-ba-na",
+      "name": "Nhà hàng Beer Plaza - Sun World Ba Na Hills",
+      "sourceUrl": "https://doanhnghieptiepthi.vn/beer-plaza-cua-sun-world-ba-na-hills-doat-giai-thiet-ke-xuat-sac-tai-vnmark-design-award-2025-16125042511215314.htm",
+      "imageUrl": "https://dntt.mediacdn.vn/197608888129458176/2025/4/25/photo-1745554440412-1745554440733696283841.jpeg",
+      "matchedName": "Beer Plaza",
+      "matchedAddress": "Quảng trường Beer Plaza, KDL Bà Nà Hills, Thôn An Sơn, Xã Hòa Ninh, H. Hòa Vang, Đà Nẵng",
+      "distanceFromSeedKm": 0.232
+    },
+    {
+      "osmId": "seed/food-mi-quang-co-tuyet-hoa-son",
+      "name": "Quán MỲ QUẢNG CÔ TUYẾT - Đặc sản Hoà Sơn",
+      "sourceUrl": "https://www.google.com/maps/search/Qu%C3%A1n%20M%E1%BB%B2%20QU%E1%BA%A2NG%20C%C3%94%20TUY%E1%BA%BET%20-%20%C4%90%E1%BA%B7c%20s%E1%BA%A3n%20Ho%C3%A0%20S%C6%A1n%20%C4%90%C6%B0%E1%BB%9Dng%20s%E1%BB%91%203%20KCN%20H%C3%B2a%20Kh%C3%A1nh%20m%E1%BB%9F%20r%E1%BB%99ng%2C%20Th%C3%B4n%20An%20Ng%C3%A3i%20T%C3%A2y%201%2C%20X%C3%A3%20H%C3%B2a%20S%C6%A1n%2C%20H.%20H%C3%B2a%20Vang%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLd9yjSwL3tCfYOp6_zF_BhtFKSYzkFy38qqvCPs29fvLWGtSNj0gTRqHWlcgmu88BwSn9LVCgprEgjmgEeBy7M3_AR2GwNrYEX-pxE9EW3EecDpx2knQ09L4beFoGGppVTjC4W3Tg=w1200-h800-k-no",
+      "matchedName": "Quán MỲ QUẢNG CÔ TUYẾT - Đặc sản Hoà Sơn",
+      "matchedAddress": "Quán MỲ QUẢNG CÔ TUYẾT - Đặc sản Hoà Sơn, AH1, Hòa Khánh, Đà Nẵng, Việt Nam",
+      "distanceFromSeedKm": 4.028
+    },
+    {
+      "osmId": "seed/food-ba-no-quan-hoa-lien",
+      "name": "Ba Nở Quán",
+      "sourceUrl": "https://www.google.com/maps/place/Ba+N%E1%BB%9F+Qu%C3%A1n/@16.0797338,108.0991882,17z/data=!3m1!4b1!4m6!3m5!1s0x31421f003787f4d9:0x86f9a56652f13bb6!8m2!3d16.0797338!4d108.0991882!16s%2Fg%2F11y54csvpz?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdP_48PaXG5HDMv7t3QQtGDKOolj2048TofehI7Kf_DObRjxRvmsYzycc0clryaSqk1D_XQ7-IMXoJC_JehZiw0jXX_-Aya_kTO94LL6f2A6b40bbqw3ky6MqrjpisJEr411WbyFQHZiT8=w1200-h800-k-no",
+      "matchedName": "Ba Nở Quán",
+      "matchedAddress": "Ba Nở Quán, Liên Chiểu, Đà Nẵng, Việt Nam"
+    },
+    {
+      "osmId": "seed/food-goc-vuon-hoa-bac",
+      "name": "Quán nhậu Góc vườn",
+      "sourceUrl": "https://www.google.com/maps/place/Qu%C3%A1n+nh%E1%BA%ADu+G%C3%B3c+v%C6%B0%E1%BB%9Dn/@16.1340628,108.05333,17z/data=!3m1!4b1!4m6!3m5!1s0x314221002c897edb:0xf7e7f99811e72565!8m2!3d16.1340628!4d108.05333!16s%2Fg%2F11vs_fnypr?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdcij3IoVxfZx4UkzLTZaG5jgxz8gtTBP3g1oHIQ7KbaCniLMYrZUs2jCvi4UnYlFvXk9vcv0xhZllq4sIfi_V1YOoogjAHi8MFA49DHAef14UN0aH1OH1dVjD8l7L_jrlhMWC85ZFooyg=w1200-h800-k-no",
+      "matchedName": "Quán nhậu Góc vườn",
+      "matchedAddress": "43M2+GVX Quán nhậu Góc vườn, Thôn Nam Yên, Bầu Bàng, Hải Vân, Đà Nẵng, Việt Nam"
+    },
+    {
+      "osmId": "seed/culture-bao-tang-da-nang",
+      "name": "Bảo Tàng Đà Nẵng",
+      "sourceUrl": "https://www.google.com/maps/search/B%E1%BA%A3o%20T%C3%A0ng%20%C4%90%C3%A0%20N%E1%BA%B5ng%2031%20Tr%E1%BA%A7n%20Ph%C3%BA%2C%20P.%20Th%E1%BA%A1ch%20Thang%2C%20Q.%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLemB5Ezk6jplk7E8b7qA4-vZ3C9ywOB8OP4BnjrRIlEDJi6QVoL3qWQeG0UaFUupBC_cf4vPoZcK7Ow3C29XFxA_hr3I2wY7cdEp49Su-2F_62id-imHjPMQ1Ps1ievGnJCVE2yjskTfrG9=w1200-h800-k-no",
+      "matchedName": "Bảo Tàng Đà Nẵng",
+      "matchedAddress": "Bảo Tàng Đà Nẵng, 31 Trần Phú, P, Hải Châu, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.025
+    },
+    {
+      "osmId": "seed/culture-bao-tang-my-thuat",
+      "name": "Bảo tàng Mỹ thuật Đà Nẵng",
+      "sourceUrl": "https://www.google.com/maps/search/B%E1%BA%A3o%20t%C3%A0ng%20M%E1%BB%B9%20thu%E1%BA%ADt%20%C4%90%C3%A0%20N%E1%BA%B5ng%2078%20L%C3%AA%20Du%E1%BA%A9n%2C%20P.%20Th%E1%BA%A1ch%20Thang%2C%20Q.%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLd7FeHaWCVIzxbaSml2E8m0CFuVI7O4XEOeaeZSBdSlo4FkepvcvE95omUsplOkZErGM8_d2g1MIb-XdafzdnaeAgmleBIVtRA4bWSGOIhh1ST_fkph0cUIISa8W4AhpMJ44T-3Bw=w1200-h800-k-no",
+      "matchedName": "Bảo tàng Mỹ thuật Đà Nẵng",
+      "matchedAddress": "Bảo tàng Mỹ thuật Đà Nẵng, 78 Lê Duẩn, Hải Châu, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.132
+    },
+    {
+      "osmId": "seed/culture-dinh-lang-hai-chau",
+      "name": "Đình Làng Hải Châu",
+      "sourceUrl": "https://www.google.com/maps/search/%C4%90%C3%ACnh%20L%C3%A0ng%20H%E1%BA%A3i%20Ch%C3%A2u%20K42/12%20Phan%20Ch%C3%A2u%20Trinh%2C%20P.%20H%E1%BA%A3i%20Ch%C3%A2u%20I%2C%20Q.%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLf5SV9ydF71bZYDqT7vJefSh4Ok01aBPbmmUVGPlVAeYMASDMgWP4PPgV5kp1G3NLBmsaY3ojPfFcHzaXt4SWxAFz2zhIdZwGe3ByGp9d95TWRnrYTe5HV2B7OYJaZrumbEoxzm=w1200-h800-k-no",
+      "matchedName": "Đình làng Hải Châu",
+      "matchedAddress": "3699+3MQ Đình làng Hải Châu, K48 Phan Châu Trinh, Hải Châu, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.221
+    },
+    {
+      "osmId": "seed/culture-nha-tho-con-ga",
+      "name": "Giáo Xứ Chính Toà Đà Nẵng (Nhà thờ Con Gà)",
+      "sourceUrl": "https://www.google.com/maps/search/Gi%C3%A1o%20X%E1%BB%A9%20Ch%C3%ADnh%20To%C3%A0%20%C4%90%C3%A0%20N%E1%BA%B5ng%20%28Nh%C3%A0%20th%E1%BB%9D%20Con%20G%C3%A0%29%20156%20Tr%E1%BA%A7n%20Ph%C3%BA%2C%20P.%20H%E1%BA%A3i%20Ch%C3%A2u%20I%2C%20Q.%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLekcbyIIUlOPhosM0B46o0ecbQFRAZSE-dHVzuTW8d_xjwxBB2x5v65Fl0Hcy6OrtCEG6jE-bOtgkpgKv288X8QN8tQFe6eBbei7uOe8lu-VxxMftTjiI2MT2JEmLYT90RoLSF3=w1200-h800-k-no",
+      "matchedName": "Giáo Xứ Chính Toà Đà Nẵng",
+      "matchedAddress": "Giáo Xứ Chính Toà Đà Nẵng, 156 Trần Phú, Hải Châu, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.024
+    },
+    {
+      "osmId": "seed/culture-nha-hat-trung-vuong",
+      "name": "Nhà Hát Trưng Vương",
+      "sourceUrl": "https://www.google.com/maps/search/Nh%C3%A0%20H%C3%A1t%20Tr%C6%B0ng%20V%C6%B0%C6%A1ng%2086%20H%C3%B9ng%20V%C6%B0%C6%A1ng%2C%20P.%20H%E1%BA%A3i%20Ch%C3%A2u%20I%2C%20Q.%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLeOt1Wz-nXsatwPLgFGU6JnbEPvTi2QLq9JkGi8tb0RX-53t6dwU59p6DP8Wqc1jdrAePOJLjsHFrVyRP4L63Buv-OXJsC0HTdct1X60JR3Xu-eeu6E5NT0jZSCQze40JAx_OU=w1200-h800-k-no",
+      "matchedName": "Nhà hát Trưng Vương",
+      "matchedAddress": "Nhà hát Trưng Vương, 86 Hùng Vương, Hải Châu, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.059
+    },
+    {
+      "osmId": "seed/culture-chua-bat-nha",
+      "name": "Chùa Bát Nhã",
+      "sourceUrl": "https://www.google.com/maps/search/Ch%C3%B9a%20B%C3%A1t%20Nh%C3%A3%20176%20Tri%E1%BB%87u%20N%E1%BB%AF%20V%C6%B0%C6%A1ng%2C%20P.%20H%E1%BA%A3i%20Ch%C3%A2u%20II%2C%20Q.%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfbQCGFUdrwP6SjklZxZOgh8C1V7e_9bdyAVDQzzYQhKoIKuxqta_5o550wOB8pfsx0ITz5hkbK5vWmMPrLrRiCsoXkgfxnG8XqwZWNzx6NPZfEj0KqkZFW7k18h5U3xGO4-CIaOMH3UfT3=w1200-h800-k-no",
+      "matchedName": "Chùa Bát Nhã",
+      "matchedAddress": "Chùa Bát Nhã, 176 Triệu Nữ Vương, Hải Châu, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.208
+    },
+    {
+      "osmId": "seed/culture-bao-tang-cham",
+      "name": "Bảo tàng Điêu khắc Chăm Đà Nẵng",
+      "sourceUrl": "https://www.google.com/maps/search/B%E1%BA%A3o%20t%C3%A0ng%20%C4%90i%C3%AAu%20kh%E1%BA%AFc%20Ch%C4%83m%20%C4%90%C3%A0%20N%E1%BA%B5ng%20S%E1%BB%91%2002%20%C4%90%C6%B0%E1%BB%9Dng%202%20Th%C3%A1ng%209%2C%20P.%20B%C3%ACnh%20Hi%C3%AAn%2C%20Q.%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcl3L4XI47ZTpbkZD0c3uK9gnNpZ2ZXo9v12NF8IX9BvqjyBvzy-DFnI9r5qU9FIGi26YeHxiPthPT98zTRp2K-xpS2o2hwJX5MwR-xwa5zLgmFeIPkqR4duM7YZrbkCLAG82gskM28EMqq=w1200-h800-k-no",
+      "matchedName": "Bảo tàng Điêu khắc Chăm Đà Nẵng",
+      "matchedAddress": "Bảo tàng Điêu khắc Chăm Đà Nẵng, 02 Đ. 2 Tháng 9, Phường, Hải Châu, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.027
+    },
+    {
+      "osmId": "seed/culture-nha-hat-tuong",
+      "name": "Nhà Hát Tuồng Nguyễn Hiển Dĩnh",
+      "sourceUrl": "https://www.google.com/maps/search/Nh%C3%A0%20H%C3%A1t%20Tu%E1%BB%93ng%20Nguy%E1%BB%85n%20Hi%E1%BB%83n%20D%C4%A9nh%20155%20Phan%20Ch%C3%A2u%20Trinh%2C%20P.%20Ph%C6%B0%E1%BB%9Bc%20Ninh%2C%20Q.%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLefTp-bU7Pe9CS8PHdG6d0sgZvByWyhErQGzjN8LPsan5EkQQ4SLrC6-o1OgX0CJUzqUX17Gap5ruLs_h6RdIJIqYXIxtLN_8wN289N1FfXjqdGQT7jCkPA_dor5DdvgddVXL5y=w1200-h800-k-no",
+      "matchedName": "Nhà hát Tuồng Nguyễn Hiển Dĩnh",
+      "matchedAddress": "Nhà hát Tuồng Nguyễn Hiển Dĩnh, 155 Phan Châu Trinh, Hải Châu, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.047
+    },
+    {
+      "osmId": "seed/culture-chua-phap-lam",
+      "name": "Chùa Pháp Lâm",
+      "sourceUrl": "https://www.google.com/maps/search/Ch%C3%B9a%20Ph%C3%A1p%20L%C3%A2m%20574%20%C3%94ng%20%C3%8Dch%20Khi%C3%AAm%2C%20P.%20Nam%20D%C6%B0%C6%A1ng%2C%20Q.%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdTKvpq7NXjNp_ssOzpHcm8hQR3OZyFjZa1HTnYtWKbV5GTI_E1o1-KzC2DQNnjxViI8euoaznb2CS7LgxLOfYFnMIKgry-wK8klv7BYUKvLL1Wv69XmkxqZiQ9KV1XlLWLJqSWHQ=w1200-h800-k-no",
+      "matchedName": "Chùa Pháp Lâm",
+      "matchedAddress": "Chùa Pháp Lâm, 574 Ông Ích Khiêm, Hải Châu, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.285
+    },
+    {
+      "osmId": "seed/culture-chua-tam-bao",
+      "name": "Chùa Tam Bảo Theravāda",
+      "sourceUrl": "https://www.google.com/maps/place/Ch%C3%B9a+Tam+B%E1%BA%A3o+Therav%C4%81da/@16.0581626,108.2195083,17z/data=!3m1!4b1!4m6!3m5!1s0x314219c9570392cd:0x9208108324cc424d!8m2!3d16.0581626!4d108.2195083!16s%2Fg%2F1v_skqzf?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdBqwdrh0q7CEk4WqzMt_vVkAyoxXnuc76_Tm2wqA5AlJNB9YVNvwJKOyZkh32PGgqf52MqYJOkXlbwMPErujhKgW4uTT8rkZdc6GdaK7i5PNCM5EDNAyPoYov13kmV1cRwzTrv=w1200-h800-k-no",
+      "matchedName": "Chùa Tam Bảo Theravāda",
+      "matchedAddress": "Chùa Tam Bảo Theravāda, 323 Phan Châu Trinh, Hải Châu, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/culture-chua-an-long",
+      "name": "Chùa An Long",
+      "sourceUrl": "https://www.google.com/maps/place/Ch%C3%B9a+An+Long/@16.0597945,108.223266,17z/data=!3m1!4b1!4m6!3m5!1s0x314219cdb5d22801:0x90f009217c50c87f!8m2!3d16.0597945!4d108.223266!16s%2Fg%2F1tff0j3r?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLeB0yWeLWJ4oHDfAz7AGayuE9QGTm7IgTs5bmFONttH6qwKpcfAAc1kUJ86tbVQmbdoM44xFcwri2qu5Z8iCZPUJItZhm5cMZNKKHxRmAGN_KmAm1Pm3QFeEUCEK0h3A_R7WPOzghMtUnc5=w1200-h800-k-no",
+      "matchedName": "Chùa An Long",
+      "matchedAddress": "Chùa An Long, 4 Đ. 2 Tháng 9, Hải Châu, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/culture-chua-pho-da",
+      "name": "Chùa Phổ Đà",
+      "sourceUrl": "https://www.google.com/maps/search/Ch%C3%B9a%20Ph%E1%BB%95%20%C4%90%C3%A0%20340%20Phan%20Ch%C3%A2u%20Trinh%2C%20P.%20B%C3%ACnh%20Thu%E1%BA%ADn%2C%20Q.%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcYtcdc1bqxLh5Ohlk1jw1ZcVizEq3joGgOmCwbPOAqpaBlDWvQzoiMQuqRVjGAvnlVC0rxEx6arVj9vhcWktn4jOn5a2KbjhcxFskBDoEb8RE6x_KFcTwSY1ub692fGLyKjZxeOJ_4Jyg=w1200-h800-k-no",
+      "matchedName": "Chùa Phổ Đà",
+      "matchedAddress": "Chùa Phổ Đà, 340 Phan Châu Trinh, Hòa Cường, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.161
+    },
+    {
+      "osmId": "seed/culture-bao-tang-ho-chi-minh-qk5",
+      "name": "Bảo tàng Hồ Chí Minh (Chi nhánh Quân khu 5)",
+      "sourceUrl": "https://www.google.com/maps/place/B%E1%BA%A3o+t%C3%A0ng+H%E1%BB%93+Ch%C3%AD+Minh/@16.0486814,108.217581,17z/data=!3m1!4b1!4m6!3m5!1s0x314219c69cf3c7a3:0x2927993f5153d336!8m2!3d16.0486814!4d108.217581!16s%2Fm%2F011py73s?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdHsMcJECmFH4NNIujWc7LpzA2tpP0-HKzLyyKsshdQF0ZJ0Y6VYaaCPizXxZZjvXBamVwY7AS3BvWZEq-MroYA7klmMbxGx0oTa2vS17WyIXFfIbBoQhvBe7UF_hDGqpPaBn_qYQ9OTmB5=w1200-h800-k-no",
+      "matchedName": "Bảo tàng Hồ Chí Minh",
+      "matchedAddress": "Bảo tàng Hồ Chí Minh, 3 Duy Tân, Hòa Cường, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/culture-dinh-lang-nai-nam",
+      "name": "Đình làng Nại Nam",
+      "sourceUrl": "https://www.google.com/maps/place/%C4%90%C3%ACnh+l%C3%A0ng+N%E1%BA%A1i+Nam/@16.0370977,108.2274566,17z/data=!3m1!4b1!4m6!3m5!1s0x314219e87de7febb:0x5d8609a9b3081ccf!8m2!3d16.0370977!4d108.2274566!16s%2Fg%2F1pzyfxlmw?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcHb64oZYyOppbz1hD7cp9Lge6rwW12T_5jKuWIpeQtzk_YxwSzi_5z4l6PpmTwq7lKWcdvY2kpYL8S_CYkxurLFN0JBtTJ_ttPBNxkU3FbZQxqRPWlKaa8WANwnK1Zqgmx1TXX=w1200-h800-k-no",
+      "matchedName": "Đình làng Nại Nam",
+      "matchedAddress": "26PG+RXP Đình làng Nại Nam, Đình Nại Nam, Hòa Cường, Đà Nẵng, Việt Nam"
+    },
+    {
+      "osmId": "seed/culture-tuong-dai-me-nhu",
+      "name": "Tượng đài Mẹ Nhu",
+      "sourceUrl": "https://www.google.com/maps/place/T%C6%B0%E1%BB%A3ng+%C4%91%C3%A0i+M%E1%BA%B9+Nhu/@16.0652433,108.1833896,17z/data=!3m1!4b1!4m6!3m5!1s0x314219087ae08215:0x9472c9ae70460c83!8m2!3d16.0652433!4d108.1833896!16s%2Fg%2F11b7jhmt4k?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLelYgFH09nlxTHD0KW0iHHPtgdnbUpegylmBnrfRoipKxPJYz_l-9sJ5Eqldu3sGGKrmZVt-j9cFj1wyVOp0Kkgw9N6ifV1opigwYL1liKRhYMCpSKNK93gDwU7M1yzy1GDAQgQ1teK2M-_=w1200-h800-k-no",
+      "matchedName": "Tượng đài Mẹ Nhu",
+      "matchedAddress": "358M+39R Tượng đài Mẹ Nhu, Điện Biên Phủ, Thanh Khê, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/culture-dinh-lang-thac-gian",
+      "name": "Đình làng Thạc Gián",
+      "sourceUrl": "https://www.google.com/maps/place/%C4%90%C3%ACnh+l%C3%A0ng+Th%E1%BA%A1c+Gi%C3%A1n/@16.0678329,108.2059621,17z/data=!3m1!4b1!4m6!3m5!1s0x314219b205a03081:0xa017ffbbfc29b06b!8m2!3d16.0678329!4d108.2059621!16s%2Fg%2F11gj71593_?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLe7S1Fs47o9ogKttCoskMxJVvzuL8R9zV93if-TGIkHPhM9CJ47axxHpNKxmGwTXfxG0cJdJW5ga4HZiKK_jxRM9PQ4yml1jYqhntU9gvTaF0THQGt2VA73FM7ooxciAxSAPbusrJfFHn5-=w1200-h800-k-no",
+      "matchedName": "Đình làng Thạc Gián",
+      "matchedAddress": "3694+49P Đình làng Thạc Gián, Thanh Khê, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/culture-nha-tho-chinh-trach",
+      "name": "Nhà thờ Chính Trạch",
+      "sourceUrl": "https://www.google.com/maps/search/Nh%C3%A0%20th%E1%BB%9D%20Ch%C3%ADnh%20Tr%E1%BA%A1ch%2068%20Ho%C3%A0ng%20Hoa%20Th%C3%A1m%2C%20P.%20T%C3%A2n%20Ch%C3%ADnh%2C%20Q.%20Thanh%20Kh%C3%AA%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLc5DxS91u_jsZqyOv88DmGCaI81Ife4BhWorQtysIw1_nsi6apsT2MvQEPQzZkZA0eeR6lhyCRAB9kUH041TLopKuYmbA0XrYSDBPi8na8LoQwezSwLyt7WNLflk-T5Yuqwt4Cb=w1200-h800-k-no",
+      "matchedName": "Nhà thờ Chính Trạch",
+      "matchedAddress": "Nhà thờ Chính Trạch, 68 Hoàng Hoa Thám, Thanh Khê, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.181
+    },
+    {
+      "osmId": "seed/culture-chua-thach-quang",
+      "name": "Chùa thạch quang",
+      "sourceUrl": "https://www.google.com/maps/place/Ch%C3%B9a+th%E1%BA%A1ch+quang/@16.0713002,108.201011,17z/data=!3m1!4b1!4m6!3m5!1s0x3142199aa0abfc07:0x72adf405521ee424!8m2!3d16.0713002!4d108.201011!16s%2Fg%2F11sv2v2z6x?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfUWOFQPyQbj35PqXMdIEA00cfLfNxlICwD6F6h0nv-9oJR7DX48pma36n37exMrBEOnZ5GopqTePoEgIQE0XWzKeldFPoG4tiSfB3qBRgGpSNUUr3WPa2ciQkUMn79APWq19aDgw=w1200-h800-k-no",
+      "matchedName": "Chùa thạch quang",
+      "matchedAddress": "Chùa thạch quang, 60 Tôn Thất Đạm, Thanh Khê, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/culture-chua-thuan-thanh",
+      "name": "Chùa Thuận Thành",
+      "sourceUrl": "https://www.google.com/maps/place/Ch%C3%B9a+Thu%E1%BA%ADn+Th%C3%A0nh/@16.0744137,108.2085853,17z/data=!3m1!4b1!4m6!3m5!1s0x31421848ce3d7d69:0xdd0c8037d8e8da0a!8m2!3d16.0744137!4d108.2085853!16s%2Fg%2F1tlmktb1?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcnhgrs-3oxxHF9xwDXInAFxoSHBvTvSDIibIsl03O92O-ko33Md8CIKCTZqcHRZUXpXNtjst6y5ktk2pZHfY3feRHUzQhWiVUqQ_AFgc5fcQYIJNlelOrxnbxcXKnV6qQC2Zc00A=w1200-h800-k-no",
+      "matchedName": "Chùa Thuận Thành",
+      "matchedAddress": "Chùa Thuận Thành, k112 Trần Cao Vân, Thanh Khê, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/culture-chua-linh-ung-bai-but",
+      "name": "Chùa Linh Ứng - Bãi Bụt",
+      "sourceUrl": "https://www.google.com/maps/search/Ch%C3%B9a%20Linh%20%E1%BB%A8ng%20-%20B%C3%A3i%20B%E1%BB%A5t%20V%C6%B0%E1%BB%9Dn%20L%C3%A2m%20T%E1%BB%B3%20Ni%2C%20%C4%90%C6%B0%E1%BB%9Dng%20Ho%C3%A0ng%20Sa%2C%20P.%20Th%E1%BB%8D%20Quang%2C%20Q.%20S%C6%A1n%20Tr%C3%A0%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLc9-RGmtL9hhMENKF_oYXoudadEeDJyoH96qO87c_47J0pgBZMZmv1pjt97IKrDumfEDQBgfrbopnOmNI3-OMIkQJz6xz8b5c6PU79GoayeniS9sCvXFZugmK1LyzX2soYSOMH2X1quH5Y=w1200-h800-k-no",
+      "matchedName": "Cổng Chùa Linh Ứng",
+      "matchedAddress": "472H+435 Cổng Chùa Linh Ứng, Vườn Lâm Tỳ Ni, Hoàng Sa, Sơn Trà, Đà Nẵng, Việt Nam",
+      "distanceFromSeedKm": 0.161
+    },
+    {
+      "osmId": "seed/culture-bao-tang-dong-dinh",
+      "name": "Bảo tàng Đồng Đình",
+      "sourceUrl": "https://www.google.com/maps/search/B%E1%BA%A3o%20t%C3%A0ng%20%C4%90%E1%BB%93ng%20%C4%90%C3%ACnh%20Su%E1%BB%91i%20B%E1%BB%A5t%2C%20%C4%90%C6%B0%E1%BB%9Dng%20Ho%C3%A0ng%20Sa%2C%20P.%20Th%E1%BB%8D%20Quang%2C%20Q.%20S%C6%A1n%20Tr%C3%A0%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLf5kaeBma1hwLNi0tmjQMJLt28RCEfvUfRFE-V2_dT9MevC6S3Jut00AwqXDPR5Po4OV_c0lxE5zNdwrn1-mwsb10U3Q1s2dAJYglIXEdSlzQLn3PLBeMZ-uPyF8k8aeV6JPJhD=w1200-h800-k-no",
+      "matchedName": "Bảo tàng Đồng Đình",
+      "matchedAddress": "Bảo tàng Đồng Đình, Hoàng Sa, Sơn Trà, Đà Nẵng, Việt Nam",
+      "distanceFromSeedKm": 0.547
+    },
+    {
+      "osmId": "seed/culture-nha-trung-bay-hoang-sa",
+      "name": "Nhà Trưng bày Hoàng Sa",
+      "sourceUrl": "https://www.google.com/maps/search/Nh%C3%A0%20Tr%C6%B0ng%20b%C3%A0y%20Ho%C3%A0ng%20Sa%20Ng%C3%A3%20ba%20Ho%C3%A0ng%20Sa%20-%20Phan%20B%C3%A1%20Phi%E1%BA%BFn%2C%20P.%20Th%E1%BB%8D%20Quang%2C%20Q.%20S%C6%A1n%20Tr%C3%A0%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLegZbhEEzXy6ujvpKdIdq5uLVjM5fy9QyOAbXMOhiMGxOiHgrW_-qxVht2iG5jYH0es4mDpVQmyJVMajzWtYuEd4zZIzbP_7gBiAW7UN8wmaLkCQJP5qOmHL5sSCYWymB5GfBdtvkTQcIMZ=w1200-h800-k-no",
+      "matchedName": "Nhà Trưng bày Hoàng Sa",
+      "matchedAddress": "Nhà Trưng bày Hoàng Sa, 284 Hoàng Sa, Sơn Trà, Đà Nẵng, Việt Nam",
+      "distanceFromSeedKm": 0.65
+    },
+    {
+      "osmId": "seed/culture-chua-an-hai",
+      "name": "Chùa An Hải",
+      "sourceUrl": "https://www.google.com/maps/place/Ch%C3%B9a+An+H%E1%BA%A3i/@16.0679048,108.2330077,17z/data=!3m1!4b1!4m6!3m5!1s0x31421960adc847db:0x5d68fb509b09f9d8!8m2!3d16.0679048!4d108.2330077!16s%2Fg%2F11g0m3zljy",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcoLfxv45XR4Egcn3aPoX7J6-r56mdspvAbafvyJyXQrdtc-O5oJwEs4l7W4qDXwOP0DimJqZcn9AxHj9O25OtXkOMORpbf8lVd4S-HLsmJs9xjTlQW6MVk7RkpdtKTaevdshSMRFnKi2B5=w1200-h800-k-no",
+      "matchedName": "Chùa An Hải",
+      "matchedAddress": "369M+566 Chùa An Hải, Nguyễn Công Trứ, An Hải, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/culture-nha-tho-tin-lanh-an-hai",
+      "name": "Nhà thờ Tin Lành An Hải",
+      "sourceUrl": "https://www.google.com/maps/place/Nh%C3%A0+th%E1%BB%9D+Tin+L%C3%A0nh+An+H%E1%BA%A3i/@16.0630696,108.2356701,17z/data=!3m1!4b1!4m6!3m5!1s0x3142182ad29b1115:0x45658daf4430d2d6!8m2!3d16.0630696!4d108.2356701!16s%2Fg%2F11b67rskfj",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLc6HvKhTAFjqaX2XHUq5ozM8KyUHgFdd358lvb1-DoEKJxenzACIDdjuHWrWjL27NxL00AN_cbagy7C_LSI75VqiI9inZpdBwCNBsZ7WAFpyjQ20nabUqDBDLHu-8GaHOV_v_Zhvbt1LLMJ=w1200-h800-k-no",
+      "matchedName": "Nhà thờ Tin Lành An Hải",
+      "matchedAddress": "Nhà thờ Tin Lành An Hải, 55 Phạm Cự Lượng, An Hải, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/culture-dinh-lang-phuoc-truong",
+      "name": "Đình Làng Phước Trường",
+      "sourceUrl": "https://www.google.com/maps/search/%C4%90%C3%ACnh%20L%C3%A0ng%20Ph%C6%B0%E1%BB%9Bc%20Tr%C6%B0%E1%BB%9Dng%20%C4%90%C6%B0%E1%BB%9Dng%20L%C3%AA%20M%E1%BA%A1nh%20Trinh%2C%20P.%20Ph%C6%B0%E1%BB%9Bc%20M%E1%BB%B9%2C%20Q.%20S%C6%A1n%20Tr%C3%A0%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdJj9GwOsGxDkekofs_QF1AEo-GrLKqmbWmRX_LXwLuWGS1TY_Ga_pLyLcBxXK5F6XePX7sjLjCtG84JJ5TjNhu-a1KxXpTIb3fLJLzicHnIEaBNbEpHkn6U3NDd8DB73NwUrk=w1200-h800-k-no",
+      "matchedName": "Đình Làng Phước Trường",
+      "matchedAddress": "36GV+8H9 Đình Làng Phước Trường, Lê Mạnh Trinh, An Hải, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.437
+    },
+    {
+      "osmId": "seed/culture-thoai-ngoc-hau-an-hai",
+      "name": "Nhà thờ Tiền hiền Làng An Hải và Thoại Ngọc Hầu",
+      "sourceUrl": "https://www.google.com/maps/place/Nh%C3%A0+th%E1%BB%9D+Ti%E1%BB%81n+hi%E1%BB%81n+L%C3%A0ng+An+H%E1%BA%A3i+v%C3%A0+Tho%E1%BA%A1i+Ng%E1%BB%8Dc+H%E1%BA%A7u/@16.0589495,108.2315935,17z/data=!3m1!4b1!4m6!3m5!1s0x314219d3f51ca33b:0x8e889e299c97e857!8m2!3d16.0589495!4d108.2315935!16s%2Fg%2F11fxzj4hq8",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLc3weaag2URedahZMOytq8AM310tERzaM3sGEcc51y5yhHTYAZu_vOhK18n6UHZBNgYAmpjbjQeTp7kUrhZNl77QT6Ac-C06tQbYsG9x_fY8vN3yBzeNneSc1dgAHO5shRmbMaguA=w1200-h800-k-no",
+      "matchedName": "Nhà thờ Tiền hiền Làng An Hải và Thoại Ngọc Hầu",
+      "matchedAddress": "Nhà thờ Tiền hiền Làng An Hải và Thoại Ngọc Hầu, 15 Hà Thị Thân, An Hải, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/culture-danh-thang-ngu-hanh-son",
+      "name": "Danh thắng Ngũ Hành Sơn",
+      "sourceUrl": "https://www.google.com/maps/search/Danh%20th%E1%BA%AFng%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2081%20Huy%E1%BB%81n%20Tr%C3%A2n%20C%C3%B4ng%20Ch%C3%BAa%2C%20P.%20H%C3%B2a%20H%E1%BA%A3i%2C%20Q.%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLerPSVL77qaNE57Oghcj7JPUlcUZwrjOJdWrS5OaJ9v6zEVpoO5cAr9rFvxoPPS_B4EVwHrKvMMsersVGBjsQizOELj-Abiiy6F8MHeOh8b8UGAY_lgN-Pprl8we7_oIL7H5IQ=w1200-h800-k-no",
+      "matchedName": "Ngũ Hành Sơn",
+      "matchedAddress": "Ngũ Hành Sơn, 81 Huyền Trân Công Chúa, Hoà Hải, Ngũ Hành Sơn, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.0
+    },
+    {
+      "osmId": "seed/culture-chua-linh-ung-nhs",
+      "name": "Chùa Linh Ứng – Ngũ Hành Sơn",
+      "sourceUrl": "https://www.google.com/maps/search/Ch%C3%B9a%20Linh%20%E1%BB%A8ng%20%E2%80%93%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%20H%C3%B2n%20Th%E1%BB%A7y%20S%C6%A1n%2C%20P.%20H%C3%B2a%20H%E1%BA%A3i%2C%20Q.%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdvJ-4xKqfL0dPBRTrL1Qkz0CFFzHlNR8Quo5s7IsYy-yWlnlsQ9uRGu-xg70jJ1mexydrXeN6UKz4jRpTEyxCzRN_up_hMQuO66_ILWSVz0RMT9zenjC-ykO-oAp9iV6lExR1hcGekTpQ=w1200-h800-k-no",
+      "matchedName": "Chùa Linh Ứng – Ngũ Hành Sơn",
+      "matchedAddress": "Chùa Linh Ứng – Ngũ Hành Sơn, Hòn Thủy Sơn, Ngũ Hành Sơn, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.125
+    },
+    {
+      "osmId": "seed/culture-chua-quan-the-am",
+      "name": "Chùa Quán Thế Âm",
+      "sourceUrl": "https://www.google.com/maps/search/Ch%C3%B9a%20Qu%C3%A1n%20Th%E1%BA%BF%20%C3%82m%2048%20S%C6%B0%20V%E1%BA%A1n%20H%E1%BA%A1nh%2C%20P.%20H%C3%B2a%20H%E1%BA%A3i%2C%20Q.%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfGLPd3FBnYJnrjeYxh0o1udoQbR-IMWLkCHziiBoC4vd0s-epHeVYed6b_2QpUlqEjxpetLuUJpgSnFlHr5yx0XSIPdcLRFdRSQXcr6RiX5Mwf0kdP4JT0DDXIlfRSBlyU5-PRF65cB4vy=w1200-h800-k-no",
+      "matchedName": "Chùa Quán Thế Âm",
+      "matchedAddress": "Chùa Quán Thế Âm, 48 Sư Vạn Hạnh, Ngũ Hành Sơn, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.369
+    },
+    {
+      "osmId": "seed/culture-chua-ba-da",
+      "name": "Chùa Bà Đa",
+      "sourceUrl": "https://www.google.com/maps/search/Ch%C3%B9a%20B%C3%A0%20%C4%90a%202%20An%20T%C6%B0%20C%C3%B4ng%20Ch%C3%BAa%2C%20P.%20M%E1%BB%B9%20An%2C%20Q.%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfzlX2bKhFTIvbl2Rg0rp8975Re7xO8Plmk--H9Irp4cr2l4tcjwbxcCcpPwlq6_xH38tIGucinery-rO9zHHuQVAfs_vOEwK5VsWepnupZTNYC22VmOmi9XpVKx7MRwgmc8B2lug=w1200-h800-k-no",
+      "matchedName": "Chùa Bà Đa",
+      "matchedAddress": "Chùa Bà Đa, 2 An Tư Công Chúa, Ngũ Hành Sơn, Đà Nẵng, Việt Nam",
+      "distanceFromSeedKm": 1.046
+    },
+    {
+      "osmId": "seed/culture-nha-tho-an-thuong",
+      "name": "Nhà thờ Giáo xứ An Thượng",
+      "sourceUrl": "https://www.google.com/maps/search/Nh%C3%A0%20th%E1%BB%9D%20Gi%C3%A1o%20x%E1%BB%A9%20An%20Th%C6%B0%E1%BB%A3ng%20176%20Ch%C3%A2u%20Th%E1%BB%8B%20V%C4%A9nh%20T%E1%BA%BF%2C%20P.%20M%E1%BB%B9%20An%2C%20Q.%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLc-tdvDOzYcZsYl5OqVgRqzaCVogdcSm6VHV5a8-c1AYzlXFZj0pBwaztrRgeST3wFMl-QBKKqNWJ0l4dHxgIQWBCUFx7xijRli7oeI_RtMexKoVIDOQNazPhTQYsDFz0crfHumlql-Aqeb=w1200-h800-k-no",
+      "matchedName": "Nhà thờ Giáo xứ An Thượng",
+      "matchedAddress": "Nhà thờ Giáo xứ An Thượng, 176 Châu Thị Vĩnh Tế, Ngũ Hành Sơn, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.07
+    },
+    {
+      "osmId": "seed/culture-can-cu-k20",
+      "name": "Khu Căn cứ Cách mạng K20",
+      "sourceUrl": "https://www.google.com/maps/search/Khu%20C%C4%83n%20c%E1%BB%A9%20C%C3%A1ch%20m%E1%BA%A1ng%20K20%20K144%20Mai%20%C4%90%C4%83ng%20Ch%C6%A1n%2C%20P.%20Khu%C3%AA%20M%E1%BB%B9%2C%20Q.%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLexsx0U1oDJb78sna7jVA9GeCFyLqgXS23T3TcGiFN7FKo-1UPFOi2vONDa_nVYsn-PZAGJnUOL6sPQ0OipnM9IYvMM8ShSroxIfJ8n_ANtagjgLvGv7XJYg7GwVVyGc3ERh04=w1200-h800-k-no",
+      "matchedName": "Khu Căn cứ Cách mạng K20",
+      "matchedAddress": "Khu Căn cứ Cách mạng K20, 15 Xóm Đồng, Ngũ Hành Sơn, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.0
+    },
+    {
+      "osmId": "seed/culture-chua-khai-tay",
+      "name": "Chùa Khái Tây",
+      "sourceUrl": "https://www.google.com/maps/search/Ch%C3%B9a%20Kh%C3%A1i%20T%C3%A2y%20%C4%90%C6%B0%E1%BB%9Dng%20Kh%C3%A1i%20T%C3%A2y%201%2C%20P.%20H%C3%B2a%20Qu%C3%BD%2C%20Q.%20Ng%C5%A9%20H%C3%A0nh%20S%C6%A1n%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLeSH4QQKK1v32ZjvIh7yJBQZg5Pply3XErhP6w5DRx4r00vdHiP6D5VlFLKkl0TQorsYksHTQ_yuilJ8d_plR0GQv0LkC7dJYfFCKC7xE9Z96CXK0KpjSImmwSoag9wwVzT7JNVNis8soqJ=w1200-h800-k-no",
+      "matchedName": "Chùa Khái Tây",
+      "matchedAddress": "Chùa Khái Tây, Đ. Khái Tây 1, Ngũ Hành Sơn, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.0
+    },
+    {
+      "osmId": "seed/culture-hai-van-quan",
+      "name": "Hải Vân Quan",
+      "sourceUrl": "https://www.google.com/maps/search/H%E1%BA%A3i%20V%C3%A2n%20Quan%20%C4%90%E1%BB%89nh%20%C4%91%C3%A8o%20H%E1%BA%A3i%20V%C3%A2n%2C%20P.%20H%C3%B2a%20Hi%E1%BB%87p%20B%E1%BA%AFc%2C%20Q.%20Li%C3%AAn%20Chi%E1%BB%83u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfT5H-4V2yrS97EFNhFXCYT4_8DjJ7EFGXcqr3UXgCm-y7R70Hz6WyYPD2pXxLHdtvhvcjI-3m7udSd9xyKsjH8qwPyZdwhTT1kNjWLcXxicuOYoZs1xOEb_-2w6c65LUP5HlmL6NM01Mw=w1200-h800-k-no",
+      "matchedName": "Hải Vân Quan",
+      "matchedAddress": "Hải Vân Quan, Chân Mây - Lăng Cô, Huế, Việt Nam",
+      "distanceFromSeedKm": 0.846
+    },
+    {
+      "osmId": "seed/culture-dinh-lang-hoa-my",
+      "name": "Đình làng Hòa Mỹ",
+      "sourceUrl": "https://www.google.com/maps/place/%C4%90%C3%ACnh+l%C3%A0ng+H%C3%B2a+M%E1%BB%B9/@16.0515219,108.1664695,17z/data=!4m6!3m5!1s0x3142191f00000001:0x9ec52b2750a56c73!8m2!3d16.051397!4d108.168697!16s%2Fg%2F1v2j9dp0?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcN8rTBU0rEMn6mh5PAEBDf9pKC876x3pd6KblXPYOB1D_ZaxYYn417o-vaKzTv4sypZk9jm13BUuqMXav9lcCOjKiCNWJFDz1kcaTpu8FUBt2MLaKB9e4twsRysGg_SOGeorEFbkIcMtr1=w1200-h800-k-no",
+      "matchedName": "Đình làng Hòa Mỹ",
+      "matchedAddress": "3529+HF4 Đình làng Hòa Mỹ, Nguyễn Huy Tưởng, Hòa Khánh, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/culture-dinh-lang-da-son",
+      "name": "Đình làng Đà Sơn",
+      "sourceUrl": "https://www.google.com/maps/place/%C4%90%C3%ACnh+l%C3%A0ng+%C4%90%C3%A0+S%C6%A1n/@16.0542608,108.1566057,17z/data=!3m1!4b1!4m6!3m5!1s0x3142197b0fda4f17:0xe63f74cb94ed1435!8m2!3d16.0542608!4d108.1566057!16s%2Fg%2F11ngq9g952?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLc-u-8_UwGmH8a8mUkPkquqo5N59uYiIJFdbebHQHZgQUkDlo7gpnBQpsv4M4nk92MyS2lUO9czkG1rIF92M-8_bWYARnwoogYrz4mB8BGj1TkBxwA3yYmjX80yKBYnvSCj7NYj=w1200-h800-k-no",
+      "matchedName": "Đình làng Đà Sơn",
+      "matchedAddress": "3534+PJ5 Đình làng Đà Sơn, Hòa Khánh, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/culture-dinh-lang-nam-o",
+      "name": "Đình làng Nam Ô",
+      "sourceUrl": "https://www.google.com/maps/search/%C4%90%C3%ACnh%20l%C3%A0ng%20Nam%20%C3%94%20Tr%E1%BA%A7n%20B%C3%ADch%20San%2C%20Nam%20%C3%94%201%2C%20P.%20H%C3%B2a%20Hi%E1%BB%87p%20Nam%2C%20Q.%20Li%C3%AAn%20Chi%E1%BB%83u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLd--YbUtj6fVVEYlyQLNjNVaW_HUZN7Fug7j6rtWNn2bPGD6PiBNnA2Kz5r8xJt5JDschXMiUcM2VTHqTI2FcMlixzp-wPQq5LKpCHusfTvIS2PSAe1Yc77e1OPGs6WmU6pIvJohRAuKNc=w1200-h800-k-no",
+      "matchedName": "Đình làng Nam Ô",
+      "matchedAddress": "Đình làng Nam Ô, 925 Nguyễn Lương Bằng, Nam Ô 1, Hải Vân, Đà Nẵng, Việt Nam",
+      "distanceFromSeedKm": 1.044
+    },
+    {
+      "osmId": "seed/culture-nghia-trung-hoa-vang",
+      "name": "Khu Di Tích Nghĩa trủng Hoà Vang",
+      "sourceUrl": "https://www.google.com/maps/place/Khu+Di+T%C3%ADch+Ngh%C4%A9a+tr%E1%BB%A7ng+Ho%C3%A0+Vang/@16.0241679,108.2143034,17z/data=!4m7!3m6!1s0x31421971736ec597:0xbac017ace8dd774!8m2!3d16.0241679!4d108.2143034!16s%2Fg%2F11n16qs61b?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfHe3Jh2GljHqgZqwqtBzu76-4vJISH7hIXdCXclMkT7IdhXkjfZxdFJQWS3I_FUtfpSKLOHeY2-GZ73d1hSlIvsRk7-1lNUyxDMDpREsTnNeYyrairVNdhkbd4TKCpAzZc68EhHkJ383P4=w1200-h800-k-no",
+      "matchedName": "Khu Di Tích Nghĩa trủng Hoà Vang",
+      "matchedAddress": "Khu Di Tích Nghĩa trủng Hoà Vang, 46 Trần Thủ Độ, Cẩm Lệ, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/culture-dinh-lang-lo-giang",
+      "name": "Đình làng Lỗ Giáng",
+      "sourceUrl": "https://www.google.com/maps/place/%C4%90%C3%ACnh+l%C3%A0ng+L%E1%BB%97+Gi%C3%A1ng/@15.9983337,108.2124295,17z/data=!4m7!3m6!1s0x31421a3f94df62c1:0x4176c3717696276d!8m2!3d15.9983337!4d108.2124295!16s%2Fg%2F11cfdvsmn?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcAN5My2TJm0hXnTskheiwaQEPA7mFwtynbNB-kU6xdH-Cpgv8iEI-kEjLtzdQLf2AFlNvCYEaIqLd7KdVKuhY7i6na8Ql8xXp_KL5z_qX1yKIpJU58Pl8xn0u5to1JwryCJK3rCg03UvVu=w1200-h800-k-no",
+      "matchedName": "Đình làng Lỗ Giáng",
+      "matchedAddress": "X6X6+8XM Đình làng Lỗ Giáng, Dương Đức Nhan, Hòa Xuân, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/culture-chua-trung-luong",
+      "name": "Chùa Trung Lương",
+      "sourceUrl": "https://www.google.com/maps/search/Ch%C3%B9a%20Trung%20L%C6%B0%C6%A1ng%20%C4%90%C6%B0%E1%BB%9Dng%20Ho%C3%A0ng%20%C4%90%C3%ACnh%20%C3%81i%2C%20P.%20H%C3%B2a%20Xu%C3%A2n%2C%20Q.%20C%E1%BA%A9m%20L%E1%BB%87%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfbq-PGd7nxrMUqOyLQpjfKggcyO8dayQ0rlR52eYCDIpnrGOlM7bPbHKyJzjITGMV3Uu2gTQdsdX3rYMylO5vXUeH37vF_91oYS4g5OWoElK5oT-FiMfVb928aqaVCtQsf1TxUMA=w1200-h800-k-no",
+      "matchedName": "Chùa Trung Lương",
+      "matchedAddress": "Chùa Trung Lương, Hoàng Đình Ái, Hòa Xuân, Đà Nẵng 550000, Việt Nam",
+      "distanceFromSeedKm": 0.0
+    },
+    {
+      "osmId": "seed/culture-chua-hoa-tho",
+      "name": "Chùa Hòa Thọ",
+      "sourceUrl": "https://www.google.com/maps/place/Ch%C3%B9a+H%C3%B2a+Th%E1%BB%8D/@16.0125853,108.1925728,17z/data=!4m7!3m6!1s0x31421a2d038b3269:0x664db0380d88b782!8m2!3d16.0125853!4d108.1925728!16s%2Fg%2F11b67rs5tz?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfa-HbZuaeGlVbWW6TcSqETZhyFtnTosaFec_uLPV_foBtKJ2DIJZsbiP3pic4wwVfWV_CwLy4RSRTB12tl-1fM0nBSZ_IR3HJcNyx_moaobJBUFsMoWqfLuTAc3v7YErHNaw0BurgvXsQ=w1200-h800-k-no",
+      "matchedName": "Chùa Hòa Thọ",
+      "matchedAddress": "257V+22P Chùa Hòa Thọ, QL1A, Cẩm Lệ, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/culture-chua-hue-quang",
+      "name": "Chùa Huệ Quang",
+      "sourceUrl": "https://www.google.com/maps/place/Ch%C3%B9a+Hu%E1%BB%87+Quang/@16.0472185,108.1781623,17z/data=!3m1!4b1!4m6!3m5!1s0x314219129b718e53:0xa2509cdf7b1d95af!8m2!3d16.0472185!4d108.1781623!16s%2Fg%2F11dxnjzrp8?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdj_vYW1MPTuyejWaM5YcTBzLBwIdlRjH_XGGbeaezS-jUNp9A4SHwyrrE-gjSHiGtNu_Hc6JCz8KfEeCOOl-tK_72_yPqtXHuy9pMO4o7rsktLsJwHQnfGssqxHSwJYGfG0ti7BYa-_X4w=w1200-h800-k-no",
+      "matchedName": "Chùa Huệ Quang",
+      "matchedAddress": "25WH+V7M Chùa Huệ Quang, An Khê, Đà Nẵng 550000, Việt Nam"
+    },
+    {
+      "osmId": "seed/culture-chua-linh-ung-ba-na",
+      "name": "Chùa Linh Ứng - Bà Nà",
+      "sourceUrl": "https://www.google.com/maps/search/Ch%C3%B9a%20Linh%20%E1%BB%A8ng%20-%20B%C3%A0%20N%C3%A0%20Th%C3%B4n%20An%20S%C6%A1n%20%28%C4%90%E1%BB%89nh%20B%C3%A0%20N%C3%A0%29%2C%20X%C3%A3%20H%C3%B2a%20Ninh%2C%20H.%20H%C3%B2a%20Vang%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLe23wqV5FKDPuUID-5BuP8Pw8B6uivfeyWEEQoLsveqJrIPc-g90rquofp6qE4cc0aV4uFNOFydIeTItKecnTx3LBxP8Yr7EUyPAz3dMCrrr6J3g1Fm2gnudaQx5j4hii9wnf6R=w1200-h800-k-no",
+      "matchedName": "Chùa Linh Ứng - Bà Nà",
+      "matchedAddress": "XXWV+VJ3 Chùa Linh Ứng - Bà Nà, Dương Cát Lợi, Thôn An, Bà Nà, Đà Nẵng, Việt Nam",
+      "distanceFromSeedKm": 0.0
+    },
+    {
+      "osmId": "seed/culture-dinh-lang-tuy-loan",
+      "name": "Đình làng Túy Loan",
+      "sourceUrl": "https://www.google.com/maps/search/%C4%90%C3%ACnh%20l%C3%A0ng%20T%C3%BAy%20Loan%20T%C3%BAy%20Loan%20T%C3%A2y%201%2C%20X%C3%A3%20H%C3%B2a%20Phong%2C%20H.%20H%C3%B2a%20Vang%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLfOt3ojcsazOwgzGC1slagru1JP5Fwc19xg16CBUEQbk-uNbiMUL_1IAXqhMEVmGnoF8UUxOspmtZnc2PNLnATlfQ5ogZIJPUQdAVAKTR5xlzr_tnb0MB3f64DZMyVYQR_6b2Ex=w1200-h800-k-no",
+      "matchedName": "Đình làng Túy Loan",
+      "matchedAddress": "Đình làng Túy Loan, Thôn Túy Loan, Hòa Vang, Đà Nẵng, Việt Nam",
+      "distanceFromSeedKm": 0.233
+    },
+    {
+      "osmId": "seed/culture-ta-lang-gian-bi",
+      "name": "Trung tâm Văn hóa du lịch cộng đồng Tà Lang - Giàn Bí",
+      "sourceUrl": "https://www.google.com/maps/place/Trung+t%C3%A2m+V%C4%83n+h%C3%B3a+du+l%E1%BB%8Bch+c%E1%BB%99ng+%C4%91%E1%BB%93ng+T%C3%A0+Lang+-+Gi%C3%A0n+B%C3%AD/@16.1204648,107.9922536,15z/data=!4m6!3m5!1s0x3141f5a582b1d9b1:0x193453939f1fbbf!8m2!3d16.1204648!4d107.9922536!16s%2Fg%2F11xp45805_",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcFI70DoqbYizbLL9M9tFoi0gheJ5oirqIR6CFJV1QTH5jqvpZp20mZXmWCbo-VbAKYaV3op4zxthBZz3BzoR7hPUPVwn95S7ftXkUQUU5_X2y63ZUnU7go-OdRNd-STRedw5mAcs4xGr7j=w1200-h800-k-no",
+      "matchedName": "Trung tâm Văn hóa du lịch cộng đồng Tà Lang - Giàn Bí",
+      "matchedAddress": "Trung tâm Văn hóa du lịch cộng đồng Tà Lang - Giàn Bí, Hải Vân, Đà Nẵng 50000, Việt Nam"
+    },
+    {
+      "osmId": "seed/culture-dinh-lang-huong-phuoc",
+      "name": "Đình làng Hưởng Phước",
+      "sourceUrl": "https://www.google.com/maps/place/%C4%90%C3%ACnh+l%C3%A0ng+H%C6%B0%E1%BB%9Fng+Ph%C6%B0%E1%BB%9Bc/@16.0787992,108.096427,15z/data=!4m6!3m5!1s0x31421f009131892b:0x63d50a45502fd89d!8m2!3d16.0787992!4d108.096427!16s%2Fg%2F11f57fw8rh",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLd-SlcnjB7Xso-PScwRKDhkWC0rJndPrIcauaoLqxMEkMqjTu6uWWuOwKK_Cjzyq26az67WNfR8yWFaOdVqvXUVcF4Jo2ntvwaS8RFJL9Nbtgva0YgER5tLI9yONhS_uJzYD9k=w1200-h800-k-no",
+      "matchedName": "Đình làng Hưởng Phước",
+      "matchedAddress": "Đình làng Hưởng Phước, đường Tân Ninh, Liên Chiểu, Đà Nẵng, Việt Nam"
+    },
+    {
+      "osmId": "seed/culture-dinh-thai-lai",
+      "name": "Đình Thái Lai",
+      "sourceUrl": "https://www.google.com/maps/search/%C4%90%C3%ACnh%20Th%C3%A1i%20Lai%20Th%C3%B4n%20Th%C3%A1i%20Lai%2C%20X%C3%A3%20H%C3%B2a%20Nh%C6%A1n%2C%20H.%20H%C3%B2a%20Vang%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLcA5Ab45DxNVTLKHc_B6-ZXIt827jH_A8Un2hmeIpk7sSFjXN9R6uHXMocyg3zXsbB8GS3zAM9ZZTSOAZovmWOiOw2oXLI_hUl75KMDovIIQRyVFIqGkBqoXf3bB_xokhBcH7f3ghD2LU2m=w1200-h800-k-no",
+      "matchedName": "Đình làng Thái Lai",
+      "matchedAddress": "Đình làng Thái Lai, Thôn Thái Lai, Bà Nà, Đà Nẵng, Việt Nam",
+      "distanceFromSeedKm": 0.062
+    },
+    {
+      "osmId": "seed/culture-bia-chien-tich-go-ha",
+      "name": "Công viên văn hoá Bia chiến tích Gò Hà",
+      "sourceUrl": "https://www.google.com/maps/place/C%C3%B4ng+vi%C3%AAn+v%C4%83n+ho%C3%A1+Bia+chi%E1%BA%BFn+t%C3%ADch+G%C3%B2+H%C3%A0/@15.9696984,108.136006,17z/data=!4m6!3m5!1s0x31421b0044eb014b:0xeab88ada9035bb94!8m2!3d15.9636268!4d108.1487043!16s%2Fg%2F11vsz0rdwk?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLdzO5pWjqYkbF14UuKwwDuZ_dmStvGzMamT-6PBH6O4fQKloZCEhtBmSIwAB9cC8xgcjZVgll6iM8cg8gDRKq7N_R_kZXUqeavnFUEkPd-cMvPJQv382-J8HEVkAWgveai50UtytnwwaPk=w1200-h800-k-no",
+      "matchedName": "Công viên văn hoá Bia chiến tích Gò Hà",
+      "matchedAddress": "X47X+8C Công viên văn hoá Bia chiến tích Gò Hà, Hòa Tiến, Đà Nẵng, Việt Nam"
+    },
+    {
+      "osmId": "seed/culture-dinh-lang-dai-la",
+      "name": "Đình Làng Đại La",
+      "sourceUrl": "https://www.google.com/maps/place/%C4%90%C3%ACnh+L%C3%A0ng+%C4%90%E1%BA%A1i+La/@16.0313459,108.117141,17z/data=!3m1!4b1!4m6!3m5!1s0x31421e9f0e5857ed:0x4f7d8114639b3e57!8m2!3d16.0313459!4d108.117141!16s%2Fg%2F11hcbrn59w",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLePUz4SnVrVuhsxCjxzjOR4fsAYeh6IsdOrOQoDDgrmYzUbTrBmCNKBFac3Uuff5zhF6RrmT3nOud19sDzQnHnYITjDTEltthK8toYuTdiTUTXks2yX68qyCD71Tc5sXMLgwTJZLc_6ieX-=w1200-h800-k-no",
+      "matchedName": "Đình Làng Đại La",
+      "matchedAddress": "24J8+GVJ Đình Làng Đại La, Bà Nà - Suối Mơ, Hòa Khánh, Đà Nẵng, Việt Nam"
+    },
+    {
+      "osmId": "seed/culture-mo-do-thuc-tinh",
+      "name": "Mộ Ông Đỗ Thúc Tịnh (Di tích Quốc gia)",
+      "sourceUrl": "https://www.google.com/maps/search/M%E1%BB%99%20%C3%94ng%20%C4%90%E1%BB%97%20Th%C3%BAc%20T%E1%BB%8Bnh%20%28Di%20t%C3%ADch%20Qu%E1%BB%91c%20gia%29%20Th%C3%B4n%20Gi%C3%A1p%20Ba%2C%20X%C3%A3%20H%C3%B2a%20Ti%E1%BA%BFn%2C%20H.%20H%C3%B2a%20Vang%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng/?hl=vi",
+      "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLeXJ20fL65rocwrp1QhKdu4lXHoJfZRiTokgiwQD8ruuSyDXxm7bTfpp33AnaB2KOZ2R44SydhCOl0780PV02y_h8eYzmRMtXKfyt-WaUwG6-nGtoGVcoxTmyJNFQN_NPC2TMNnJzCpj8iZ=w1200-h800-k-no",
+      "matchedName": "Mộ Ông Đỗ Thúc Tịnh (di tích quốc gia)",
+      "matchedAddress": "X4FG+6QR Mộ Ông Đỗ Thúc Tịnh (di tích quốc gia), Hòa Tiến, Đà Nẵng, Việt Nam",
+      "distanceFromSeedKm": 0.0
+    }
+  ]
+}
