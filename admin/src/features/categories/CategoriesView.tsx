@@ -1,6 +1,6 @@
 import { t } from '../../core/language';
-import { apiErrorMessage } from '../../core/apiErrorMessage';
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React from 'react';
+import { useCategoriesPage } from './useCategoriesPage';
 import {
   PlusIcon,
   SearchIcon,
@@ -9,126 +9,21 @@ import {
   AlertTriangleIcon,
   XIcon,
 } from '../../components/Icons';
-import {
-  Category,
-  fetchCategoriesApi,
-  toggleCategoryStatusApi,
-} from '../../core/categoryApi';
 import { CategoryGrid } from './CategoryGrid';
 import { CategoryStats } from './CategoryStats';
 import { AddCategoryModal } from './AddCategoryModal';
 import { EditCategoryModal } from './EditCategoryModal';
 import { DeleteCategoryModal } from './DeleteCategoryModal';
 
-interface ToastState {
-  message: string;
-  type: 'success' | 'error';
-}
-
 export const CategoriesView: React.FC = () => {
-  // Global & filtered categories
-  const [allCategories, setAllCategories] = useState<Category[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
-  // Filters with debounce
-  const [searchQuery, setSearchQuery] = useState('');
-  const [debouncedSearch, setDebouncedSearch] = useState('');
-  const [statusFilter, setStatusFilter] = useState('ALL');
-
-  // Debounce search query 300ms (R-26, C-4)
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setDebouncedSearch(searchQuery);
-    }, 300);
-    return () => clearTimeout(timer);
-  }, [searchQuery]);
-
-  // Modals state
-  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
-  const [editingCategory, setEditingCategory] = useState<Category | null>(null);
-  const [deletingCategory, setDeletingCategory] = useState<Category | null>(null);
-  const [togglingId, setTogglingId] = useState<number | null>(null);
-
-  // Toast
-  const [toast, setToast] = useState<ToastState | null>(null);
-
-  const showToast = (message: string, type: 'success' | 'error' = 'success') => {
-    setToast({ message, type });
-    setTimeout(() => setToast(null), 3500);
-  };
-
-  // Load categories from backend API
-  const loadCategories = useCallback(async () => {
-    setIsLoading(true);
-    setErrorMessage(null);
-    try {
-      // 1. Fetch filtered list
-      const data = await fetchCategoriesApi({
-        search: debouncedSearch,
-        status: statusFilter,
-      });
-      setCategories(data);
-
-      // 2. Fetch global categories once or when no filters active for accurate system metrics (R-17)
-      if (!debouncedSearch && statusFilter === 'ALL') {
-        setAllCategories(data);
-      } else if (allCategories.length === 0) {
-        const fullData = await fetchCategoriesApi();
-        setAllCategories(fullData);
-      }
-    } catch (err: unknown) {
-      setErrorMessage(apiErrorMessage(err, 'Không thể tải danh sách danh mục từ máy chủ'));
-    } finally {
-      setIsLoading(false);
-    }
-  }, [debouncedSearch, statusFilter, allCategories.length]);
-
-  useEffect(() => {
-    loadCategories();
-  }, [loadCategories]);
-
-  // Toggle active/inactive with pending state
-  const handleToggleStatus = async (cat: Category) => {
-    if (togglingId === cat.id) return;
-    setTogglingId(cat.id);
-    try {
-      const updated = await toggleCategoryStatusApi(cat.id, cat.status === 'ACTIVE' ? 'INACTIVE' : 'ACTIVE');
-      setCategories((prev) =>
-        prev.map((item) => (item.id === cat.id ? { ...item, status: updated.status } : item))
-      );
-      setAllCategories((prev) =>
-        prev.map((item) => (item.id === cat.id ? { ...item, status: updated.status } : item))
-      );
-      showToast(
-        `Đã chuyển trạng thái danh mục "${cat.name}" sang ${updated.status === 'ACTIVE' ? 'Hoạt động' : t('Tạm ẩn')}`,
-        'success'
-      );
-    } catch (err: unknown) {
-      showToast(apiErrorMessage(err, 'Lỗi khi thay đổi trạng thái danh mục'), 'error');
-    } finally {
-      setTogglingId(null);
-    }
-  };
-
-  // Honest system metrics calculation (R-17)
-  const metricsSource = allCategories.length > 0 ? allCategories : categories;
-  const totalCount = metricsSource.length;
-  const activeCount = useMemo(() => metricsSource.filter((c) => c.status === 'ACTIVE').length, [metricsSource]);
-  const inactiveCount = useMemo(() => metricsSource.filter((c) => c.status === 'INACTIVE').length, [metricsSource]);
-  const totalDestinations = useMemo(
-    () => metricsSource.reduce((sum, c) => sum + (c.destinationsCount || 0), 0),
-    [metricsSource]
-  );
-
-  const isFiltered = Boolean(debouncedSearch.trim() || statusFilter !== 'ALL');
-
-  const handleResetFilters = () => {
-    setSearchQuery('');
-    setDebouncedSearch('');
-    setStatusFilter('ALL');
-  };
+  const {
+    statsError, loadStats,
+    categories, isLoading, errorMessage, searchQuery, setSearchQuery,
+    statusFilter, setStatusFilter, isAddModalOpen, setIsAddModalOpen, editingCategory,
+    setEditingCategory, deletingCategory, setDeletingCategory, togglingId, toast,
+    setToast, showToast, loadCategories, handleToggleStatus, totalCount,
+    activeCount, inactiveCount, totalDestinations, isFiltered, handleResetFilters,
+  } = useCategoriesPage();
 
   return (
     <div className="admin-page admin-page-categories">
@@ -260,6 +155,9 @@ export const CategoriesView: React.FC = () => {
 
       <CategoryStats totalCount={totalCount} activeCount={activeCount}
         inactiveCount={inactiveCount} totalDestinations={totalDestinations} />
+      {statsError && <button type="button" onClick={() => void loadStats()}>
+        {t('Không tải được thống kê. Thử lại')}
+      </button>}
 
       <div className="category-filter-bar">
         <div style={{ position: 'relative', flex: '1 1 300px', maxWidth: '420px' }}>

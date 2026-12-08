@@ -5,6 +5,8 @@ version: 0.1.0+1
 environment:
   sdk: ">=3.5.0 <4.0.0"
 dependencies:
+  smarttravel_shared:
+    path: ../shared
   flutter:
     sdk: flutter
   flutter_localizations:
@@ -26,4 +28,3 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/
-    - assets/translations/en.json

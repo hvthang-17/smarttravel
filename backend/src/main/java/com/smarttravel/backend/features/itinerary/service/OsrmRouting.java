@@ -36,12 +36,19 @@ final class OsrmRouting {
     private Instant windowEnd = Instant.EPOCH;
     private Instant pausedUntil = Instant.EPOCH;
     private int requests;
+    private final GraphHopperRouting graphHopper;
+    private final boolean useGraphHopper;
 
+    @org.springframework.beans.factory.annotation.Autowired
     OsrmRouting(@Value("${app.routing.car-url:}") String car,
                 @Value("${app.routing.foot-url:}") String foot,
                 @Value("${app.routing.motorbike-url:}") String motorbike,
                 @Value("${app.routing.token:}") String token,
-                @Value("${app.routing.requests-per-minute:30}") int limit) {
+                @Value("${app.routing.requests-per-minute:30}") int limit,
+                @Value("${app.routing.provider:osrm}") String provider, GraphHopperRouting graphHopper) {
+        if (!List.of("osrm", "graphhopper").contains(provider)) throw new IllegalArgumentException("Unsupported routing provider");
+        this.graphHopper = graphHopper;
+        this.useGraphHopper = "graphhopper".equals(provider);
         profiles = Map.of("car", new Profile(car, "driving"), "taxi", new Profile(car, "driving"),
                 "walking", new Profile(foot, "walking"), "motorbike", new Profile(motorbike, "motorbike"));
         requestsPerMinute = Math.max(0, limit);
@@ -53,7 +60,20 @@ final class OsrmRouting {
         client = builder.build();
     }
 
+    OsrmRouting(String car, String foot, String motorbike, String token, int limit) {
+        this(car, foot, motorbike, token, limit, "osrm", null);
+    }
+
     Leg directions(Point from, Point to, String transport, boolean allowNetwork) {
+        return directions(from, to, transport, allowNetwork, enrichmentDeadline());
+    }
+
+    long enrichmentDeadline() {
+        return useGraphHopper ? graphHopper.enrichmentDeadline() : System.nanoTime() + Duration.ofSeconds(3).toNanos();
+    }
+
+    Leg directions(Point from, Point to, String transport, boolean allowNetwork, long deadline) {
+        if (useGraphHopper) return graphHopper.directions(from, to, transport, allowNetwork, deadline);
         var profile = profiles.get(transport);
         if (profile == null || profile.endpoint().isBlank()) return null;
         String coordinates = from.coordinate() + ";" + to.coordinate();
@@ -62,7 +82,7 @@ final class OsrmRouting {
         if (hit != null) {
             return new Leg(hit.meters(), hit.seconds(), hit.geometry(), "CACHE");
         }
-        if (!allowNetwork) return null;
+        if (!allowNetwork || deadline - System.nanoTime() <= 0) return null;
         var body = request(url);
         if (body == null) return null;
         var route = body.path("routes").path(0);
@@ -83,6 +103,7 @@ final class OsrmRouting {
     }
 
     JsonNode matrix(List<Point> points, String transport) {
+        if (useGraphHopper) return null;
         var profile = profiles.get(transport);
         if (profile == null || profile.endpoint().isBlank() || points.size() < 2 || points.size() > 25) return null;
         var coordinates = points.stream().map(Point::coordinate).collect(Collectors.joining(";"));

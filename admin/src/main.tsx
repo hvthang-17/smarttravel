@@ -10,6 +10,8 @@ import { AuthUser, canAccessAdmin, canManageUsers, canViewAuditLogs } from './ty
 import { clearStoredAuth, refreshSession } from './core/authApi';
 import { SESSION_EXPIRED, PERMISSIONS_CHANGED } from './core/session';
 import './style.css';
+import './features/users/users.css';
+import './features/destinations/destinations.css';
 import './admin-design.css';
 import './admin-pages.css';
 import { setUiLanguage, useUiLanguage } from './core/language';
@@ -32,7 +34,7 @@ const AdminApp: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
   useEffect(() => { document.documentElement.lang = language; }, [language]);
-  useEffect(() => { setUiLanguage(currentUser?.language ?? 'vi'); }, [currentUser?.id, currentUser?.language]);
+  useEffect(() => { if (currentUser?.language) setUiLanguage(currentUser.language); }, [currentUser?.id, currentUser?.language]);
 
   useEffect(() => {
     let active = true;
@@ -65,7 +67,6 @@ const AdminApp: React.FC = () => {
   const handleLogout = () => {
     sessionRequest.current++;
     clearStoredAuth();
-    setUiLanguage('vi');
     setCurrentUser(null);
   };
 

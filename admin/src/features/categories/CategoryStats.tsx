@@ -2,10 +2,10 @@ import { t } from '../../core/language';
 import { TagIcon, CheckCircleIcon, EyeOffIcon, MapPinIcon } from '../../components/Icons';
 
 interface Props {
-  totalCount: number;
-  activeCount: number;
-  inactiveCount: number;
-  totalDestinations: number;
+  totalCount: number | null;
+  activeCount: number | null;
+  inactiveCount: number | null;
+  totalDestinations: number | null;
 }
 
 export function CategoryStats({ totalCount, activeCount, inactiveCount, totalDestinations }: Props) {
@@ -17,7 +17,7 @@ export function CategoryStats({ totalCount, activeCount, inactiveCount, totalDes
         </div>
         <div>
           <div className="category-stat-value" style={{ color: '#0f172a' }}>
-            {totalCount.toLocaleString('vi-VN')}
+            {totalCount?.toLocaleString('vi-VN') ?? '—'}
           </div>
           <div className="category-stat-label">{t("Tổng số danh mục")}</div>
         </div>
@@ -29,7 +29,7 @@ export function CategoryStats({ totalCount, activeCount, inactiveCount, totalDes
         </div>
         <div>
           <div className="category-stat-value" style={{ color: '#166534' }}>
-            {activeCount.toLocaleString('vi-VN')}
+            {activeCount?.toLocaleString('vi-VN') ?? '—'}
           </div>
           <div className="category-stat-label">{t("Đang hoạt động")}</div>
         </div>
@@ -41,7 +41,7 @@ export function CategoryStats({ totalCount, activeCount, inactiveCount, totalDes
         </div>
         <div>
           <div className="category-stat-value" style={{ color: '#475569' }}>
-            {inactiveCount.toLocaleString('vi-VN')}
+            {inactiveCount?.toLocaleString('vi-VN') ?? '—'}
           </div>
           <div className="category-stat-label">{t("Tạm ẩn")}</div>
         </div>
@@ -53,7 +53,7 @@ export function CategoryStats({ totalCount, activeCount, inactiveCount, totalDes
         </div>
         <div>
           <div className="category-stat-value" style={{ color: '#7c3aed' }}>
-            {totalDestinations.toLocaleString('vi-VN')}
+            {totalDestinations?.toLocaleString('vi-VN') ?? '—'}
           </div>
           <div className="category-stat-label">{t("Tổng địa điểm liên kết")}</div>
         </div>

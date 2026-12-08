@@ -1,0 +1,39 @@
+/* Accessibility: Focus-visible indicators (R-32) */
+:focus-visible {
+  outline: 2px solid #0077b6;
+  outline-offset: 2px;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #0077b6 !important;
+  outline-offset: 2px !important;
+}
+
+/* Responsive Dashboard Layout (R-03) */
+.dashboard-grid-container {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 992px) {
+  .dashboard-grid-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Accessible tap target (min 44px on touch or accessible button styles) */
+.btn-action-touch {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 768px) {
+  .btn-action-touch {
+    min-height: 44px;
+  }
+}

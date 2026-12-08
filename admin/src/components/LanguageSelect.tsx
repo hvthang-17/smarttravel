@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { API_BASE_URL, apiFetch, getStoredToken } from '../core/session';
-import { setUiLanguage, useUiLanguage } from '../core/language';
+import { getStoredToken } from '../core/session';
+import { updateProfileLanguage } from '../core/authApi';
+import { setUiLanguage, useUiLanguage, t } from '../core/language';
 import type { Language } from '../core/language';
 import type { AuthUser } from '../types/auth';
 
@@ -15,17 +16,10 @@ export function LanguageSelect({ user }: { user: AuthUser | null | undefined }) 
     setPending(true);
     setError('');
     try {
-      const response = await apiFetch(`${API_BASE_URL}/auth/profile`, {
-        method: 'PUT', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ fullName: user.fullName, language: value }),
-      });
-      const body = await response.json();
-      if (!response.ok || body.success !== true || body.data?.travelerProfile?.language !== value) {
-        throw new Error('Language was not saved');
-      }
+      await updateProfileLanguage(user.fullName, value);
       if (getStoredToken() === token) setUiLanguage(value);
     } catch {
-      setError(language === 'en' ? 'Could not save language. Retry.' : 'Không lưu được ngôn ngữ. Hãy thử lại.');
+      setError('Không lưu được ngôn ngữ. Hãy thử lại.');
     } finally {
       setPending(false);
     }
@@ -40,6 +34,6 @@ export function LanguageSelect({ user }: { user: AuthUser | null | undefined }) 
         <option value="vi">Tiếng Việt</option><option value="en">English</option>
       </select>
     </label>
-    {error && <p role="alert">{error}</p>}
+    {error && <p role="alert">{t(error)}</p>}
   </div>;
 }

@@ -1,12 +1,11 @@
 import { AdminPageHeader } from '../../components/AdminPageHeader';
-import { t } from '../../core/language';
+import { t, uiLocale } from '../../core/language';
 import { useEffect, useState } from 'react';
 import { auditExport, auditPage } from '../../core/operationsApi';
 import type { AuditFilter, AuditRow, Slice } from '../../core/operationsApi';
 import './operations.css';
 
 const empty: AuditFilter = { actor: '', actorId: '', action: '', entity: '', from: '', to: '' };
-const displayDate = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh' });
 
 const actionLabels: Record<string, string> = {
   CREATE: 'Tạo mới', UPDATE: 'Cập nhật', ARCHIVE: 'Ẩn', STATUS: 'Đổi trạng thái',
@@ -17,6 +16,7 @@ const entityLabels: Record<string, string> = {
 };
 
 export function AuditLogsView() {
+  const displayDate = new Intl.DateTimeFormat(uiLocale(), { dateStyle: 'short', timeStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh' });
   const [draft, setDraft] = useState(empty);
   const [filter, setFilter] = useState(empty);
   const [page, setPage] = useState(0);

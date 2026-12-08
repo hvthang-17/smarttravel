@@ -58,7 +58,7 @@ class ActivityEditConcurrencyTest {
                 entered.countDown(); assertTrue(release.await(15, TimeUnit.SECONDS));
             }
             return null;
-        }).when(routing).directions(any(), any(), anyString(), anyBoolean());
+        }).when(routing).directions(any(), any(), anyString(), anyBoolean(), anyLong());
         var executor = Executors.newFixedThreadPool(2);
         try {
             var edit = executor.submit(() -> call(fixture.token(), HttpMethod.PUT, "/itineraries/" + id + "/activities",
@@ -83,7 +83,7 @@ class ActivityEditConcurrencyTest {
         doAnswer(invocation -> {
             assertFalse(TransactionSynchronizationManager.isActualTransactionActive());
             return new OsrmRouting.Leg(321, 123, "[[108.2,16.05],[108.21,16.06]]", "PROVIDER");
-        }).when(routing).directions(any(), any(), anyString(), anyBoolean());
+        }).when(routing).directions(any(), any(), anyString(), anyBoolean(), anyLong());
         try {
             var response = call(fixture.token(), HttpMethod.PUT, "/itineraries/" + id + "/activities",
                     Map.of("version", fixture.trip().path("version").asInt(), "days", List.of(), "recalculateAll", true));

@@ -1,6 +1,5 @@
 package com.smarttravel.backend.features.itinerary.service;
 
-import java.time.Duration;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -13,7 +12,7 @@ final class RecommendationRoutes {
     private final String transport;
     private final Map<Pair, OsrmRouting.Leg> legs = new HashMap<>();
     private final Set<Pair> attempted = new HashSet<>();
-    private final long deadline = System.nanoTime() + Duration.ofSeconds(3).toNanos();
+    private long deadline;
 
     RecommendationRoutes(OsrmRouting routing, String transport) {
         this.routing = routing;
@@ -26,10 +25,13 @@ final class RecommendationRoutes {
     }
 
     boolean enrich(OsrmRouting.Point from, OsrmRouting.Point to) {
-        if (from == null || to == null || !attempted.add(new Pair(from, to))) return false;
-        var real = ItineraryCalculation.resolveLeg(routing, from, to, transport, System.nanoTime() < deadline);
+        var pair = new Pair(from, to);
+        if (from == null || to == null || attempted.contains(pair)) return false;
+        if (deadline == 0) deadline = routing.enrichmentDeadline();
+        var real = ItineraryCalculation.resolveLeg(routing, from, to, transport, deadline);
         if ("HAVERSINE".equals(real.source())) return false;
-        legs.put(new Pair(from, to), real);
+        attempted.add(pair);
+        legs.put(pair, real);
         return true;
     }
 }

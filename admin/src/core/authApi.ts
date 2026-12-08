@@ -57,3 +57,14 @@ export async function refreshSession(): Promise<AuthUser | null> {
   setStoredAuth(user, data.token || token, remember);
   return user;
 }
+
+export async function updateProfileLanguage(fullName: string, language: 'vi' | 'en'): Promise<void> {
+  const response = await apiFetch(`${API_BASE_URL}/auth/profile`, {
+    method: 'PUT', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fullName, language }),
+  });
+  const body = await response.json();
+  if (!response.ok || body.success !== true || body.data?.travelerProfile?.language !== language) {
+    throw new Error('Language was not saved');
+  }
+}

@@ -2,20 +2,13 @@ import { t } from '../core/language';
 import React, { useState, useEffect } from 'react';
 import {
   WavesIcon,
-  LayoutDashboardIcon,
-  MapPinIcon,
-  TagIcon,
-  UsersIcon,
-  ClipboardListIcon,
-  SmartphoneIcon,
   LogOutIcon,
-  ExternalLinkIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
   LockIcon,
 } from './Icons';
-import { AuthUser, canManageUsers, canViewAuditLogs, ROLE_LABELS, ROLE_BADGE_STYLES } from '../types/auth';
-import { clearStoredAuth } from '../core/authApi';
+import { AuthUser } from '../types/auth';
+import { LogoutDialog } from './LogoutDialog';
+import { sidebarItems } from './sidebarItems';
+import { SidebarUserCard } from './SidebarUserCard';
 
 export type AdminTab = 'dashboard' | 'destinations' | 'categories' | 'users' | 'audit' | 'reviews' | 'trips';
 
@@ -54,55 +47,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
   }, [showLogoutModal]);
 
   const userRole = currentUser?.role || 'ROLE_ADMIN';
-  const roleStyle = ROLE_BADGE_STYLES[userRole] || ROLE_BADGE_STYLES.ROLE_USER;
 
-  const navItems = [
-    {
-      id: 'dashboard' as AdminTab,
-      label: t('Tổng quan'),
-      Icon: LayoutDashboardIcon,
-      allowed: true,
-    },
-    {
-      id: 'destinations' as AdminTab,
-      label: t('Quản lý địa điểm'),
-      Icon: MapPinIcon,
-      badge: typeof destinationCount === 'number' && destinationCount > 0 ? String(destinationCount) : undefined,
-      allowed: true,
-    },
-    {
-      id: 'categories' as AdminTab,
-      label: t('Danh mục'),
-      Icon: TagIcon,
-      allowed: true,
-    },
-    {
-      id: 'users' as AdminTab,
-      label: t('Người dùng'),
-      Icon: UsersIcon,
-      allowed: canManageUsers(userRole),
-      lockBadge: !canManageUsers(userRole) ? 'Admin only' : undefined,
-    },
-    {
-      id: 'trips' as AdminTab,
-      label: t('Lịch trình'),
-      Icon: MapPinIcon,
-      allowed: true,
-    },
-    {
-      id: 'reviews' as AdminTab,
-      label: t('Kiểm duyệt đánh giá'),
-      Icon: ClipboardListIcon,
-      allowed: true,
-    },
-    {
-      id: 'audit' as AdminTab,
-      label: t('Nhật ký thao tác'),
-      Icon: ClipboardListIcon,
-      allowed: canViewAuditLogs(userRole),
-      lockBadge: !canViewAuditLogs(userRole) ? 'Admin only' : undefined,
-    },
-  ];
+  const navItems = sidebarItems(userRole, destinationCount);
 
   return (
     <aside className="admin-sidebar" data-collapsed={isCollapsed}
@@ -296,40 +242,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         }}
       >
         {/* User Card with Role Badge (R-09, C-1) */}
-        {!isCollapsed && currentUser && (
-          <div
-            style={{
-              padding: '8px 10px',
-              backgroundColor: '#f8fafc',
-              borderRadius: '8px',
-              border: '1px solid #e2e8f0',
-              marginBottom: '2px',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '2px' }}>
-              <span style={{ fontSize: '12px', fontWeight: 600, color: '#0f172a', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                {currentUser.fullName}
-              </span>
-              <span
-                style={{
-                  fontSize: '9.5px',
-                  fontWeight: 700,
-                  backgroundColor: roleStyle.bg,
-                  color: roleStyle.text,
-                  border: `1px solid ${roleStyle.border}`,
-                  padding: '1px 5px',
-                  borderRadius: '4px',
-                  flexShrink: 0,
-                }}
-              >
-                {t(ROLE_LABELS[currentUser.role])}
-              </span>
-            </div>
-            <div style={{ fontSize: '11px', color: '#64748b', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-              {currentUser.email}
-            </div>
-          </div>
-        )}
+        {!isCollapsed && currentUser && <SidebarUserCard currentUser={currentUser} />}
 
         {/* Clean Logout Button with In-App Confirmation Modal (R-26, C-2) */}
         <button
@@ -359,85 +272,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </button>
       </div>
 
-      {/* Logout Confirmation Modal (R-26, R-32, C-2) */}
-      {showLogoutModal && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="logout-dialog-title"
-          style={{
-            position: 'fixed',
-            inset: 0,
-            backgroundColor: 'rgba(15, 23, 42, 0.45)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 1000,
-            backdropFilter: 'blur(2px)',
-          }}
-          onClick={() => setShowLogoutModal(false)}
-        >
-          <div
-            className="animate-fade-in"
-            style={{
-              backgroundColor: '#ffffff',
-              borderRadius: '12px',
-              padding: '24px',
-              maxWidth: '400px',
-              width: '90%',
-              boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)',
-              border: '1px solid #e2e8f0',
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <h3
-              id="logout-dialog-title"
-              style={{ margin: '0 0 8px 0', fontSize: '16px', fontWeight: 600, color: '#0f172a' }}
-            >{t("Xác nhận đăng xuất")} </h3>
-            <p style={{ margin: '0 0 20px 0', fontSize: '13.5px', color: '#475569', lineHeight: 1.5 }}>{t("Bạn có chắc chắn muốn kết thúc phiên làm việc quản trị SmartTravel hiện tại không?")} </p>
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
-              <button
-                type="button"
-                onClick={() => setShowLogoutModal(false)}
-                className="btn-action-touch"
-                style={{
-                  padding: '8px 16px',
-                  borderRadius: '6px',
-                  border: '1px solid #cbd5e1',
-                  backgroundColor: '#ffffff',
-                  color: '#334155',
-                  fontSize: '13px',
-                  fontWeight: 500,
-                  cursor: 'pointer',
-                }}
-              >{t("Hủy bỏ")} </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setShowLogoutModal(false);
-                  if (onLogout) {
-                    onLogout();
-                  } else {
-                    clearStoredAuth();
-                    window.location.reload();
-                  }
-                }}
-                className="btn-action-touch"
-                style={{
-                  padding: '8px 16px',
-                  borderRadius: '6px',
-                  border: 'none',
-                  backgroundColor: '#dc2626',
-                  color: '#ffffff',
-                  fontSize: '13px',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                }}
-              >{t("Đăng xuất")} </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {showLogoutModal && <LogoutDialog setShowLogoutModal={setShowLogoutModal} onLogout={onLogout} />}
     </aside>
   );
 };
