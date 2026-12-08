@@ -1,0 +1,189 @@
+/* Dual-Side Sliding Auth Layout (Sông Hàn Sương Mai - Coastal Pearl Light) */
+.auth-layout-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background-color: #f0f7ff;
+}
+
+.auth-hero-banner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 52px 48px;
+  color: #ffffff;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.auth-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background-color: rgba(2, 132, 199, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #e0f2fe;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.auth-hero-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.auth-hero-feature-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.auth-form-panel {
+  background: #f3f7f9;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 44px 36px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.auth-form-wrapper {
+  width: 100%;
+  max-width: 420px;
+  background-color: #ffffff;
+  border: 1px solid #d4e4f7;
+  border-radius: 16px;
+  padding: 36px 32px;
+  box-shadow: 0 8px 28px rgba(7, 62, 81, 0.08);
+  box-sizing: border-box;
+}
+
+/* Refined Segmented Tab Control (Nước sông Hàn) */
+.auth-tab-control {
+  display: flex;
+  background-color: #e2eefb;
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 24px;
+  border: 1px solid #cbe0f8;
+}
+
+.auth-tab-btn {
+  flex: 1;
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: none;
+  background-color: transparent;
+  color: #335c8d;
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.auth-tab-btn:hover:not(.is-active) {
+  color: #034694;
+  background-color: rgba(255, 255, 255, 0.45);
+}
+
+.auth-tab-btn.is-active {
+  background-color: #ffffff;
+  color: #0077b6;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 119, 182, 0.16);
+}
+
+@media (min-width: 992px) {
+  .auth-hero-banner {
+    flex: 0 0 50%;
+    width: 50%;
+    max-width: 50%;
+    transition: transform 0.65s cubic-bezier(0.65, 0, 0.35, 1), box-shadow 0.65s ease;
+    will-change: transform;
+    z-index: 2;
+  }
+  .auth-hero-banner.is-register {
+    transform: translateX(100%);
+    box-shadow: -16px 0 40px rgba(15, 23, 42, 0.28);
+  }
+  .auth-hero-banner:not(.is-register) {
+    transform: translateX(0);
+    box-shadow: 16px 0 40px rgba(15, 23, 42, 0.28);
+  }
+
+  .auth-form-panel {
+    flex: 0 0 50%;
+    width: 50%;
+    max-width: 50%;
+    transition: transform 0.65s cubic-bezier(0.65, 0, 0.35, 1);
+    will-change: transform;
+    z-index: 1;
+  }
+  .auth-form-panel.is-register {
+    transform: translateX(-100%);
+  }
+  .auth-form-panel:not(.is-register) {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 991px) {
+  .auth-layout-container {
+    flex-direction: column;
+    background-color: #f0f7ff;
+    min-height: 100vh;
+  }
+  .auth-hero-banner {
+    flex: none;
+    width: 100%;
+    min-height: 220px;
+    padding: 32px 20px;
+    transform: none !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15) !important;
+  }
+  .auth-form-panel {
+    flex: 1;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 24px 16px;
+    background: transparent;
+    transform: none !important;
+  }
+  .auth-form-wrapper {
+    padding: 28px 20px;
+    border-radius: 14px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .auth-hero-banner,
+  .auth-form-panel,
+  .auth-slide-in-right,
+  .auth-slide-in-left {
+    transition: none !important;
+    animation: none !important;
+  }
+}

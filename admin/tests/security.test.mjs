@@ -45,6 +45,46 @@ const user = { id: 1, email: 'admin@example.test', fullName: 'Admin', role: 'ROL
 const json = (data, status = 200) => new Response(JSON.stringify({ success: status < 400, data }),
   { status, headers: { 'Content-Type': 'application/json' } });
 
+test('category reads forward cancellation to fetch without expiring the session', async () => {
+  let sentSignal;
+  const env = await app(async (_url, options) => {
+    sentSignal = options.signal;
+    return new Promise((_resolve, reject) => {
+      options.signal.addEventListener('abort', () => reject(new Error('Caller cancelled')), { once: true });
+    });
+  });
+  const session = await env.imported('session.ts');
+  session.setStoredAuth(user, 'header.payload.signature');
+  const api = await env.imported('categoryApi.ts');
+  const controller = new AbortController();
+  const loading = api.fetchCategoriesApi({ status: 'ACTIVE' }, controller.signal);
+  assert.equal(sentSignal.aborted, false);
+  controller.abort();
+  await assert.rejects(loading);
+  assert.equal(sentSignal.aborted, true);
+  assert.equal(session.getStoredToken(), 'header.payload.signature');
+});
+
+test('profile language API sends the authenticated update and validates confirmation', async () => {
+  const env = await app(async (url, options) => {
+    assert.ok(url.endsWith('/auth/profile'));
+    assert.equal(options.method, 'PUT');
+    assert.equal(options.headers.get('Authorization'), 'Bearer header.payload.signature');
+    assert.deepEqual(JSON.parse(options.body), { fullName: 'Admin', language: 'en' });
+    return json({ travelerProfile: { language: 'en' } });
+  });
+  const session = await env.imported('session.ts');
+  session.setStoredAuth(user, 'header.payload.signature');
+  const auth = await env.imported('authApi.ts');
+  await auth.updateProfileLanguage('Admin', 'en');
+});
+
+test('profile language API rejects an unconfirmed language', async () => {
+  const env = await app(async () => json({ travelerProfile: { language: 'vi' } }));
+  const auth = await env.imported('authApi.ts');
+  await assert.rejects(auth.updateProfileLanguage('Admin', 'en'), /Language was not saved/);
+});
+
 test('hiding the last published review on page two falls back to page one', async () => {
   let hidden = false;
   const env = await app(async (url, options) => {
