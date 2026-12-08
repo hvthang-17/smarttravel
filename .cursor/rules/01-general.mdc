@@ -31,4 +31,5 @@ SmartTravel is a monorepo consisting of:
 - **Respect Dirty Worktrees**: Never revert user changes.
 - **Security**: Never commit secrets, `.env`, API keys, or tokens.
 - **File Length**: Keep repo-owned source files under 300 lines when practical; split focused concerns when it improves readability.
+- **Shared assets**: Use `shared/translations/en.json`; mobile loads it through local package `smarttravel_shared`, admin imports JSON. Keep the repository layout when building clients. Mobile storage providers live in `core/storage`; admin feature hooks coordinate UI state and `core/*Api.ts` owns HTTP.
 

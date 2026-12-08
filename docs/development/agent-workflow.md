@@ -1,5 +1,7 @@
 # Quy trình thực hiện công việc
 
+[Cổng tài liệu](../README.md) · [Trạng thái hiện tại](../planning/requirements-status.md)
+
 ## 1. Xác định yêu cầu và hiện trạng
 
 1. Đọc [AGENTS.md](../../AGENTS.md), quy tắc trong `.claude/rules/` và [mục lục tài liệu](../README.md).

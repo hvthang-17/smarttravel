@@ -7,6 +7,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 **SmartTravel** is an AI-assisted travel planning platform for Da Nang, Vietnam.
 Monorepo with three tiers:
 
+Shared translations live in `shared/translations/en.json`: mobile uses the local `smarttravel_shared` Flutter asset package and admin imports the JSON. Keep `shared/` beside both clients when building. Mobile storage providers belong in `core/storage`; admin feature hooks coordinate forms/data and `core/*Api.ts` owns HTTP.
+
 - `backend/` — Java 21 / Spring Boot 3.5.5 REST API, MySQL 8.4, Flyway, Spring Security
 - `mobile/` — Flutter (Material 3, Riverpod, GoRouter, Dio)
 - `admin/` — React 19 / TypeScript / Vite web admin dashboard
