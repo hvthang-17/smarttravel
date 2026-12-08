@@ -1,5 +1,7 @@
 # Đánh giá địa điểm và kiểm duyệt nội dung
 
+[Mục lục báo cáo](../README.md) · [Trạng thái hiện tại](../../planning/requirements-status.md)
+
 Google và SmartTravel là hai nguồn đánh giá độc lập. Người dùng quản lý bài của mình; admin ẩn/hiện và nhận báo cáo. Chỉ bài đang công khai được tính vào điểm trung bình SmartTravel.
 
 | Thông tin | Nội dung |

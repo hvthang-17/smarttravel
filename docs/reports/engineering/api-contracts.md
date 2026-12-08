@@ -1,5 +1,7 @@
 # Hợp đồng dữ liệu giữa backend, mobile và admin
 
+[Mục lục báo cáo](../README.md) · [Trạng thái hiện tại](../../planning/requirements-status.md)
+
 Báo cáo tập trung vào những lỗi gây sai dữ liệu: NULL bị hiểu thành 0, rating giả, thiếu version và ID địa điểm dự phòng. Hợp đồng này là nền dùng chung; tiến độ chức năng nằm trong các báo cáo theo chủ đề.
 
 | Thông tin | Nội dung |

@@ -1,6 +1,8 @@
 # Tổng quan mã nguồn SmartTravel
 
-Rà soát ngày 16/11/2026. Trang này mô tả phần triển khai hiện có; mức nghiệm thu và phần còn mở xem [trạng thái yêu cầu](planning/requirements-status.md). Mục lục đầy đủ ở [docs/README.md](README.md). Các báo cáo triển khai đã được gộp theo chủ đề ở [mục lục báo cáo](reports/README.md); đánh giá đầu kỳ được tách riêng trong history.
+[Cổng tài liệu](README.md) · [Trạng thái và kiểm chứng hiện tại](planning/requirements-status.md) · [Cấu trúc ba tầng](reports/engineering/source-structure-review.md)
+
+Mô tả triển khai đồng bộ ngày 08/12/2026. Trang này dùng để hiểu mã nguồn; kết quả từng đợt được lưu trong [báo cáo theo chủ đề](reports/README.md).
 
 ## Phạm vi sản phẩm
 
@@ -31,18 +33,22 @@ Chi tiết ở [kiến trúc](architecture/system-architecture.md), [schema](arc
 
 ## Database và cấu hình
 
-V1 hiện tại tạo đủ 12 bảng, gồm generation input, constraint snapshot, metadata gợi ý và index dọn nháp. Thư mục [Flyway](../backend/src/main/resources/db/migration) chỉ còn 8 script V1–V8; V2–V8 seed dữ liệu. V11/V12 đã được gộp vào V1 theo yêu cầu người dùng. [ERD](architecture/erd/smarttravel.mmd) giữ cùng 136 cột. Database đã chạy baseline cũ hoặc V11/V12 cần kế hoạch riêng; không tự repair lịch sử Flyway.
+V1 hiện tại tạo đủ 12 bảng, gồm generation input, constraint snapshot, metadata gợi ý, index dọn nháp và hai cột version catalog. Thư mục [Flyway](../backend/src/main/resources/db/migration) gồm V1–V9; V2–V8 seed dữ liệu, V9 mới thêm index và generated flag cho discovery. Theo yêu cầu dựng lại database, các migration V9–V11 cũ đã được gộp (khác V9 index discovery hiện nay): version vào V1, ba lý do tiêu biểu vào V3/V5/V6, giờ cả tuần 06:00–17:30 cho bốn điểm CULTURE vào V5. [ERD](architecture/erd/smarttravel.mmd) có 140 cột sau V9 (12 bảng ứng dụng). Baseline này dành cho database mới; database đã áp dụng chuỗi cũ cần kế hoạch riêng, không tự repair lịch sử Flyway.
 
 MySQL 8.4 là cấu hình Docker/CI dự kiến. Báo cáo backend gần nhất ghi kiểm thử trên MySQL 9.2 cô lập, không chứng minh database cũ của người dùng đã nâng cấp. Không repair hoặc sửa migration lịch sử để bỏ qua checksum khác biệt.
 
-Cấu hình đọc từ [application.yml](../backend/src/main/resources/application.yml), [.env.example](../.env.example), [docker-compose.yml](../docker-compose.yml). File `.env` không tự cấp biến cho mọi terminal Maven/Flutter/Vite; phải truyền cấu hình cho đúng tiến trình. Không chép secret vào tài liệu.
+Cấu hình đọc từ [application.yml](../backend/src/main/resources/application.yml), [.env.example](../.env.example), [docker-compose.yml](../docker-compose.yml). Backend tự đọc `.env` theo cấu hình import trong application.yml; biến môi trường có ưu tiên cao hơn. Flutter/Vite cần cấu hình riêng cho đúng tiến trình/build. Không chép secret vào tài liệu.
 
-## Bằng chứng gần nhất và giới hạn
+## Kiểm chứng và phần còn mở
 
-| Tầng | Kết quả đã ghi nhận | Nguồn và giới hạn |
-| --- | --- | --- |
-| Backend | 85 test | [Baseline đã gộp](reports/engineering/database-baseline.md); chạy lại trên DB mới MySQL 9.2 cô lập với V1–V8 |
-| Mobile | Analyze sạch, 40 test | [Mốc 13](reports/experience/localization-and-accessibility.md); chưa nghiệm thu Android native, iOS hoặc Flutter web |
-| Admin | Build và 22 test | [Thiết kế admin](reports/experience/admin-interface.md#khung-giao-diện); browser ở 1440/390 px với API fixture, build còn cảnh báo chunk JS lớn |
+Kết quả mới nhất đã ghi nhận: backend 166 test, mobile analyze sạch/110 test, admin build/59 test. Đây là các đợt riêng; mức nghiệm thu, nguồn bằng chứng và phần còn mở được quản lý tại [trạng thái yêu cầu](planning/requirements-status.md). Chưa nghiệm thu toàn bộ APK mới, E2E/native, tải đồng thời/p95, MySQL 8.4 hoặc nâng cấp/backup/restore DB đích.
 
-Còn mở: email đến hộp thư thật, endpoint route được duyệt, Google định kỳ, admin nhập metadata điểm tiêu biểu, E2E/hiệu năng/usability, MySQL 8.4 và nâng cấp/backup/restore DB cũ. CI hiện chỉ chạy thủ công và chưa chạy các bộ test admin. Mốc 13 chưa đóng nghiệm thu; Mốc 14 còn phải thực hiện theo [kế hoạch](planning/completion-plan.md).
+Phạm vi cập nhật theo người dùng: IMP-12/CAT-03 (tích hợp cập nhật Google định kỳ) bỏ qua; tiếp tục dùng thao tác nhập/cập nhật số liệu Google thủ công qua admin, tách riêng review app. Không coi đây là chức năng tự động đã triển khai.
+
+Cập nhật database ngày 03/12/2026: baseline V1 có CHECK role/status và cấu trúc JSON, unique osm_id có namespace, composite index danh sách chuyến đi và bỏ bốn index dư sau EXPLAIN ANALYZE. V4/V5 bổ sung đủ 130 ảnh thiếu, đạt 298/298 seed có ảnh; nguồn và sáu tọa độ cần rà ghi tại [báo cáo baseline](reports/engineering/database-baseline.md#kiểm-tra-ràng-buộc-index-và-ảnh-ngày-03122026).
+
+Cập nhật hiệu năng ngày 03/12/2026: TripGeneration chạy planner/routing ngoài transaction và tái kiểm tra snapshot trước ghi; giới hạn 40 ứng viên thường mỗi danh mục, giữ riêng điểm bắt buộc/yêu thích. Catalog dùng JPQL chỉ chứa bộ lọc cần thiết và ORDER BY riêng, V1 thêm index status/name/id sau EXPLAIN ANALYZE. [Báo cáo REC](reports/features/itinerary-generation.md#hiệu-năng-tạo-chuyến-và-catalog-ngày-03122026) ghi số đo tổng hợp và giới hạn substring còn lại.
+
+## Catalog và cache mobile ngày 03/12/2026
+
+Catalog thêm prefilter ngram có giới hạn ID, nhánh Unicode an toàn và bỏ count ở trang thiếu; bảng chọn mobile tải từng trang khi mở/tìm/cuộn; cache chi tiết LRU 64 mục. [Hành vi, benchmark và bằng chứng](reports/features/catalog-and-discovery.md#tối-ưu-tìm-kiếm-và-bảng-chọn-ngày-03122026). Backend 108 test đạt trên MySQL 9.2 cô lập; chưa phải benchmark production hoặc chứng nhận MySQL 8.4.

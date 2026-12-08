@@ -1,10 +1,12 @@
 # Kế hoạch hoàn thiện và đồng bộ SmartTravel
 
-Cập nhật: 16/11/2026. Thay thế kế hoạch 12/11 vốn mô tả trạng thái trước khi đồng bộ schema. Đây là backlog thực hiện, không phải xác nhận các chức năng bên dưới đã hoàn thành. Phạm vi backend, mobile, admin; mỗi gói triển khai theo thứ tự hợp đồng -> backend -> client -> kiểm thử -> cập nhật bằng chứng.
+[Cổng tài liệu](../README.md) · [Trạng thái hiện tại](../planning/requirements-status.md)
+
+Cập nhật: 08/12/2026, đồng bộ email, GraphHopper và Việt/Anh. Trạng thái hiện tại xem [requirements-status.md](requirements-status.md); tiêu chí chưa nghiệm thu vẫn giữ mở. Đây là backlog thực hiện, không phải xác nhận các chức năng bên dưới đã hoàn thành. Phạm vi backend, mobile, admin; mỗi gói triển khai theo thứ tự hợp đồng -> backend -> client -> kiểm thử -> cập nhật bằng chứng.
 
 ## 1. Phạm vi đã thống nhất
 
-- 12 bảng trong [ERD](../architecture/erd/smarttravel.mmd), V1 schema và V2–V8 seed hiện tại. Không quay lại mô hình 33 bảng.
+- 12 bảng trong [ERD](../architecture/erd/smarttravel.mmd), baseline gộp V1–V8, cộng V9__index_discovery_names.sql mới ngày 08/12/2026 cho tìm tên discovery. Theo yêu cầu dựng lại DB, version catalog đã gộp vào V1; tiêu biểu/giờ CULTURE gộp vào seed V3/V5/V6. DB cũ không nâng cấp trực tiếp, không repair checksum mù. Không quay lại mô hình 33 bảng.
 - Danh mục BEACH, FOOD, CULTURE, CHECKIN, CAFE, NIGHTLIFE. Sở thích hồ sơ là categories.code; không có interest_tags/destination_interests riêng.
 - Bỏ HOTEL, lưu trú, booking, thanh toán. Ngân sách chỉ cộng chi phí hoạt động cho cả nhóm; không cộng tiền di chuyển. Vẫn tính thời gian/khoảng cách và hiển thị tuyến đường.
 - Giá mỗi người/lần ghé; giữ unit_price_vnd snapshot, estimated_cost_vnd tổng nhóm và category_code snapshot. NULL khác 0.
@@ -19,11 +21,122 @@ Kế hoạch này giữ mã việc và tiêu chí nghiệm thu. [Trạng thái y
 
 | Nhóm | Hiện trạng được ghi nhận | Phần còn mở |
 | --- | --- | --- |
-| SYNC và Mốc 3–12 | Đã triển khai các hợp đồng và luồng chính, có báo cáo/kiểm thử từng mốc | Email thật, route endpoint được duyệt, Google định kỳ, metadata tiêu biểu ở form admin và E2E toàn chuỗi |
+| SYNC và Mốc 3–12 | Đã triển khai các hợp đồng và luồng chính, có báo cáo/kiểm thử từng mốc | Email thật, route endpoint được duyệt, xác minh catalog và E2E toàn chuỗi; IMP-12/CAT-03 bỏ qua theo người dùng |
 | Mốc 13 UX | Tài nguyên Việt/Anh, hồ sơ language, bảo vệ bản sửa và bố cục responsive; mobile 40 test, admin 22 test/build | Rà thông báo động và nghiệm thu Android native; iOS/Flutter web chưa công bố hỗ trợ |
 | BASE và Mốc 14 | Test guard, runbook và CI thủ công đã có | DB cũ/MySQL 8.4, CI push/PR + test admin, hiệu năng, usability, backup/restore và phát hành |
 
-Các số kiểm thử là kết quả đã ghi ở báo cáo, không được chạy lại trong lần rà tài liệu này. Mốc có mã đã triển khai vẫn có thể chưa đủ điều kiện nghiệm thu tích hợp hoặc phát hành.
+Kết quả kiểm tra mới ngày 01/12 và giới hạn nghiệm thu được ghi ở [trạng thái yêu cầu](requirements-status.md#kiểm-chứng-mới-nhất-đã-ghi-nhận). Mốc có mã đã triển khai vẫn có thể chưa đủ điều kiện nghiệm thu tích hợp hoặc phát hành.
+
+## 2.1. Công việc bổ sung từ review 01/12/2026
+
+Đây là kế hoạch thực hiện tiếp từ [review mã nguồn](../reports/engineering/current-feature-review.md), không làm lại Mốc 1–14. Các mã **IMP-01–30** chia nhỏ phần còn mở và ánh xạ về mã gốc. Task IMP không có nghĩa là tính năng mới hoặc lỗi đã được sửa. Trạng thái chỉ theo dõi tại [requirements-status](requirements-status.md#theo-dõi-các-gói-cải-tiến-imp).
+
+### Nguyên tắc thực hiện
+
+- Ưu tiên lỗi chặn sử dụng và mất cập nhật, sau đó khép kín chức năng, tích hợp, đo hiệu năng và nghiệm thu. P0 là sự cố chặn luồng cần chẩn đoán ngay; không suy từ triệu chứng sang nguyên nhân chưa có log.
+- Mỗi task triển khai theo thứ tự hợp đồng → backend → client → kiểm thử → tài liệu. Một task có thể chia thành nhiều thay đổi nhỏ, nhưng chỉ đóng khi đủ tiêu chí của toàn task.
+- Giữ 12 bảng và các quyết định phạm vi làm điểm xuất phát. Nếu cần version catalog, mã thông báo snapshot hoặc dữ liệu khác trong DB, lập migration kế tiếp sau khi kiểm tra chuỗi Flyway thực tế; không sửa lại V1–V8 đã áp dụng. Không thêm bảng chỉ để phục vụ kế hoạch.
+- Không tự đăng ký provider, gửi email thử tới người khác hoặc thêm dependency. Chuẩn bị adapter, fixture và cấu hình trước; nghiệm thu kênh thật dùng tài khoản/địa chỉ/provider được người dùng chỉ định.
+- Offline bền vững cho chuyến đã lưu là phần mở rộng cần chốt ở IMP-16; LLM, học hành vi, lịch tránh lặp giữa các chuyến và đổi lịch theo thời tiết chưa phải điều kiện đóng MVP.
+- Chưa gắn deadline hay ngày công vì chưa có nhân lực và tốc độ thực hiện được xác nhận. Thứ tự và điều kiện chuyển gói dưới đây là căn cứ triển khai.
+
+### Lộ trình và phụ thuộc
+
+| Gói | Task | Thứ tự / phụ thuộc | Điều kiện chuyển gói |
+| --- | --- | --- | --- |
+| A. Kết nối và an toàn catalog | IMP-01–06 | Theo kết quả IMP-01 tại trang trạng thái; tiếp IMP-03 → 04 → 05 → 06. IMP-02 cải tiến cấu hình/hướng dẫn | APK truy cập API đúng; hai admin không làm mất cập nhật; điểm tiêu biểu nhập và sử dụng được |
+| B. Giữ bản nhập và phiên | IMP-07–09 | Sau 01; 07 → 08 → 09 | Khôi phục wizard/retry đúng tài khoản, không mất key hoặc lộ dữ liệu qua đổi phiên |
+| C. Tạm hoãn / ngoài phạm vi | IMP-10 mở lại và đã xác nhận đổi mật khẩu; IMP-11 thay bằng GraphHopper; IMP-12 bỏ qua | Theo quyết định người dùng | Gmail/GraphHopper đã triển khai; còn nghiệm thu tuyến APK và lỗi email native; Google tự động ngoài phạm vi |
+| D. Ngôn ngữ và độ bền UI | IMP-13–16 | 13 → 14; 15 sau 01/03; 16 sau 09 và quyết định phạm vi offline | Việt/Anh, lỗi/rỗng/retry đúng; offline có phạm vi rõ và bằng chứng tương ứng |
+| E. Hiệu năng và chất lượng engine | IMP-17–21 | Đo 17 trước refactor 18/19; 20 và 21 dựa trên số đo; cần catalog 06 | Có số đo trước/sau, không phá ràng buộc, idempotency hay quyền |
+| F. Cấu hình và vận hành | IMP-22–26 | Chuẩn bị 22/24/25 sớm sau 01; 23 sau 02; 26 sau 25 | CI, release, DB nâng cấp và restore trên môi trường riêng đều có bằng chứng |
+| G. Nghiệm thu và tài liệu | IMP-27–30 | Ca hồi quy chạy ngay từng gói; nghiệm thu cuối 27/28 sau A–F, 29 sau 06/19 | Không còn P0/P1 thuộc phạm vi; bằng chứng và giới hạn phản ánh đúng bản phát hành |
+
+Không chờ hết gói E mới bật CI hoặc chuẩn bị DB test. Phụ thuộc trong từng task là điều kiện cứng; thứ tự gói là trình tự ưu tiên chung.
+
+### Gói A — Kết nối APK và an toàn dữ liệu catalog
+
+| Task / mã gốc / tier | Công việc cụ thể | Tiêu chí nghiệm thu và ca kiểm tra |
+| --- | --- | --- |
+| **IMP-01 · P0** — OPS-01, QA-02 · Mobile/backend | Chẩn đoán sự cố APK không tải dữ liệu dù trình duyệt điện thoại mở được API. Ghi nhận bản APK đang cài, API URL thực tế, màn lỗi, request path/status và lỗi deserialize/secure storage nếu có; thu log ADB khi thiết bị được kết nối. Đối chiếu `/destinations/discover`, `/categories` và model, không chỉ `/health`. Không log token/password/body riêng tư. | Tái hiện được hoặc có log đủ xác định tầng lỗi; sửa nguyên nhân đã chứng minh. Chính APK cài trên Android tải danh mục/địa điểm/chi tiết qua Wi-Fi, thử khởi động nguội và phiên cũ. Backend trả 200 từ máy tính không thay bằng chứng app tải được. |
+| **IMP-02 · P1** — OPS-01, UX-02 · Mobile/docs; sau 01 | Chuẩn hóa cấu hình API dev LAN/USB và release; kiểm tra URI/scheme/path `/api/v1`, không âm thầm quay về IP LAN cũ khi cấu hình sai. Tạo hướng dẫn build nhất quán, cách nhận biết API đích trong màn chẩn đoán phù hợp; không cho tùy ý gửi token tới host lạ. | Build với URL đã chọn gọi đúng đích; URL sai báo lỗi cấu hình rõ. Thử LAN đúng/sai, không mạng, 401/5xx và cài cập nhật APK. Runbook giải thích IP đổi, debug/release và cache Gradle; không hardcode IP hiện tại làm cấu hình phát hành. |
+| **IMP-03 · P1** — CAT-01, AUD-01 · Backend/admin | Tách request đổi trạng thái khỏi cập nhật toàn bộ địa điểm; chỉ ghi `status` và trường hệ thống liên quan. Giữ chính sách danh mục ẩn, quyền admin, audit cùng transaction và response envelope. Sửa nút admin dùng hợp đồng mới. | Admin A đổi tên/tọa độ; B từ danh sách cũ ẩn/hiện không làm mất thay đổi A. Payload không thể sửa lén trường ngoài hợp đồng; lỗi quyền/FK/policy rollback cả dữ liệu và audit, UI không báo thành công giả. |
+| **IMP-04 · P1** — CAT-01, SYNC-04 · Backend/admin/DB; sau 03 | Thiết kế version cho cập nhật nội dung catalog địa điểm/danh mục; chọn cơ chế optimistic locking nhất quán, không chỉ khóa hàng rồi chấp nhận form cũ. Bổ sung DTO/type/form và migration nếu cần. Quy định rõ cạnh tranh giữa sửa nội dung và đổi trạng thái. | Hai form cùng version: lần đầu lưu đúng, lần sau nhận 409 và giữ bản sửa để tải/đối chiếu lại; thiếu version không âm thầm ghi đè. Null/field vắng mặt khác nhau, ảnh/giờ/bản dịch không bị xóa ngoài ý muốn. Test cập nhật đồng thời và migration. |
+| **IMP-05 · P1** — CAT-01, REC-01/04 · Admin/backend; sau 04 | Thêm `featuredReason` vào type/draft/form tạo và sửa; nhập, xóa về NULL, giới hạn theo DTO 240 ký tự, trim và lỗi validation. Giải thích nhãn tiêu biểu là ưu tiên có điều kiện; không đồng nghĩa required. | Tạo/sửa/xóa/reload giữ đúng; không gửi field thì giữ dữ liệu cũ, gửi NULL thì xóa theo hợp đồng. Test payload/UI với rỗng, quá dài, tiếng Việt/Anh, lỗi API và 409. |
+| **IMP-06 · P1** — BASE-02, CAT-01, REC-01/04 · Dữ liệu/backend/admin; sau 05 | Rà catalog sáu category: ACTIVE, tọa độ, giờ tuần/qua đêm, giá mỗi người, thời lượng, ảnh, bản dịch và thống kê Google. Biên tập tập điểm tiêu biểu có căn cứ; áp dụng qua API hoặc script cập nhật có kiểm soát, không sửa seed đã chạy. Lập danh sách dữ liệu còn chưa xác minh. | Chuyến một ngày trên catalog biên tập thử được điểm tiêu biểu khả thi; điểm đầu bảng đóng cửa/đắt/ở excluded phải được bỏ qua đúng, required được giải thích nếu thiếu. Test một ngày, 7 ngày, ít dữ liệu và giá NULL; snapshot chuyến cũ giữ nguyên. |
+
+Điểm sửa chính: `mobile/lib/core/network/api_client.dart`, repository/model destination, `DestinationService`, `DestinationDto`, form và `DestinationList` admin. Chỉ chọn thiết kế/migration cụ thể sau khi xác nhận hợp đồng và DB tại thời điểm triển khai.
+
+### Gói B — Bản nhập wizard, chống trùng và đổi phiên
+
+| Task / mã gốc / tier | Công việc cụ thể | Tiêu chí nghiệm thu và ca kiểm tra |
+| --- | --- | --- |
+| **IMP-07 · P1** — TRIP-01/03, UX-02 · Mobile | Tách model bản nhập wizard khỏi state màn hình; lưu input, bước hiện tại, schema version và thời điểm cập nhật theo user bằng cơ chế lưu cục bộ phù hợp đã có. Khôi phục/bỏ bản nhập rõ ràng; kiểm tra lại ngày/category/favorites khi khôi phục dữ liệu cũ. Không lưu JWT cùng bản nhập. | Back/đóng app/khởi động lại còn bản nhập đúng chủ; ngày đã qua hoặc điểm bị ẩn có thông báo, không tự đổi sang category/địa điểm khác. Phân biệt bản nhập local với DRAFT server. Storage lỗi không làm mất bản đang sửa trong bộ nhớ. |
+| **IMP-08 · P1** — TRIP-03, UX-02 · Mobile/backend; sau 07 | Lưu bền vững input chuẩn hóa, generation key và trạng thái pending trước request. Retry request chưa rõ kết quả dùng lại cùng key; input thay đổi tạo request mới. Khôi phục kết quả bằng hợp đồng idempotency đang có, chỉ thêm lookup nếu cần và phải kiểm quyền. | Ngắt response sau server commit, kill app rồi mở lại/retry chỉ nhận một chuyến. Hai request đồng thời cùng key không tạo trùng; key khác input trả 409. Phục hồi request sau thời hạn dọn DRAFT phải báo không còn kết quả và yêu cầu tạo mới rõ ràng, không tự tạo bản khác. |
+| **IMP-09 · P1** — USER-01, AUTH-01/03, UX-02 · Mobile/backend; sau 07/08 | Rà namespace bản nhập/cache theo user, hủy/loại kết quả request thuộc phiên cũ. Xóa dữ liệu riêng khi logout/xóa tài khoản, bảo đảm login A/B không nhận nhầm draft/key. Quy định xử lý phiên hết hạn khi đang lưu hoặc generate. | Test A gửi request → logout → B login → response A về muộn: B không thấy dữ liệu A. App restart/token hết hạn không báo lưu giả, dữ liệu chỉ được khôi phục cho chủ hợp lệ theo chính sách đã chốt. |
+
+Điểm sửa chính: `TripWizardScreen`, itinerary provider/repository, auth/session storage và các test retry. Không tự thêm dependency lưu trữ trước khi kiểm tra khả năng tái sử dụng cơ chế hiện có.
+
+### Gói C — Email và tuyến đường thật
+
+IMP-12/CAT-03 tiếp tục ngoài phạm vi; giữ số liệu Google và chức năng nhập thủ công. IMP-10 đã mở lại với Gmail SMTP: probe gửi thành công và người dùng xác nhận đổi mật khẩu. IMP-11 đã mở lại bằng GraphHopper Cloud GH-02–07, probe trực tiếp HTTP 200; GH-08 còn nghiệm thu APK/LAN. Không cần Linux/Docker hoặc tự host OSRM.
+
+| Task / mã gốc / tier | Công việc cụ thể | Tiêu chí nghiệm thu và ca kiểm tra |
+| --- | --- | --- |
+| **IMP-10 · P1 · Đã triển khai Gmail SMTP** — AUTH-02, OPS-01 · Backend/mobile | Đã có sender SMTP/Resend, cấu hình ngoài Git, UI request/reset, kiểm thử MIME/transport/token và thu hồi phiên; backend 155 test đạt. | SMTP đã nhận thư thử và người dùng xác nhận đổi mật khẩu. Còn kiểm tra đầy đủ lỗi gửi/resend/hết hạn/phiên trên native; tiếp tục giữ response không lộ email tồn tại. |
+| **IMP-11 · P1 · Mở lại qua GraphHopper** — MAP-01/03, OPS-01 · Backend/mobile | Chốt provider và hỗ trợ thực tế từng phương tiện với cấu hình/chi phí được chấp thuận. Rà URL/key/quota, timeout/cache và dữ liệu tuyến lưu trong chuyến; test provider fixture trước khi dùng kênh thật. Không tự coi một profile lái xe là xe máy nếu provider không hỗ trợ. | Thành công/cache/429/timeout/sai geometry/offline đúng nguồn và NULL. HAVERSINE không vẽ đường giao thông giả; provider thật chạy đúng phương tiện đã công bố. Map/timeline khớp, giới hạn không có chặng về origin rõ. |
+| **IMP-12 · Bỏ qua theo người dùng** — CAT-03 · Ngoài phạm vi hiện tại | Không triển khai chốt nguồn, cập nhật Google định kỳ, đối soát điểm hoặc xử lý job lặp trong gói này. Giữ số liệu Google và thao tác cập nhật thủ công qua admin hiện có. | Không là điều kiện đóng Gói C/MVP; không nhận là đã tích hợp tự động. Google/app rating tiếp tục tách riêng, không đổi schema hoặc các quy tắc dữ liệu đã có. |
+
+GH-02–07 đã triển khai và kiểm thử tự động. Tiêu chí provider thật được nghiệm thu từng phần: probe HTTP 200 đã đạt, chuỗi tạo/sửa trên APK vẫn mở. Phần email đã có xác nhận sử dụng thực tế; xem báo cáo tài khoản cho bằng chứng và phần chưa nghiệm thu.
+
+### Gói D — Ngôn ngữ, lỗi và offline
+
+| Task / mã gốc / tier | Công việc cụ thể | Tiêu chí nghiệm thu và ca kiểm tra |
+| --- | --- | --- |
+| **IMP-13 · P1** — UX-01, REC-04, SYNC-01 · Backend/mobile/admin | Lập danh mục lý do/cảnh báo/lỗi động; thống nhất code + params, lớp render Việt/Anh và fallback cho snapshot/response cũ. Tách tên địa điểm/nội dung người dùng khỏi chuỗi phải dịch. Chỉ migrate snapshot nếu thiết kế thật sự cần. | Cùng cảnh báo required, thiếu giá/giờ, PARTIAL, route fallback, 409, reset được render đúng cả hai ngôn ngữ. Dữ liệu cũ/code chưa biết vẫn có nội dung đọc được; không hiện code kỹ thuật thay thông báo. |
+| **IMP-14 · P1** — UX-01/03, REC-04 · Mobile/admin; sau 05/13 | Rà luồng phát hành, nhãn category, định dạng ngày/số/giờ và featuredReason biên tập; chọn fallback Việt khi thiếu bản dịch và không dịch giả nội dung tự do. Kiểm tra ngôn ngữ từ profile qua login lại/thiết bị khác. | Ma trận Việt/Anh đi hết create/edit/share/review/admin; tên riêng giữ nguyên, chuỗi dài/chữ lớn không vỡ layout. Không còn cảnh báo động tiếng Việt ngoài policy fallback đã ghi. |
+| **IMP-15 · P1** — UX-02, ADM-02 · Admin/mobile; sau 01/03 | Tách loading ban đầu, refresh, empty, error, timeout, offline và stale. Sửa màn user không xóa danh sách cũ khi refresh lỗi; thêm lỗi bền vững/retry. Rà form đóng khi chưa lưu, thao tác đang chờ và xác nhận xóa. | Lỗi API không thành “không có dữ liệu”; giữ bản sửa khi request lỗi; retry không lặp thao tác ghi, không báo thành công trước server. Ca 401/403/409/5xx/timeout, tìm kiếm response về sai thứ tự và hủy modal được kiểm tra. |
+| **IMP-16 · P2** — UX-02, TRIPS-02, MAP-03 · Mobile; sau 09 và quyết định offline | Chốt offline chỉ trong phiên hay qua restart. Nếu chọn qua restart: cache chuyến SAVED theo user/schema, giới hạn số lượng/retention, lưu nguyên tử, mốc cập nhật và nút xóa; invalidation sau sửa/xóa/logout. Không đưa token chia sẻ hay khóa truy cập vào cache thừa. | Đóng/mở app rồi mất mạng đọc được chuyến đã cache với nhãn cũ; chưa cache có hướng dẫn. 401/403 không được dùng fallback để lộ dữ liệu; cache lỗi không crash. Nếu giữ offline trong phiên, ghi rõ giới hạn và không tuyên bố hỗ trợ qua restart. Đây là P2 tùy chọn, không tự nâng thành bắt buộc MVP. |
+
+### Gói E — Hiệu năng, transaction và bộ gợi ý
+
+| Task / mã gốc / tier | Công việc cụ thể | Tiêu chí nghiệm thu và ca kiểm tra |
+| --- | --- | --- |
+| **IMP-17 · P1** — QA-03, REC-04 · Backend/QA | Tạo benchmark tái lập: catalog thực và tập mở rộng, chuyến 1/3/7 ngày, đủ/thiếu giá/giờ, provider nhanh/chậm/lỗi, request cùng user và khác user. Ghi request ID, engine/provider/DB time, p50/p95, connection/lock wait và PARTIAL/fallback; log không chứa dữ liệu riêng không cần thiết. | Báo cấu hình, số mẫu, warm/cold cache và kết quả gốc. Đối chiếu NFR hiện có: p95 API thường <2s, tạo lịch <10s trong điều kiện nguồn ngoài bình thường. Chưa đo không được gọi đạt; fixture và mạng thật được tách riêng. |
+| **IMP-18 · P2** — REC-02, EDIT-02, QA-03 · Backend/DB; sau 17 | Tách đọc snapshot/tính toán ngoài transaction ghi; commit ngắn, kiểm tra lại user/status/version/catalog/constraints. Duy trì unique generation key + input fingerprint, xử lý cạnh tranh commit và cập nhật auth giữa lúc tính. Không bỏ transaction để đổi lấy tốc độ. | Provider chậm không giữ khóa DB xuyên HTTP; hai generate cùng key chỉ một chuyến, khác input 409. Hai editor không ghi đè; user bị khóa/điểm bị ẩn khi tính có xử lý rõ. Lỗi audit/constraints rollback toàn bộ. Có số đo trước/sau và test tích hợp đồng thời. |
+| **IMP-19 · P2** — REC-01/03/04, QA-03 · Backend; sau 06/17 | Dựa benchmark để giới hạn tập ứng viên và ngân sách tính toán; giữ required/favorites/featured hợp lệ khi cắt tập. Đánh giá đa dạng category, trọng số chi phí/rating và tiêu chí ổn định. Chưa thêm học hành vi/LLM. | Ít nhất 20 bộ input gốc còn đạt; mở rộng ca 7 ngày/catalog lớn, required khó xếp, tiêu biểu đóng cửa, ngân sách thấp, NULL và route lỗi. Tối ưu không làm mất required/excluded im lặng; đạt NFR hoặc ghi điểm nghẽn cần xử lý trước đóng phát hành. |
+| **IMP-20 · P2** — CAT-01, DISC-01, QA-03 · Backend/admin; sau 17 | Nếu số đo cho thấy cần: chuyển danh sách catalog admin sang phân trang/lọc/sắp xếp server, thứ tự có tie-breaker ổn định; tách thống kê tổng khỏi trang dữ liệu. Giữ public discovery và hợp đồng cũ trong thời gian chuyển client. | Không tải toàn catalog mỗi lần filter; đúng tổng/filter/category ẩn và quyền admin. Đổi bộ lọc reset page, không trùng/bỏ dòng với dữ liệu không đổi; kiểm tra response cũ về muộn, lỗi/empty và số truy vấn. |
+| **IMP-21 · P2** — UX-02, QA-03 · Admin; sau đo bundle | Phân tích bundle hiện khoảng 532 kB và đường vào trang; lazy-load theo route/chức năng phù hợp, có loading/error boundary. Không chỉ tăng ngưỡng cảnh báo để coi là tối ưu. | Báo kích thước tải ban đầu/trước sau và kiểm tra mạng chậm, chunk load lỗi/retry. Login/role/deep link/đổi ngôn ngữ không hỏng; build/test admin đạt. |
+
+IMP-18–21 là cải tiến P2 theo số đo; nếu phát hiện vi phạm NFR hoặc lỗi dữ liệu thì nâng mức ưu tiên với bằng chứng trong trang trạng thái. Không trì hoãn P1 đang mở để tối ưu hình thức.
+
+### Gói F — CI, bản phát hành và database
+
+| Task / mã gốc / tier | Công việc cụ thể | Tiêu chí nghiệm thu và ca kiểm tra |
+| --- | --- | --- |
+| **IMP-22 · P1** — BASE-03, QA-01 · CI/cả ba tầng | Bật push/PR cùng manual; pin Java/Flutter/Node phù hợp lockfile, MySQL 8.4 và DB guarded riêng. Chạy backend toàn suite, mobile analyze/test, admin build và toàn bộ test hiện có; lưu báo cáo khi fail. Tái dùng dependency cache có key đúng, không cache secret. | Một PR thử làm hỏng kiểm tra phải bị job tương ứng đánh fail, bản đúng xanh. Chạy từ checkout sạch, không cần cache máy cá nhân; không kết nối DB phát triển. Job kênh thật tách riêng có cấu hình được cấp. |
+| **IMP-23 · P1** — OPS-01, QA-02 · Android/docs; sau 02/24 | Tách debug LAN và release; cấu hình applicationId/tên app phù hợp, release signing qua secret ngoài Git, HTTPS và cleartext chỉ cho dev khi cần. Kiểm tra deep link, nâng cấp bản cũ và hướng dẫn build/cài có dấu nhận biết phiên bản. Rà tương thích plugin Kotlin trước nâng toolchain; không nâng dependency hàng loạt. | APK release ký đúng, URL đúng, cold start/login/data/share hoạt động trên Android thật. Có bản demo LAN tách rõ nếu server chưa HTTPS. Quyết định đổi applicationId phải ghi tác động: có thể cài thành app khác, không âm thầm nhận là upgrade giữ dữ liệu. |
+| **IMP-24 · P1** — OPS-01, AUTH-01 · Backend/admin | Tách profile dev/test/release; production fail-fast nếu thiếu JWT secret/DB/mail/provider bắt buộc, cấu hình CORS theo admin thật, share base URL/storage và HTTPS. Không mặc định credential production từ file dev; kiểm tra key ổn định qua restart và cách rotation có chủ đích. | Dev vẫn chạy theo hướng dẫn, production thiếu cấu hình dừng rõ không in secret. Restart không làm mọi JWT vô hiệu ngoài chính sách; khóa/reset/role vẫn thu hồi phiên. Upload/share/API và lỗi timeout hoạt động sau triển khai. |
+| **IMP-25 · P1** — BASE-01, QA-01, OPS-02 · DB/backend | Kiểm tra schema/Flyway/version DB đích ở chế độ đọc; tách fresh V1–V8 + migration mới khỏi upgrade DB cũ từng chạy baseline khác. Lập mapping/chuyển đổi giữ dữ liệu, backup và đường lui; thử trên bản sao, không sửa checksum bằng repair để giả đồng bộ. | Fresh MySQL 8.4 validate đạt; bản sao DB cũ upgrade giữ user/trip/snapshot/review/FK và Flyway đúng. Không có DB cũ để thử phải ghi rõ phần chờ, không coi fresh test là upgrade test. Chỉ thao tác DB thật sau kế hoạch review được và phạm vi được phép. |
+| **IMP-26 · P1** — OPS-02, QA-01 · DB/backend/vận hành; sau 25 | Thử backup/restore DB cùng upload, retention DRAFT/token/audit/cache theo phạm vi đã chốt; kiểm tra scheduler và dữ liệu sau restart. Viết runbook sự cố migration, hết dung lượng, quota/mail và rollback bản ứng dụng. | Restore trên môi trường riêng chạy được ứng dụng, ảnh và chuyến/share có trạng thái đúng. Dọn DRAFT không xóa SAVED; dọn token không phục hồi link đã thu hồi. Có log thử và thời gian phục hồi đo được, không tự đặt SLA chưa được thống nhất. |
+
+### Gói G — Nghiệm thu toàn chuỗi và tài liệu
+
+| Task / mã gốc / tier | Công việc cụ thể | Tiêu chí nghiệm thu và ca kiểm tra |
+| --- | --- | --- |
+| **IMP-27 · P1** — QA-01/02 · Cả ba tầng; sau task P1 liên quan | Lập ma trận FR/API/tier và chạy E2E trên Android thật + admin browser + MySQL đích: đăng ký/profile/discover/favorite → wizard/generate/edit/save/reopen → share/revoke/copy/delete → review/moderation/audit → reset/lock/delete account. Dùng tài khoản A/B, hai phiên và lỗi mạng có kiểm soát. | Có expected/actual, phiên bản APK/backend/schema, thiết bị và bằng chứng DB cho từng ca. Bao gồm lộ dữ liệu/401/403/409, thiếu giá/giờ, điểm ẩn, key retry sau commit. Test fixture/widget không thay native/UI/DB thật. Không còn lỗi P0/P1 thuộc phạm vi. |
+| **IMP-28 · P1** — UX-03, QA-02 · Android/admin; sau 14/15/23 | Kiểm tra native chữ lớn, bàn phím, focus, vùng bấm, contrast, màn nhỏ; admin keyboard/mouse/responsive và modal. Ghi lỗi, sửa rồi chạy lại ca liên quan trên thiết bị/browser thật. | Wizard/edit/review/login không che nút/làm mất input; focus hợp lý, lỗi đọc được, không tràn nội dung. Công bố Android/admin theo bằng chứng, không tự nhận iOS/web Flutter đã hỗ trợ. |
+| **IMP-29 · P1** — QA-04, REC-04 · QA/mobile/dữ liệu; sau 06 và 19 nếu thực hiện | Thử usability ít nhất 5 người với nhóm sở thích khác nhau; giao nhiệm vụ tạo/lưu chuyến 2–3 ngày, đo thời gian/thành công, hỏi lý do chọn/bỏ điểm và mức hiểu cảnh báo. Dùng kết quả để sửa trọng số/luồng có căn cứ. | Theo PRD: ≥90% hoàn thành trong ≤3 phút; báo cả số người tuyệt đối, lỗi và thời gian thực, không làm tròn để nhận đạt. Có đánh giá điểm tiêu biểu/độ phù hợp/đa dạng và hồi quy sau sửa; không dùng lời nhận xét mẫu làm bằng chứng. |
+| **IMP-30 · P1** — DOC-01 · Docs/cả ba tầng; cập nhật từng task, tổng kết sau 27–29 | Đồng bộ API/schema/ERD nếu có đổi, runbook môi trường/build/APK, báo cáo bằng chứng và trang trạng thái. Lập checklist release, vấn đề còn mở, giới hạn chi phí hoạt động/offline/provider và các mục ngoài phạm vi. | Link hợp lệ; mỗi IMP đóng có mã nguồn/test/log/UI evidence phù hợp; phân biệt “code xong”, “đã tích hợp” và “đã phát hành”. Không ghi đè kết quả lịch sử hoặc nhận test 01/12 là kết quả bản sửa mới. |
+
+### Cách nhận và đóng task
+
+1. Chọn mã IMP, đọc review/mã gốc và dependency; ghi phạm vi file/tier và ca tái hiện trước sửa. Nếu nguyên nhân khác review, cập nhật phát hiện trước khi đổi giải pháp.
+2. Chốt hợp đồng và migration cần thiết; triển khai phần đã đủ thông tin. Thiếu dịch vụ ngoài ghi rõ phần chờ và tiếp tục các phần không phụ thuộc.
+3. Chạy kiểm tra theo tier và test chức năng của task; thử UI thật khi có tương tác. Test concurrency/failure phải xác nhận trạng thái DB, không chỉ HTTP trả về.
+4. Ghi kết quả, file/bằng chứng và giới hạn ở báo cáo chủ đề; cập nhật trạng thái IMP tại `requirements-status.md`. Chỉ đóng khi toàn bộ tiêu chí đạt, không dùng build thành công để thay E2E.
+
+Các trạng thái dùng chung: **Chưa bắt đầu → Đang làm → Chờ tích hợp/Đang nghiệm thu → Hoàn tất**. P2 chưa được chọn giữ **Chưa chọn**, không cản đóng MVP trừ khi đã trở thành yêu cầu hoặc vi phạm NFR đã thống nhất.
 
 ## 3. Thứ tự và các mốc bắt buộc
 
@@ -54,7 +167,7 @@ Việc triển khai adapter route bằng fixture, local email sink, test hoặc 
 
 | Mã | Công việc / tier | Tiêu chí nghiệm thu |
 | --- | --- | --- |
-| BASE-01 | Backend/DB: xác nhận URL, phiên bản MySQL, Flyway history và dữ liệu cần giữ. Tách đường khởi tạo DB mới và nâng cấp DB cũ | Chạy baseline hiện hành V1–V8 (V11/V12 đã gộp vào V1) trên DB trống và ddl-auto=validate; nếu có DB cũ thì có phương án backup/chuyển đổi/rollback đã thử trên bản sao. Không mặc định DB người dùng đã được nâng cấp |
+| BASE-01 | Backend/DB: xác nhận URL, phiên bản MySQL, Flyway history và dữ liệu cần giữ. Tách đường khởi tạo DB mới và nâng cấp DB cũ | Chạy baseline hiện hành V1–V9 (V1–V8 đã gộp, V9 index discovery mới) trên DB trống và ddl-auto=validate; nếu có DB cũ thì có phương án backup/chuyển đổi/rollback đã thử trên bản sao. Không mặc định DB người dùng đã được nâng cấp |
 | BASE-02 | Backend: rà seed tài khoản/quyền, osm_id giả, giá theo người, giờ hoạt động, bản dịch, nguồn rating và phạm vi địa lý | Danh sách seed cần xác minh; không nhận seed/ID tự đặt là dữ liệu thực. Nếu script đã áp dụng, sửa bằng migration mới, không sửa checksum lịch sử |
 | BASE-03 | CI: bật kiểm tra push/PR sau khi baseline tái lập; chọn Node hỗ trợ test hiện có, MySQL 8.4 và khóa phiên bản công cụ | Backend test, Flutter analyze/test, admin build/test:security/test:destinations chạy trong CI. Không chỉ workflow_dispatch và không dùng DB phát triển |
 
@@ -77,9 +190,9 @@ Trạng thái SYNC-01–05: đã triển khai và kiểm thử ngày 16/11/2026.
 | AUD-01 | Backend: triển khai service ghi audit dùng chung, actor lấy từ phiên server, lọc bí mật | Thay đổi catalog/tài khoản/kiểm duyệt và audit commit hoặc rollback cùng nhau; không log password/hash/token |
 | CAT-01 | Backend/admin: hoàn thiện CRUD/ẩn hiện danh mục, địa điểm, ảnh, bản dịch, giá, giờ tuần và thời lượng | Reload giữ đúng dữ liệu; xử lý upload lỗi/giới hạn ảnh; chọn chính sách xóa mềm nhất quán và trả lỗi rõ khi còn FK; không phá snapshot/review cũ |
 | CAT-02 | Backend: giữ categories.code ổn định, xử lý danh mục ẩn và HOTEL trên mọi đường ghi/public, không chỉ form | API trực tiếp không lách phạm vi; mã JSON cũ được xử lý có thông báo, không tự đổi sang category đầu; quyền admin đọc dữ liệu ẩn vẫn đúng |
-| CAT-03 | Backend/admin: hoàn thiện quy trình cập nhật thống kê Google định kỳ độc lập với review app | Lỗi nguồn không ghi 0 thay dữ liệu cũ; không trộn điểm/số lượt; có test adapter và cấu hình thực phù hợp điều kiện sử dụng dữ liệu. Không tự bổ sung metadata đã bỏ |
+| CAT-03 | Bỏ qua cùng IMP-12 theo yêu cầu người dùng; không triển khai cập nhật Google tự động trong phạm vi hiện tại | Giữ cập nhật thủ công qua admin và tách Google/app rating; không là điều kiện nghiệm thu phát hành, không đánh dấu tích hợp tự động đã hoàn thành |
 
-Trạng thái ngày 16/11/2026: AUD-01, CAT-01 và CAT-02 đã triển khai; backend 39/39 test, admin 19/19 test/build và click-through với backend/database cô lập đạt. Xem [báo cáo CAT/AUD](../reports/features/catalog-and-discovery.md#quản-trị-catalog) cho policy code cố định, DELETE thành INACTIVE, audit cùng transaction và giới hạn. CAT-03 và AUD-02 vẫn mở.
+Trạng thái ngày 16/11/2026: AUD-01, CAT-01 và CAT-02 đã triển khai; backend 39/39 test, admin 19/19 test/build và click-through với backend/database cô lập đạt. Xem [báo cáo CAT/AUD](../reports/features/catalog-and-discovery.md#quản-trị-catalog) cho policy code cố định, DELETE thành INACTIVE, audit cùng transaction và giới hạn. CAT-03 thuộc phần mở ở thời điểm đó; nay bỏ qua cùng IMP-12 theo người dùng. Trạng thái AUD-02 hiện hành xem requirements-status.
 
 ### Mốc 4: USER/AUTH, P1
 
@@ -90,7 +203,7 @@ Trạng thái ngày 16/11/2026: AUD-01, CAT-01 và CAT-02 đã triển khai; bac
 | AUTH-02 | Backend/mobile: reset mật khẩu qua password_reset_tokens và email adapter, thay SnackBar báo gửi giả | Token hash, hết hạn, dùng một lần nguyên tử; trả thông báo không lộ email tồn tại; reset thu hồi phiên cũ; test local mail và tích hợp kênh gửi thật trước nghiệm thu |
 | AUTH-03 | Backend/mobile: xóa tài khoản/dữ liệu cá nhân theo NFR-03; bảo vệ tài khoản admin cuối cùng | Xác thực lại, xác nhận và transaction; dữ liệu theo chính sách FK, share không còn truy cập; audit không chứa thông tin nhạy cảm dư thừa |
 
-USER-01, AUTH-01 và AUTH-03 đã triển khai. AUTH-02 đã qua kiểm thử tích hợp email local. Nghiệm thu hộp thư thật chờ cấu hình người gửi và địa chỉ thử nghiệm. Xem [báo cáo USER/AUTH](../reports/features/accounts.md).
+USER-01, AUTH-01 và AUTH-03 đã triển khai. AUTH-02 đã qua kiểm thử tích hợp email local. Gmail SMTP đã nhận thư thử tới tài khoản được chỉ định và người dùng xác nhận đổi mật khẩu hoạt động ngày 08/12/2026; còn kiểm tra đầy đủ trạng thái lỗi trên thiết bị. Xem [báo cáo USER/AUTH](../reports/features/accounts.md).
 
 ### Mốc 5: FAV/DISC, P1
 

@@ -1,6 +1,8 @@
 # Kiến trúc hệ thống SmartTravel
 
-Mô tả hiện hành theo mã nguồn ngày 16/11/2026. [Tổng quan](../codebase-summary.md) trình bày chức năng; [trạng thái yêu cầu](../planning/requirements-status.md) ghi mức nghiệm thu.
+[Cổng tài liệu](../README.md) · [Trạng thái hiện tại](../planning/requirements-status.md)
+
+Mô tả kiến trúc hiện hành, đồng bộ ngày 08/12/2026. [Tổng quan](../codebase-summary.md) trình bày chức năng; [trạng thái yêu cầu](../planning/requirements-status.md) ghi mức nghiệm thu.
 
 ## Các tầng
 
@@ -16,14 +18,16 @@ flowchart LR
 
 | Tầng | Tổ chức và trách nhiệm |
 | --- | --- |
-| Backend | Java 21, Spring Boot 3.5.5. `features/<feature>/{api,domain,dto,repository,service}`; `common/` chứa envelope, xử lý lỗi, bảo mật và upload |
+| Backend | Java 21, Spring Boot 3.5.5. `features/<feature>/{api,domain,dto,repository,service}`; `mapper/` cho chuyển DTO, repository gồm JPA và JDBC đọc báo cáo; `common/` chứa envelope, xử lý lỗi, bảo mật và upload |
 | Mobile | Flutter/Material 3, Riverpod, GoRouter, Dio. Feature-first: `data/models`, `data/repositories`, `presentation/providers`, `presentation/screens`; `core/` chứa router/theme/network/localization |
 | Admin | React 19, TypeScript strict, Vite. `features/` chứa màn nghiệp vụ, `core/` chứa API/session/language, `components/` chứa shell/form dùng chung, `types/` chứa DTO |
 | Database | 12 bảng trong V1 hiện tại; `ddl-auto=validate`. Chi tiết trong [schema](database-schema.md), [ERD](erd/smarttravel.mmd) và [SQL](../../backend/src/main/resources/db/migration) |
 
 ## Hợp đồng HTTP và bảo mật
 
-API JSON dùng [ApiResponse](../../backend/src/main/java/com/smarttravel/backend/common/ApiResponse.java), gồm `success`, `message`, `data`, `errors`, `timestamp`. Ví dụ lỗi:
+Endpoint công khai `GET /api/v1/health` trả HTTP 200 với ba trường JSON cấp gốc `status: "ok"`, `service: "smarttravel-backend"` và `timestamp` theo ISO-8601 UTC. Endpoint dùng để kiểm tra tiến trình HTTP.
+
+API JSON nghiệp vụ dùng [ApiResponse](../../backend/src/main/java/com/smarttravel/backend/common/ApiResponse.java), gồm `success`, `message`, `data`, `errors`, `timestamp`. Ví dụ lỗi:
 
 ```json
 {
@@ -55,9 +59,9 @@ Chi tiết thuật toán và vòng đời nằm trong [REC](../reports/features/
 
 ## Dịch vụ ngoài và suy giảm dữ liệu
 
-- Route adapter hỗ trợ OSRM Directions/Matrix, timeout/cache/quota; URL mặc định để trống. PROVIDER/CACHE giữ hình học thật, HAVERSINE là ước tính, UNKNOWN giữ NULL. Nghiệm thu endpoint thật còn mở. [MAP](../reports/features/routing-and-maps.md)
+- Route facade hỗ trợ OSRM và GraphHopper Cloud; GraphHopper dùng profile car cho ô tô/taxi, đi bộ/xe máy/unspecified dùng ước tính. Planner thử ứng viên bằng ước tính rồi lấy tuyến sau khi chọn lịch; cache/quota theo tiến trình và routing ngoài transaction ghi. PROVIDER/CACHE giữ hình học thật, HAVERSINE là ước tính, UNKNOWN giữ NULL. Probe GraphHopper thật trả HTTP 200; nghiệm thu tuyến trên APK/thực địa còn mở. [MAP](../reports/features/routing-and-maps.md)
 - Thời tiết qua backend, kiểm timezone/locale và có FRESH/CACHED/STALE/UNAVAILABLE. Không gọi dữ liệu mô hình là quan trắc trực tiếp. [WEATHER](../reports/features/weather.md)
-- Reset dùng email adapter, token hash có hạn và dùng một lần. Test HTTP local đã ghi nhận; hộp thư thật cần nghiệm thu. [USER/AUTH](../reports/features/accounts.md)
-- Ngôn ngữ mobile/admin dùng hồ sơ và tài nguyên chung `mobile/assets/translations/en.json`; thiếu bản dịch dữ liệu thì fallback Việt. [UX](../reports/experience/localization-and-accessibility.md)
+- Reset dùng SMTP Gmail hoặc Resend, token hash có hạn và dùng một lần. Test HTTP/SMTP local đạt; Gmail SMTP nhận thư thử và người dùng xác nhận đổi mật khẩu hoạt động ngày 08/12/2026. [USER/AUTH](../reports/features/accounts.md)
+- Ngôn ngữ mobile/admin dùng hồ sơ và tài nguyên chung `shared/translations/en.json`; mobile đóng gói qua package nội bộ `smarttravel_shared`, admin import JSON. Thiếu bản dịch dữ liệu thì fallback Việt. [UX](../reports/experience/localization-and-accessibility.md)
 
 Không có booking/HOTEL, tính tiền di chuyển/lưu trú, OAuth, chatbot, undo revision hoặc bảng tag độc lập trong MVP. Giới hạn phát hành được quản lý ở [trạng thái yêu cầu](../planning/requirements-status.md), không suy ra từ số bảng hoặc số màn hình.

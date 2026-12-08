@@ -1,0 +1,13 @@
+EXPLAIN
+-> Limit: 257 row(s)  (cost=0.35 rows=1) (actual time=0.0123..0.0123 rows=0 loops=1)
+    -> Covering index lookup on destinations using idx_discovery_requires_scan (discovery_requires_scan = 1)  (cost=0.35 rows=1) (actual time=0.0107..0.0107 rows=0 loops=1)
+
+EXPLAIN
+-> Limit: 257 row(s)  (cost=0.35 rows=1) (actual time=0.0234..0.0237 rows=1 loops=1)
+    -> Filter: (match destinations.`name`,destinations.name_en against ('xq' in boolean mode))  (cost=0.35 rows=1) (actual time=0.0228..0.0231 rows=1 loops=1)
+        -> Full-text index search on destinations using ft_discovery_names (name = 'xq')  (cost=0.35 rows=1) (actual time=0.0221..0.0222 rows=1 loops=1)
+
+EXPLAIN
+-> Limit: 257 row(s)  (cost=0.35 rows=1) (actual time=0.0147..0.0179 rows=2 loops=1)
+    -> Filter: (match destinations.`name`,destinations.name_en against ('ar' in boolean mode))  (cost=0.35 rows=1) (actual time=0.0144..0.0173 rows=2 loops=1)
+        -> Full-text index search on destinations using ft_discovery_names (name = 'ar')  (cost=0.35 rows=1) (actual time=0.0139..0.0167 rows=2 loops=1)

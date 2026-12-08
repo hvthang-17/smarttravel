@@ -1,5 +1,7 @@
 # Thời tiết: nguồn dữ liệu, độ mới và dự phòng
 
+[Mục lục báo cáo](../README.md) · [Trạng thái hiện tại](../../planning/requirements-status.md)
+
 Thời tiết được lấy qua backend, có nhãn dữ liệu mới/cache/cũ/không khả dụng. Nguồn là dữ liệu mô hình dự báo, không được trình bày như quan trắc trực tiếp.
 
 | Thông tin | Nội dung |

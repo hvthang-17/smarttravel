@@ -1,5 +1,7 @@
 # Chỉnh sửa, lưu trữ và chia sẻ lịch trình
 
+[Mục lục báo cáo](../README.md) · [Trạng thái hiện tại](../../planning/requirements-status.md)
+
 Chủ chuyến chỉnh hoạt động, lưu bản nháp, đổi tên, sao chép, xóa và quản lý link chia sẻ. Server kiểm quyền/phiên bản và tính lại số liệu; lỗi lưu không được làm mất bản sửa.
 
 | Thông tin | Nội dung |

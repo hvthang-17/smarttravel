@@ -4,6 +4,14 @@ Thư mục này trả lời ba câu hỏi: chức năng đã được triển kh
 
 Nếu chỉ cần biết tiến độ mới nhất, đọc [trạng thái yêu cầu](../planning/requirements-status.md). Nếu cần tiêu chí nghiệm thu hoặc thứ tự công việc, đọc [kế hoạch hoàn thiện](../planning/completion-plan.md). Báo cáo không thay hai tài liệu đó.
 
+## Sửa lỗi và số đo gần đây
+
+| Cần tra cứu | Tài liệu |
+| --- | --- |
+| Năm phát hiện rescan 08/12 và kết quả xử lý | [Rescan hệ thống](engineering/system-rescan-2026-12-08.md) |
+| Discovery: query, EXPLAIN, số đo trước/sau và giới hạn | [Hiệu năng discovery](engineering/discovery-search-performance.md) |
+| Log SQL gốc trên 20.000 dòng giả | [Trước tối ưu](evidence/discovery-search-2026-12-08-baseline.txt), [sau tối ưu](evidence/discovery-search-2026-12-08-optimized.txt), [prefilter](evidence/discovery-search-2026-12-08-prefilters.txt) |
+
 ## Chức năng sản phẩm
 
 Đọc theo thứ tự dưới đây để đi từ tài khoản đến một chuyến đi được lưu và chia sẻ.
@@ -23,9 +31,14 @@ Nếu chỉ cần biết tiến độ mới nhất, đọc [trạng thái yêu c
 
 | Mục đích | Báo cáo |
 | --- | --- |
+| Xem cấu trúc backend, các phần đã tách và hạn chế còn lại ngày 03/12/2026 | [Review cấu trúc backend](engineering/backend-structure-review.md) |
+| Xem cấu trúc dùng chung và chuẩn hóa ba tầng ngày 08/12/2026 | [Chuẩn hóa mã nguồn](engineering/source-structure-review.md) |
+| Xem số đo discovery 20.000 dòng và giới hạn deep OFFSET | [Hiệu năng tìm địa điểm](engineering/discovery-search-performance.md) |
+| Xem chức năng đã có, hạn chế mã nguồn và ưu tiên hoàn thiện ngày 01/12/2026 | [Review chức năng hiện tại](engineering/current-feature-review.md) |
 | Kiểm tra hợp đồng giữa backend/mobile/admin | [NULL, rating, version, snapshot và API tương thích](engineering/api-contracts.md) |
-| Hiểu baseline database hiện tại và giới hạn nâng cấp | [V1–V8 và việc gộp V11/V12 vào V1](engineering/database-baseline.md) |
+| Hiểu baseline database hiện tại và giới hạn nâng cấp | [Baseline V1–V9 hiện hành và lịch sử gộp migration](engineering/database-baseline.md) |
 | Hiểu phần Việt/Anh, xử lý lỗi và accessibility | [Ngôn ngữ và khả năng tiếp cận](experience/localization-and-accessibility.md) |
+| Xem cấu trúc Flutter, bố cục và các điểm cần nghiệm thu | [Review mobile](experience/mobile-structure-review.md) |
 | Xem quyết định thiết kế và kết quả kiểm tra UI admin | [Giao diện quản trị](experience/admin-interface.md) |
 
 ## Cách đọc kết quả kiểm chứng
@@ -33,8 +46,8 @@ Nếu chỉ cần biết tiến độ mới nhất, đọc [trạng thái yêu c
 - Mỗi báo cáo mở đầu bằng kết luận và phạm vi, sau đó mới đến API/quy tắc kỹ thuật, kết quả kiểm tra và giới hạn. Mã mốc chỉ dùng để đối chiếu với kế hoạch.
 - Số test là kết quả của từng lần chạy đã ghi nhận. Ví dụ 49 test ở đợt tạo bản nháp và 78 test ở đợt thuật toán không cộng thành 127 test độc lập. Một bộ hồi quy có thể bao phủ nhiều chức năng.
 - Browser dùng API fixture chứng minh hành vi giao diện trong ca đã chạy; không chứng minh ghi DB thật. Widget test không thay nghiệm thu Android native. Một lần gọi dịch vụ ngoài thành công không chứng minh kênh triển khai luôn hoạt động.
-- Các báo cáo được biên tập lại ngày 16/11/2026 từ nội dung đã có. Lần biên tập này không chạy lại test sản phẩm và không tạo ảnh/UI evidence mới.
-- Baseline hiện tại là V1–V8. Tên V11/V12 trong bằng chứng cũ chỉ lần triển khai trước khi gộp, không phải file cần chạy thêm hiện nay.
+- Những phần ghi “biên tập lại ngày 16/11/2026” chỉ tổng hợp bằng chứng cũ. Các phần cập nhật sau đó ghi riêng ngày, lệnh kiểm tra và giới hạn; xem trạng thái hiện tại tại trang yêu cầu.
+- Chuỗi hiện tại là V1–V9: V1–V8 là baseline đã gộp, V9 mới bổ sung index discovery. V9 version catalog trong các báo cáo cũ là lịch sử khác. Tên V11/V12 trong bằng chứng cũ chỉ lần triển khai trước khi gộp, không phải file cần chạy thêm hiện nay.
 - Ảnh UI từng được dẫn trong báo cáo cũ không còn có ở đường dẫn đó trong workspace. Báo cáo giao diện đã ghi rõ tình trạng này và bỏ các liên kết hỏng.
 
 ## Lịch sử tham khảo

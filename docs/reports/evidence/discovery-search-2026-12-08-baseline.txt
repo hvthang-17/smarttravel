@@ -1,0 +1,79 @@
+SCENARIO rare_vi
+-> Limit: 25 row(s)  (cost=2412 rows=25) (actual time=40.6..40.6 rows=1 loops=1)
+    -> Nested loop inner join  (cost=2412 rows=25) (actual time=40.6..40.6 rows=1 loops=1)
+        -> Filter: ((d.`status` = 'ACTIVE') and ((locate('hải đăng zxq',lower(d.`name`)) > 0) or (locate('hải đăng zxq',lower(d.name_en)) > 0)))  (cost=1.26 rows=25) (actual time=40.5..40.5 rows=1 loops=1)
+            -> Index scan on d using PRIMARY  (cost=1.26 rows=50) (actual time=0.0258..22.6 rows=20000 loops=1)
+        -> Filter: ((c.`status` = 'ACTIVE') and (c.`code` in ('BEACH','FOOD','CULTURE','CHECKIN','CAFE','NIGHTLIFE')))  (cost=0.25 rows=1) (actual time=0.0363..0.0365 rows=1 loops=1)
+            -> Single-row index lookup on c using PRIMARY (id = d.category_id)  (cost=0.25 rows=1) (actual time=0.0339..0.034 rows=1 loops=1)
+
+MEASURE rare_vi median_ms=40.454101 handler_reads=20002 result_count=1 ids=[19999]
+SCENARIO rare_en
+-> Limit: 25 row(s)  (cost=2412 rows=25) (actual time=39.9..39.9 rows=1 loops=1)
+    -> Nested loop inner join  (cost=2412 rows=25) (actual time=39.9..39.9 rows=1 loops=1)
+        -> Filter: ((d.`status` = 'ACTIVE') and ((locate('orbitalquasar',lower(d.`name`)) > 0) or (locate('orbitalquasar',lower(d.name_en)) > 0)))  (cost=1.26 rows=25) (actual time=39.9..39.9 rows=1 loops=1)
+            -> Index scan on d using PRIMARY  (cost=1.26 rows=50) (actual time=0.0281..22.2 rows=20000 loops=1)
+        -> Filter: ((c.`status` = 'ACTIVE') and (c.`code` in ('BEACH','FOOD','CULTURE','CHECKIN','CAFE','NIGHTLIFE')))  (cost=0.25 rows=1) (actual time=0.0237..0.0239 rows=1 loops=1)
+            -> Single-row index lookup on c using PRIMARY (id = d.category_id)  (cost=0.25 rows=1) (actual time=0.0214..0.0215 rows=1 loops=1)
+
+MEASURE rare_en median_ms=35.775399 handler_reads=20002 result_count=1 ids=[19998]
+SCENARIO common_vi
+-> Limit: 25 row(s)  (cost=2412 rows=25) (actual time=0.0539..0.224 rows=25 loops=1)
+    -> Nested loop inner join  (cost=2412 rows=25) (actual time=0.0534..0.223 rows=25 loops=1)
+        -> Filter: ((d.`status` = 'ACTIVE') and ((locate('biển',lower(d.`name`)) > 0) or (locate('biển',lower(d.name_en)) > 0)))  (cost=1.26 rows=25) (actual time=0.0445..0.176 rows=25 loops=1)
+            -> Index scan on d using PRIMARY  (cost=1.26 rows=50) (actual time=0.0311..0.119 rows=78 loops=1)
+        -> Filter: ((c.`status` = 'ACTIVE') and (c.`code` in ('BEACH','FOOD','CULTURE','CHECKIN','CAFE','NIGHTLIFE')))  (cost=0.25 rows=1) (actual time=0.0017..0.00178 rows=1 loops=25)
+            -> Single-row index lookup on c using PRIMARY (id = d.category_id)  (cost=0.25 rows=1) (actual time=0.00134..0.00136 rows=1 loops=25)
+
+MEASURE common_vi median_ms=1.2638 handler_reads=102 result_count=25 ids=[3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48, 54, 57, 60, 63, 66, 69, 72, 75, 78]
+SCENARIO common_en
+-> Limit: 25 row(s)  (cost=2412 rows=25) (actual time=0.0511..0.23 rows=25 loops=1)
+    -> Nested loop inner join  (cost=2412 rows=25) (actual time=0.0506..0.229 rows=25 loops=1)
+        -> Filter: ((d.`status` = 'ACTIVE') and ((locate('beach',lower(d.`name`)) > 0) or (locate('beach',lower(d.name_en)) > 0)))  (cost=1.26 rows=25) (actual time=0.0423..0.183 rows=25 loops=1)
+            -> Index scan on d using PRIMARY  (cost=1.26 rows=50) (actual time=0.0246..0.113 rows=78 loops=1)
+        -> Filter: ((c.`status` = 'ACTIVE') and (c.`code` in ('BEACH','FOOD','CULTURE','CHECKIN','CAFE','NIGHTLIFE')))  (cost=0.25 rows=1) (actual time=0.00161..0.00167 rows=1 loops=25)
+            -> Single-row index lookup on c using PRIMARY (id = d.category_id)  (cost=0.25 rows=1) (actual time=0.00126..0.00127 rows=1 loops=25)
+
+MEASURE common_en median_ms=0.979299 handler_reads=102 result_count=25 ids=[3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48, 54, 57, 60, 63, 66, 69, 72, 75, 78]
+SCENARIO category_price
+-> Limit: 25 row(s)  (cost=795 rows=25) (actual time=0.032..0.139 rows=25 loops=1)
+    -> Filter: (((locate('beach',lower(d.`name`)) > 0) or (locate('beach',lower(d.name_en)) > 0)) and (coalesce(d.price_max_vnd,d.price_min_vnd) >= 30000) and (coalesce(d.price_min_vnd,d.price_max_vnd) <= 70000))  (cost=795 rows=3137) (actual time=0.0314..0.138 rows=25 loops=1)
+        -> Index lookup on d using idx_destinations_category_id_status (category_id = '4', status = 'ACTIVE')  (cost=795 rows=3137) (actual time=0.0262..0.107 rows=32 loops=1)
+
+MEASURE category_price median_ms=0.9608 handler_reads=33 result_count=25 ids=[3, 15, 21, 27, 33, 45, 57, 63, 75, 81, 87, 93, 105, 111, 117, 123, 135, 141, 147, 165, 171, 177, 183, 195, 201]
+SCENARIO page_20
+-> Limit/Offset: 25/480 row(s)  (cost=2486 rows=25) (actual time=3.9..4.08 rows=25 loops=1)
+    -> Nested loop inner join  (cost=2486 rows=505) (actual time=0.0492..4.06 rows=505 loops=1)
+        -> Filter: ((d.`status` = 'ACTIVE') and ((locate('beach',lower(d.`name`)) > 0) or (locate('beach',lower(d.name_en)) > 0)))  (cost=27.9 rows=505) (actual time=0.0396..3.26 rows=505 loops=1)
+            -> Index scan on d using PRIMARY  (cost=27.9 rows=1010) (actual time=0.0241..1.92 rows=1608 loops=1)
+        -> Filter: ((c.`status` = 'ACTIVE') and (c.`code` in ('BEACH','FOOD','CULTURE','CHECKIN','CAFE','NIGHTLIFE')))  (cost=0.25 rows=1) (actual time=0.00141..0.00147 rows=1 loops=505)
+            -> Single-row index lookup on c using PRIMARY (id = d.category_id)  (cost=0.25 rows=1) (actual time=0.00104..0.00105 rows=1 loops=505)
+
+MEASURE page_20 median_ms=4.5248 handler_reads=2082 result_count=25 ids=[1533, 1536, 1539, 1542, 1545, 1548, 1551, 1554, 1557, 1560, 1563, 1566, 1569, 1572, 1575, 1578, 1584, 1587, 1590, 1593, 1596, 1599, 1602, 1605, 1608]
+SCENARIO page_160
+-> Limit/Offset: 25/3840 row(s)  (cost=4816 rows=25) (actual time=77.6..77.7 rows=25 loops=1)
+    -> Nested loop inner join  (cost=4816 rows=9632) (actual time=69.1..77.6 rows=3865 loops=1)
+        -> Sort: d.id  (cost=1445 rows=9632) (actual time=69..71.7 rows=3865 loops=1)
+            -> Filter: ((locate('beach',lower(d.`name`)) > 0) or (locate('beach',lower(d.name_en)) > 0))  (cost=1445 rows=9632) (actual time=0.0345..61.1 rows=6273 loops=1)
+                -> Index lookup on d using idx_destinations_status_name (status = 'ACTIVE')  (cost=1445 rows=9632) (actual time=0.029..45.9 rows=18824 loops=1)
+        -> Filter: ((c.`status` = 'ACTIVE') and (c.`code` in ('BEACH','FOOD','CULTURE','CHECKIN','CAFE','NIGHTLIFE')))  (cost=0.25 rows=1) (actual time=0.00134..0.0014 rows=1 loops=3865)
+            -> Single-row index lookup on c using PRIMARY (id = d.category_id)  (cost=0.25 rows=1) (actual time=983e-6..0.001 rows=1 loops=3865)
+
+MEASURE page_160 median_ms=68.849099 handler_reads=22449 result_count=25 ids=[12243, 12246, 12249, 12252, 12255, 12258, 12261, 12264, 12267, 12270, 12273, 12276, 12279, 12282, 12285, 12288, 12294, 12297, 12300, 12303, 12306, 12309, 12312, 12315, 12318]
+SCENARIO missing
+-> Limit: 25 row(s)  (cost=2412 rows=25) (actual time=33.3..33.3 rows=0 loops=1)
+    -> Nested loop inner join  (cost=2412 rows=25) (actual time=33.3..33.3 rows=0 loops=1)
+        -> Filter: ((d.`status` = 'ACTIVE') and ((locate('zznomatchq',lower(d.`name`)) > 0) or (locate('zznomatchq',lower(d.name_en)) > 0)))  (cost=1.26 rows=25) (actual time=33.3..33.3 rows=0 loops=1)
+            -> Index scan on d using PRIMARY  (cost=1.26 rows=50) (actual time=0.0168..19.1 rows=20000 loops=1)
+        -> Filter: ((c.`status` = 'ACTIVE') and (c.`code` in ('BEACH','FOOD','CULTURE','CHECKIN','CAFE','NIGHTLIFE')))  (cost=0.25 rows=1) (never executed)
+            -> Single-row index lookup on c using PRIMARY (id = d.category_id)  (cost=0.25 rows=1) (never executed)
+
+MEASURE missing median_ms=36.757 handler_reads=20001 result_count=0 ids=[]
+SCENARIO one_char
+-> Limit: 25 row(s)  (cost=2412 rows=25) (actual time=0.0307..0.12 rows=25 loops=1)
+    -> Nested loop inner join  (cost=2412 rows=25) (actual time=0.0302..0.118 rows=25 loops=1)
+        -> Filter: ((d.`status` = 'ACTIVE') and ((locate('a',lower(d.`name`)) > 0) or (locate('a',lower(d.name_en)) > 0)))  (cost=1.26 rows=25) (actual time=0.0224..0.0677 rows=25 loops=1)
+            -> Index scan on d using PRIMARY  (cost=1.26 rows=50) (actual time=0.018..0.0519 rows=26 loops=1)
+        -> Filter: ((c.`status` = 'ACTIVE') and (c.`code` in ('BEACH','FOOD','CULTURE','CHECKIN','CAFE','NIGHTLIFE')))  (cost=0.25 rows=1) (actual time=0.00177..0.00182 rows=1 loops=25)
+            -> Single-row index lookup on c using PRIMARY (id = d.category_id)  (cost=0.25 rows=1) (actual time=0.00137..0.00138 rows=1 loops=25)
+
+MEASURE one_char median_ms=0.7392 handler_reads=51 result_count=25 ids=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26]
