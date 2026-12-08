@@ -3,18 +3,20 @@ import 'package:flutter/material.dart';
 class AppTheme {
   // Brand Primary & Accent
   static const Color primaryBlue = Color(0xFF0077B6);
+  static const Color seaDeep = Color(0xFF075985);
   static const Color primaryHover = Color(0xFF0096C7);
   static const Color primarySurface = Color(0xFFEDF6F9);
+  static const Color lagoonSurface = Color(0xFFDCEFEA);
   static const Color secondaryCoral = Color(0xFFAD5300);
   static const Color secondaryHover = Color(0xFFE76F51);
   static const Color secondarySurface = Color(0xFFFFF3E0);
 
   // Neutral Palette
-  static const Color bgCanvas = Color(0xFFF8F9FA);
+  static const Color bgCanvas = Color(0xFFEAF4F3);
   static const Color surfaceCard = Color(0xFFFFFFFF);
-  static const Color surfaceSubtle = Color(0xFFF1F5F9);
-  static const Color borderSubtle = Color(0xFFE2E8F0);
-  static const Color borderStrong = Color(0xFFCBD5E1);
+  static const Color surfaceSubtle = Color(0xFFE1EEEC);
+  static const Color borderSubtle = Color(0xFFCCDCD9);
+  static const Color borderStrong = Color(0xFF829D9B);
 
   // Text Colors
   static const Color textPrimary = Color(0xFF0F172A);
@@ -33,9 +35,17 @@ class AppTheme {
       colorScheme: const ColorScheme.light(
         primary: primaryBlue,
         onPrimary: Colors.white,
+        primaryContainer: lagoonSurface,
+        onPrimaryContainer: seaDeep,
         secondary: secondaryCoral,
         onSecondary: Colors.white,
-        surface: bgCanvas,
+        secondaryContainer: secondarySurface,
+        onSecondaryContainer: secondaryCoral,
+        surface: surfaceCard,
+        surfaceContainerLow: bgCanvas,
+        surfaceContainer: surfaceSubtle,
+        outline: borderStrong,
+        outlineVariant: borderSubtle,
         onSurface: textPrimary,
         error: statusError,
       ),
@@ -46,10 +56,17 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         iconTheme: IconThemeData(color: textPrimary),
         titleTextStyle: TextStyle(
-          color: textPrimary,
+          color: seaDeep,
           fontSize: 18,
           fontWeight: FontWeight.bold,
         ),
+      ),
+      chipTheme: const ChipThemeData(
+        backgroundColor: surfaceCard,
+        selectedColor: lagoonSurface,
+        secondarySelectedColor: lagoonSurface,
+        checkmarkColor: seaDeep,
+        side: BorderSide(color: borderStrong),
       ),
       cardTheme: CardThemeData(
         elevation: 0,

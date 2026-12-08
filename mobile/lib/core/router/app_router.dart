@@ -1,4 +1,4 @@
-import 'package:smarttravel_mobile/core/localization/app_language.dart';
+import 'travel_navigation_bar.dart';
 import 'package:smarttravel_mobile/features/destination/presentation/screens/favorites_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -133,48 +133,9 @@ class _RootNavigationScreenState extends ConsumerState<RootNavigationScreen> {
         index: _currentIndex,
         children: _screens,
       ),
-      bottomNavigationBar: Container(
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          border: Border(
-            top: BorderSide(color: Color(0xFFE2E8F0), width: 1),
-          ),
-        ),
-        child: NavigationBar(
-          selectedIndex: _currentIndex,
-          onDestinationSelected: (index) {
-            setState(() => _currentIndex = index);
-          },
-          backgroundColor: Colors.white,
-          indicatorColor: const Color(0xFFE0F2FE),
-          elevation: 0,
-          destinations: [
-            NavigationDestination(
-              icon: const Icon(Icons.explore_outlined, color: Color(0xFF64748B)),
-              selectedIcon: const Icon(Icons.explore, color: Color(0xFF0077B6)),
-              label: AppLanguage.text(context, 'Khám phá'),
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.add_location_alt_outlined,
-                  color: Color(0xFF64748B)),
-              selectedIcon:
-                  const Icon(Icons.add_location_alt, color: Color(0xFF0077B6)),
-              label: AppLanguage.text(context, 'Tạo chuyến đi'),
-            ),
-            NavigationDestination(
-              icon:
-                  const Icon(Icons.calendar_month_outlined, color: Color(0xFF64748B)),
-              selectedIcon:
-                  const Icon(Icons.calendar_month, color: Color(0xFF0077B6)),
-              label: AppLanguage.text(context, 'Lịch trình'),
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.person_outline, color: Color(0xFF64748B)),
-              selectedIcon: const Icon(Icons.person, color: Color(0xFF0077B6)),
-              label: AppLanguage.text(context, 'Hồ sơ'),
-            ),
-          ],
-        ),
+      bottomNavigationBar: TravelNavigationBar(
+        index: _currentIndex,
+        onSelected: (index) => setState(() => _currentIndex = index),
       ),
     );
   }
