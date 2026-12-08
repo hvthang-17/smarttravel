@@ -9,9 +9,10 @@ import 'package:smarttravel_mobile/features/auth/presentation/providers/auth_pro
 import 'package:smarttravel_mobile/features/destination/presentation/providers/destination_provider.dart';
 import 'package:smarttravel_mobile/features/destination/presentation/widgets/destination_card_skeleton.dart';
 import 'package:smarttravel_mobile/features/home/presentation/widgets/destination_card.dart';
+import 'package:smarttravel_mobile/features/home/presentation/widgets/home_destination_grid.dart';
 import 'package:smarttravel_mobile/features/home/presentation/widgets/home_cta_banner.dart';
 import 'package:smarttravel_mobile/features/home/presentation/widgets/home_top_bar.dart';
-import 'package:smarttravel_mobile/features/weather/presentation/widgets/weather_pill.dart';
+import 'package:smarttravel_mobile/features/home/presentation/widgets/home_greeting.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -47,7 +48,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final catalog = ref.watch(destinationCatalogProvider);
     final userState = ref.watch(authNotifierProvider);
     final userName = userState.fullName?.isNotEmpty == true ? userState.fullName! : 'Bạn';
-    final language = userState.travelerProfile?.language ?? 'vi';
+    final language = AppLanguage.code(context);
 
     return Scaffold(
       backgroundColor: AppTheme.bgCanvas,
@@ -60,29 +61,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 child: HomeTopBar(userName: userName, isAuthenticated: userState.isAuthenticated),
               ),
 
-              // Greeting & Weather Pill (with real vector icons, no waving hand emoji)
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const AppText('Xin chào!', style: TextStyle(fontSize: 14, color: AppTheme.textSecondary, fontWeight: FontWeight.w500)),
-                          const SizedBox(height: 2),
-                          Text(userName, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppTheme.textPrimary)),
-                        ],
-                      ),
-                      const WeatherPill(),
-                    ],
-                  ),
-                ),
-              ),
+              SliverToBoxAdapter(child: HomeGreeting(userName: userName)),
 
-              // Search & Filter Bar
               SliverToBoxAdapter(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
@@ -133,7 +113,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ),
               ),
 
-              // Category Pills with real Material vector icons
               SliverToBoxAdapter(
                 child: catalog.when(
                   loading: () => const SizedBox(height: 44),
@@ -158,7 +137,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ),
               ),
 
-              // Section Header
               SliverToBoxAdapter(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(20, 24, 20, 14),
@@ -181,22 +159,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ),
               ),
 
-              // Destination 2-Column Grid
               destinationAsync.when(
-                loading: () => SliverPadding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  sliver: SliverGrid(
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      crossAxisSpacing: 14,
-                      mainAxisSpacing: 16,
-                      childAspectRatio: 0.68,
-                    ),
-                    delegate: SliverChildBuilderDelegate(
-                      (context, index) => const DestinationCardSkeleton(),
-                      childCount: 4,
-                    ),
-                  ),
+                loading: () => HomeDestinationGrid(
+                  count: 4,
+                  itemBuilder: (context, index) => const DestinationCardSkeleton(),
                 ),
                 error: (_, __) => SliverToBoxAdapter(
                   child: Center(child: TextButton(onPressed: () => ref.invalidate(discoveryProvider(query)),
@@ -213,25 +179,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     );
                   }
 
-                  return SliverPadding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    sliver: SliverGrid(
-                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        crossAxisSpacing: 14,
-                        mainAxisSpacing: 16,
-                        childAspectRatio: 0.68,
-                      ),
-                      delegate: SliverChildBuilderDelegate(
-                        (context, index) {
-                          final dest = filtered[index];
-                          return DestinationCard(
-                            destination: dest,
-                            language: language,
-                          );
-                        },
-                        childCount: filtered.length,
-                      ),
+                  return HomeDestinationGrid(
+                    count: filtered.length,
+                    itemBuilder: (context, index) => DestinationCard(
+                      destination: filtered[index],
+                      language: language,
                     ),
                   );
                 },

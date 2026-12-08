@@ -9,6 +9,7 @@ import 'package:smarttravel_mobile/features/auth/presentation/providers/auth_pro
 import 'package:smarttravel_mobile/features/itinerary/data/models/itinerary_model.dart';
 import 'package:smarttravel_mobile/features/itinerary/data/models/trip_management_models.dart';
 import 'package:smarttravel_mobile/features/itinerary/data/repositories/itinerary_repository.dart';
+import 'package:smarttravel_mobile/features/itinerary/presentation/providers/itinerary_repository_provider.dart';
 import 'package:smarttravel_mobile/features/itinerary/presentation/widgets/itinerary/share_itinerary_dialog.dart';
 import 'session_expiry_test.dart' show SessionAdapter;
 
@@ -124,6 +125,8 @@ void main() {
       child: MaterialApp.router(routerConfig: appRouter)));
     await tester.pumpAndSettle();
     expect(find.text('Đã đi'), findsOneWidget);
+    expect(tester.getCenter(find.widgetWithText(TextButton, 'Tất cả')).dy,
+      tester.getCenter(find.widgetWithText(TextButton, 'Lịch sử')).dy);
     await tester.tap(find.text('Lịch sử')); await tester.pumpAndSettle();
     expect(repo.queries.last, ('', 'HISTORY', 0));
     await tester.ensureVisible(find.text('Tải thêm chuyến đi'));

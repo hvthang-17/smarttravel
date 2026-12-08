@@ -4,9 +4,10 @@ class DestinationReview {
   final String? comment;
   final String? status;
   final DateTime createdAt;
+  final String? authorName;
 
   const DestinationReview(
-      this.id, this.rating, this.comment, this.status, this.createdAt);
+      this.id, this.rating, this.comment, this.status, this.createdAt, {this.authorName});
 
   factory DestinationReview.fromJson(Map<String, dynamic> json) =>
       DestinationReview(
@@ -15,6 +16,7 @@ class DestinationReview {
         json['comment'] as String?,
         json['status'] as String?,
         DateTime.parse(json['createdAt'] as String),
+        authorName: json['authorName'] as String?,
       );
 }
 

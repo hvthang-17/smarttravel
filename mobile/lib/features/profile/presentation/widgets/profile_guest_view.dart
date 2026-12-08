@@ -1,4 +1,5 @@
 import 'package:smarttravel_mobile/core/localization/app_language.dart';
+import 'package:smarttravel_mobile/core/localization/language_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -13,6 +14,7 @@ class ProfileGuestView extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            const Align(alignment: Alignment.centerRight, child: LanguagePicker()),
             Container(
               width: 100,
               height: 100,

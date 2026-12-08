@@ -1,7 +1,6 @@
 import 'package:smarttravel_mobile/core/localization/app_language.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:smarttravel_mobile/features/auth/presentation/providers/auth_provider.dart';
 import 'package:smarttravel_mobile/features/destination/data/models/destination_model.dart';
 import 'package:smarttravel_mobile/features/destination/data/models/discovery_models.dart';
 import 'package:smarttravel_mobile/features/destination/presentation/providers/destination_provider.dart';
@@ -26,7 +25,7 @@ class WizardConstraints extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final language = ref.watch(authNotifierProvider.select((user) => user.travelerProfile?.language)) ?? 'vi';
+    final language = AppLanguage.code(context);
     Future<void> pick(bool required) async {
       final blocked = {
         ...requiredPoints.map((point) => point.id),

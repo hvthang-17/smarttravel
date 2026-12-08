@@ -1,5 +1,6 @@
 import 'package:smarttravel_mobile/core/localization/app_language.dart';
 import 'package:flutter/material.dart';
+import 'itinerary_route_summary.dart';
 
 class TravelLegConnector extends StatelessWidget {
   final double? distanceKm;
@@ -17,10 +18,6 @@ class TravelLegConnector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (distanceKm == 0 && durationMinutes == 0 && routeSource != 'UNKNOWN') {
-      return const SizedBox(height: 12);
-    }
-
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
@@ -43,15 +40,15 @@ class TravelLegConnector extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 const Icon(
-                  Icons.directions_bike,
+                  Icons.route_outlined,
                   size: 14,
                   color: Color(0xFF0077B6),
                 ),
                 const SizedBox(width: 6),
                 Flexible(child: AppText(
-                  '${fromOrigin ? 'Từ điểm xuất phát · ' : ''}${distanceKm == null || durationMinutes == null || routeSource == 'UNKNOWN'
-                      ? 'Chưa có dữ liệu di chuyển'
-                      : '$durationMinutes phút · ${distanceKm!.toStringAsFixed(1)} km${routeSource == 'HAVERSINE' ? ' (ước tính)' : ''}'}',
+                  '${fromOrigin ? '${AppLanguage.text(context, 'Từ điểm xuất phát')} · ' : ''}'
+                  '${routeMetrics(context, distanceKm, durationMinutes, routeSource)} · '
+                  '${AppLanguage.text(context, routeSourceLabel(routeSource))}',
                   style: const TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w500,

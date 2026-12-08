@@ -1,5 +1,7 @@
 import 'package:smarttravel_mobile/core/localization/app_language.dart';
+import 'package:smarttravel_mobile/core/utils/vietnamese_currency.dart';
 import 'package:flutter/material.dart';
+import 'package:smarttravel_mobile/features/destination/presentation/widgets/destination_display.dart';
 import 'package:smarttravel_mobile/core/theme/app_theme.dart';
 import 'package:smarttravel_mobile/features/itinerary/data/models/itinerary_model.dart';
 
@@ -23,19 +25,6 @@ class EditActivityItemTile extends StatelessWidget {
     required this.onReplace,
   });
 
-  String _formatVnd(int amount) {
-    final str = amount.toString();
-    final buffer = StringBuffer();
-    int count = 0;
-    for (int i = str.length - 1; i >= 0; i--) {
-      buffer.write(str[i]);
-      count++;
-      if (count % 3 == 0 && i != 0) {
-        buffer.write('.');
-      }
-    }
-    return buffer.toString().split('').reversed.join('');
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -44,8 +33,8 @@ class EditActivityItemTile extends StatelessWidget {
     final minutes = item.previewDurationMinutes;
     final cost = item.estimatedCostVnd;
     final price = cost == null ? 'Chưa rõ giá'
-        : !item.upperPriceKnown ? 'Từ ${_formatVnd(cost)} đ'
-        : cost == 0 ? 'Miễn phí' : '${_formatVnd(cost)} đ';
+        : !item.upperPriceKnown ? 'Từ ${formatVndAmount(cost)} đ'
+        : cost == 0 ? 'Miễn phí' : '${formatVndAmount(cost)} đ';
     final IconData categoryIcon = dest?.category.contains('Biển') == true
         ? Icons.beach_access
         : dest?.category.contains('Ẩm thực') == true
@@ -101,7 +90,7 @@ class EditActivityItemTile extends StatelessWidget {
                     const SizedBox(width: 6),
                     Expanded(
                       child: AppText(
-                        dest?.name ?? 'Điểm tham quan',
+                        dest == null ? 'Điểm tham quan' : destinationName(dest, AppLanguage.code(context)),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(

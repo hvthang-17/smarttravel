@@ -7,6 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:smarttravel_mobile/features/auth/presentation/providers/auth_provider.dart';
 import 'package:smarttravel_mobile/features/itinerary/data/models/trip_management_models.dart';
 import 'package:smarttravel_mobile/features/itinerary/data/repositories/itinerary_repository.dart';
+import 'package:smarttravel_mobile/features/itinerary/data/models/trip_failure.dart';
+import 'package:smarttravel_mobile/features/itinerary/presentation/providers/itinerary_repository_provider.dart';
 
 class ShareItineraryDialog extends ConsumerStatefulWidget {
   final int itineraryId;
@@ -60,7 +62,7 @@ class _ShareItineraryDialogState extends ConsumerState<ShareItineraryDialog> {
       if (mounted && ref.read(authNotifierProvider).token == token) {
         setState(() {
           _link = null;
-          _error = error.toString().replaceFirst('Exception: ', '');
+          _error = tripFailureText(error, 'Không thể cập nhật liên kết chia sẻ. Hãy thử lại.');
         });
       }
     } finally {

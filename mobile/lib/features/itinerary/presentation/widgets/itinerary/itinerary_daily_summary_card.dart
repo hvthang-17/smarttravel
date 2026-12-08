@@ -1,4 +1,5 @@
 import 'package:smarttravel_mobile/core/localization/app_language.dart';
+import 'package:smarttravel_mobile/core/utils/vietnamese_currency.dart';
 import 'package:flutter/material.dart';
 import 'package:smarttravel_mobile/core/theme/app_theme.dart';
 import 'package:smarttravel_mobile/features/itinerary/data/models/itinerary_model.dart';
@@ -15,19 +16,6 @@ class ItineraryDailySummaryCard extends StatelessWidget {
     required this.maxBudgetVnd,
   });
 
-  String _formatVnd(int amount) {
-    final str = amount.toString();
-    final buffer = StringBuffer();
-    int count = 0;
-    for (int i = str.length - 1; i >= 0; i--) {
-      buffer.write(str[i]);
-      count++;
-      if (count % 3 == 0 && i != 0) {
-        buffer.write('.');
-      }
-    }
-    return buffer.toString().split('').reversed.join('');
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +39,7 @@ class ItineraryDailySummaryCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppTheme.lagoonSurface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppTheme.borderSubtle),
         boxShadow: [
@@ -69,7 +57,7 @@ class ItineraryDailySummaryCard extends StatelessWidget {
               _buildStatColumn(
                 icon: Icons.credit_card_outlined,
                 label: 'Chi phí',
-                value: '${_formatVnd(day.dayCostVnd)} VNĐ${day.costComplete ? '' : ' (đã biết)'}',
+                value: '${formatVndAmount(day.dayCostVnd)} VNĐ${day.costComplete ? '' : ' (đã biết)'}',
               ),
               Container(width: 1, height: 32, color: AppTheme.surfaceSubtle),
               _buildStatColumn(

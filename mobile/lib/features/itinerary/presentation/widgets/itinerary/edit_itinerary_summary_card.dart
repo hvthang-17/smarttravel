@@ -1,4 +1,5 @@
 import 'package:smarttravel_mobile/core/localization/app_language.dart';
+import 'package:smarttravel_mobile/core/utils/vietnamese_currency.dart';
 import 'package:flutter/material.dart';
 import 'package:smarttravel_mobile/core/theme/app_theme.dart';
 
@@ -18,19 +19,6 @@ class EditItinerarySummaryCard extends StatelessWidget {
     this.saving = false,
   });
 
-  String _formatVnd(int amount) {
-    final str = amount.toString();
-    final buffer = StringBuffer();
-    int count = 0;
-    for (int i = str.length - 1; i >= 0; i--) {
-      buffer.write(str[i]);
-      count++;
-      if (count % 3 == 0 && i != 0) {
-        buffer.write('.');
-      }
-    }
-    return buffer.toString().split('').reversed.join('');
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +42,7 @@ class EditItinerarySummaryCard extends StatelessWidget {
             runSpacing: 8,
             children: [
               _buildStatColumn('Số địa điểm', '$placesCount điểm đến'),
-              _buildStatColumn(saving ? 'Chi phí đã lưu' : costComplete ? 'Ước tính chi phí' : 'Chi phí đã biết', '${_formatVnd(dayCostVnd)} VNĐ'),
+              _buildStatColumn(saving ? 'Chi phí đã lưu' : costComplete ? 'Ước tính chi phí' : 'Chi phí đã biết', '${formatVndAmount(dayCostVnd)} VNĐ'),
               _buildStatColumn('Thời gian di chuyển', saving ? 'Đang tính lại' : 'Tính lại khi lưu'),
             ],
           ),

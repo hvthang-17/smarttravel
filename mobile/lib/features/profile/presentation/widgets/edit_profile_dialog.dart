@@ -52,7 +52,7 @@ class _EditProfileBottomSheetState extends ConsumerState<EditProfileBottomSheet>
           initialValue: _name, enabled: !_saving, maxLength: 150,
           decoration: const InputDecoration(label: AppText('Họ và tên')),
           onChanged: (value) => _name = value,
-          validator: (value) => (value?.trim().length ?? 0) < 2 ? 'Nhập ít nhất 2 ký tự.' : null,
+          validator: (value) => (value?.trim().length ?? 0) < 2 ? AppLanguage.text(context, 'Nhập ít nhất 2 ký tự.') : null,
         ),
         if (_error != null) AppText(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
         FilledButton(onPressed: _saving ? null : _save, child: AppText(_saving ? 'Đang lưu…' : 'Lưu họ và tên')),

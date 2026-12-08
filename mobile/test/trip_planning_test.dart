@@ -1,4 +1,6 @@
+import 'package:smarttravel_mobile/core/storage/wizard_draft_store.dart';
 import 'dart:convert';
+import 'dart:async';
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -11,7 +13,9 @@ import 'package:smarttravel_mobile/features/auth/data/repositories/auth_reposito
 import 'package:smarttravel_mobile/features/auth/presentation/providers/auth_provider.dart';
 import 'package:smarttravel_mobile/features/destination/presentation/providers/destination_provider.dart';
 import 'package:smarttravel_mobile/features/itinerary/data/models/itinerary_model.dart';
+import 'package:smarttravel_mobile/features/itinerary/data/models/trip_failure.dart';
 import 'package:smarttravel_mobile/features/itinerary/data/repositories/itinerary_repository.dart';
+import 'package:smarttravel_mobile/features/itinerary/presentation/providers/itinerary_repository_provider.dart';
 import 'package:smarttravel_mobile/features/itinerary/presentation/screens/itinerary_detail_screen.dart';
 import 'package:smarttravel_mobile/features/itinerary/presentation/screens/trip_wizard_screen.dart';
 import 'favorite_discovery_test.dart' show DiscoveryTestRepository;
@@ -21,7 +25,17 @@ class PlanningRepository extends ItineraryRepository {
   PlanningRepository() : super(Dio());
   final requests = <Map<String, dynamic>>[];
   bool failFirst = true;
+  int? rejectStatus;
   int saveCalls = 0;
+  final lookupKeys = <String>[];
+  bool lookupFound = true;
+  Completer<ItineraryResponseModel>? deferred;
+
+  @override
+  Future<ItineraryResponseModel?> findGenerated(String key) async {
+    lookupKeys.add(key);
+    return lookupFound ? trip('DRAFT') : null;
+  }
   late final fixture = (jsonDecode(File('../contracts/schema-sync.json').readAsStringSync()) as Map<String, dynamic>)['trip'] as Map<String, dynamic>;
 
   ItineraryResponseModel trip(String status) =>
@@ -30,9 +44,11 @@ class PlanningRepository extends ItineraryRepository {
   @override
   Future<ItineraryResponseModel> generateItinerary(ItineraryRequestModel request) async {
     requests.add(request.toJson());
+    if (deferred != null) return deferred!.future;
+    if (rejectStatus != null) throw GenerationRejected('Input rejected', rejectStatus);
     if (failFirst) {
       failFirst = false;
-      throw Exception('Mất kết nối. Hãy thử lại.');
+      throw const TripFailure('Không có kết nối. Kiểm tra mạng rồi thử lại.');
     }
     return trip('DRAFT');
   }
@@ -44,9 +60,10 @@ class PlanningRepository extends ItineraryRepository {
   }
 }
 
-Future<ProviderContainer> loginForTrip(WidgetTester tester, PlanningRepository repo) async {
-  FlutterSecureStorage.setMockInitialValues({});
+Future<ProviderContainer> loginForTrip(WidgetTester tester, PlanningRepository repo, {Map<String, String> initialValues = const {}, bool restore = false, WizardDraftStore? draftStore}) async {
+  FlutterSecureStorage.setMockInitialValues(Map.of(initialValues));
   final container = ProviderContainer(overrides: [
+    if (draftStore != null) wizardDraftStoreProvider.overrideWithValue(draftStore),
     itineraryRepositoryProvider.overrideWithValue(repo),
     destinationRepositoryProvider.overrideWith((ref) => DiscoveryTestRepository(ApiClient(ref))),
     profileCategoriesProvider.overrideWith((ref) async => ['FOOD']),
@@ -59,12 +76,16 @@ Future<ProviderContainer> loginForTrip(WidgetTester tester, PlanningRepository r
       'preferredCategories': ['FOOD'],
     },
   };
-  await tester.runAsync(() => container.read(authNotifierProvider.notifier).login('trip@example.test', 'password'));
+  if (restore) {
+    await tester.runAsync(() => container.read(authNotifierProvider.notifier).restoreSession());
+  } else {
+    await tester.runAsync(() => container.read(authNotifierProvider.notifier).login('trip@example.test', 'password'));
+  }
   return container;
 }
 
 void main() {
-  testWidgets('wizard uses profile defaults and retries the same generation key with origin and constraints', (tester) async {
+  testWidgets('wizard uses profile defaults and recovers the same generation key with origin and constraints', (tester) async {
     tester.view.physicalSize = const Size(430, 940);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -78,9 +99,10 @@ void main() {
     addTearDown(router.dispose);
     await tester.pumpWidget(UncontrolledProviderScope(container: container,
       child: MaterialApp.router(routerConfig: router)));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
     await tester.pumpAndSettle();
     Future<void> tapText(String label) async {
-      final target = find.text(label);
+      final target = find.text(label).last;
       await tester.ensureVisible(target);
       await tester.tap(target);
       await tester.pumpAndSettle();
@@ -100,11 +122,11 @@ void main() {
     await tester.enterText(find.widgetWithText(TextField, 'Vĩ độ'), '16,05');
     await tester.enterText(find.widgetWithText(TextField, 'Kinh độ'), '108.21');
     await tapText('Tạo bản nháp');
-    expect(find.text('Mất kết nối. Hãy thử lại.'), findsOneWidget);
-    await tapText('Tạo bản nháp');
+    expect(find.text('Không có kết nối. Kiểm tra mạng rồi thử lại.'), findsOneWidget);
+    await tapText('Kiểm tra kết quả');
     expect(find.text('Đã mở bản nháp'), findsOneWidget);
-    expect(repo.requests, hasLength(2));
-    expect(repo.requests[0], repo.requests[1]);
+    expect(repo.requests, hasLength(1));
+    expect(repo.lookupKeys, [repo.requests.single['generationKey']]);
     expect(repo.requests.first, containsPair('generationKey', matches(r'^[a-f0-9]{32}$')));
     expect(repo.requests.first, containsPair('originName', 'Nơi ở tại Sơn Trà'));
     expect(repo.requests.first, containsPair('originLatitude', 16.05));

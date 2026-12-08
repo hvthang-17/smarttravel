@@ -1,4 +1,6 @@
 import 'package:smarttravel_mobile/core/localization/app_language.dart';
+import 'package:smarttravel_mobile/core/theme/app_theme.dart';
+import 'package:smarttravel_mobile/core/utils/vietnamese_currency.dart';
 import 'package:smarttravel_mobile/features/auth/data/models/traveler_profile.dart';
 import 'package:flutter/material.dart';
 
@@ -28,19 +30,6 @@ class WizardStep4Details extends StatelessWidget {
     required this.pace,
   });
 
-  String _formatVnd(int amount) {
-    final str = amount.toString();
-    final buffer = StringBuffer();
-    int count = 0;
-    for (int i = str.length - 1; i >= 0; i--) {
-      buffer.write(str[i]);
-      count++;
-      if (count % 3 == 0 && i != 0) {
-        buffer.write('.');
-      }
-    }
-    return buffer.toString().split('').reversed.join('');
-  }
 
   String _getPaceLabel(String p) {
     switch (p) {
@@ -204,41 +193,24 @@ class WizardStep4Details extends StatelessWidget {
 
         const SizedBox(height: 24),
 
-        // Summary Card
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: const Color(0xFFEDF6F9),
+            color: AppTheme.primarySurface,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFF0077B6).withAlpha(60)),
+            border: Border.all(color: AppTheme.borderSubtle),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Row(
-                children: [
-                  Icon(
-                    Icons.auto_awesome,
-                    color: Color(0xFF0077B6),
-                    size: 18,
-                  ),
-                  SizedBox(width: 8),
-                  Flexible(
-                    child: AppText(
-                      'Tóm tắt chuyến đi',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: Color(0xFF0077B6),
-                      ),
-                    ),
-                  ),
-                ],
+              AppText(
+                'Tóm tắt chuyến đi',
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(color: AppTheme.seaDeep),
               ),
-              const Divider(height: 18, color: Color(0xFFE2E8F0)),
+              const Divider(height: 18, color: AppTheme.borderStrong),
               _buildSummaryRow('Thời lượng', '$totalDays ngày'),
               _buildSummaryRow('Số lượng khách', '$travelersCount người'),
-              _buildSummaryRow('Ngân sách tối đa', '${_formatVnd(budgetVnd)} đ'),
+              _buildSummaryRow('Ngân sách tối đa', '${formatVndAmount(budgetVnd)} đ'),
               _buildSummaryRow('Nhịp độ lịch trình', _getPaceLabel(pace)),
             ],
           ),
@@ -250,26 +222,21 @@ class WizardStep4Details extends StatelessWidget {
   Widget _buildSummaryRow(String label, String value) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      child: Wrap(
+        spacing: 12,
+        runSpacing: 2,
         children: [
-          Flexible(
-            child: AppText(
+          AppText(
               label,
-              style: const TextStyle(fontSize: 13, color: Color(0xFF475569)),
-            ),
+              style: const TextStyle(fontSize: 13, color: AppTheme.textSecondary),
           ),
-          const SizedBox(width: 8),
-          Flexible(
-            child: AppText(
+          AppText(
               value,
-              textAlign: TextAlign.end,
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFF0F172A),
+                color: AppTheme.textPrimary,
               ),
-            ),
           ),
         ],
       ),

@@ -1,3 +1,4 @@
+import 'package:smarttravel_mobile/core/theme/app_theme.dart';
 import 'package:smarttravel_mobile/core/localization/app_language.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -62,11 +63,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
+      backgroundColor: AppTheme.bgCanvas,
       body: SafeArea(
         child: Column(
           children: [
-            // Top App Bar with "Bỏ qua" (Skip) action
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 8, 16, 0),
               child: Row(
@@ -94,7 +94,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
             ),
 
-            // Page View Content
             Expanded(
               child: PageView.builder(
                 controller: _pageController,
@@ -110,7 +109,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       children: [
                         const Spacer(flex: 2),
 
-                        // Center Illustration
                         Center(
                           child: Container(
                             width: 140,
@@ -139,7 +137,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
                         const Spacer(flex: 2),
 
-                        // Headline Title
                         AppText(
                           page.title,
                           textAlign: TextAlign.center,
@@ -153,7 +150,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         ),
                         const SizedBox(height: 14),
 
-                        // Body Description
                         ConstrainedBox(
                           constraints: const BoxConstraints(maxWidth: 290),
                           child: AppText(
@@ -176,13 +172,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
             ),
 
-            // Bottom Navigation Indicators & Full-width Button
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  // Dot Indicators
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: List.generate(_pages.length, (index) {
@@ -203,7 +197,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                   const SizedBox(height: 28),
 
-                  // Bottom Action Button
                   SizedBox(
                     width: double.infinity,
                     height: 48,

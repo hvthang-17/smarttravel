@@ -8,10 +8,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:smarttravel_mobile/core/network/api_client.dart';
 import 'package:smarttravel_mobile/features/auth/presentation/providers/auth_provider.dart';
 import 'package:smarttravel_mobile/features/destination/data/models/destination_model.dart';
+import 'package:smarttravel_mobile/features/destination/data/models/discovery_models.dart';
 import 'package:smarttravel_mobile/features/destination/data/repositories/destination_repository.dart';
 import 'package:smarttravel_mobile/features/destination/presentation/providers/destination_provider.dart';
 import 'package:smarttravel_mobile/features/itinerary/data/models/itinerary_model.dart';
 import 'package:smarttravel_mobile/features/itinerary/data/repositories/itinerary_repository.dart';
+import 'package:smarttravel_mobile/features/itinerary/presentation/providers/itinerary_repository_provider.dart';
 import 'package:smarttravel_mobile/features/itinerary/presentation/screens/edit_itinerary_screen.dart';
 import 'session_expiry_test.dart' show SessionAdapter;
 
@@ -35,12 +37,12 @@ class CatalogForEdit extends DestinationRepository {
   CatalogForEdit(super.apiClient);
 
   @override
-  Future<List<DestinationModel>> getDestinations({String? category}) async => [
+  Future<DiscoveryPage> getDestinationPage({String search = '', int page = 0, CancelToken? cancelToken}) async => DiscoveryPage([
     DestinationModel.fromJson({
       'id': 81, 'name': 'Điểm check-in mới', 'categoryCode': 'CHECKIN',
       'priceMinVnd': 10000, 'priceMaxVnd': 25000, 'suggestedVisitDurationMinutes': 45,
     }),
-  ];
+  ], false);
 }
 
 class RejectedEditRepository extends ConflictRepository {
@@ -70,7 +72,7 @@ void main() {
     await tester.tap(find.text('Sửa giờ, thời lượng, ghi chú')); await tester.pumpAndSettle();
     await tester.enterText(find.widgetWithText(TextFormField, 'Ghi chú'), 'Ghi chú chưa gửi');
     await tester.tap(find.text('Áp dụng')); await tester.pumpAndSettle();
-    await tester.tap(find.text('Hoàn tất')); await tester.pumpAndSettle();
+    await tester.tap(find.text('Lưu thay đổi')); await tester.pumpAndSettle();
     expect(repo.submitted!['version'], 3);
     final days = repo.submitted!['days'] as List<dynamic>;
     expect((days.first as Map<String, dynamic>)['items'], contains(containsPair('destinationId', null)));
@@ -78,13 +80,13 @@ void main() {
     await tester.tap(find.text('Giữ bản sửa')); await tester.pumpAndSettle();
     expect(find.text('Địa điểm đã xóa'), findsOneWidget);
     expect(find.text('Ghi chú chưa gửi'), findsOneWidget);
-    await tester.tap(find.text('Hoàn tất')); await tester.pumpAndSettle();
+    await tester.tap(find.text('Lưu thay đổi')); await tester.pumpAndSettle();
     await tester.tap(find.text('Xem bản mới')); await tester.pumpAndSettle();
     expect(find.text('Bỏ bản sửa và tải lại'), findsOneWidget);
     await tester.tap(find.text('Giữ bản sửa')); await tester.pumpAndSettle();
     expect(find.text('Địa điểm đã xóa'), findsOneWidget);
     repo.failReload = true;
-    await tester.tap(find.text('Hoàn tất')); await tester.pumpAndSettle();
+    await tester.tap(find.text('Lưu thay đổi')); await tester.pumpAndSettle();
     await tester.tap(find.text('Xem bản mới')); await tester.pumpAndSettle();
     expect(find.text('Không tải được bản mới. Bản sửa vẫn được giữ.'), findsOneWidget);
     expect(find.text('Địa điểm đã xóa'), findsOneWidget);
@@ -116,7 +118,7 @@ void main() {
     await tester.tap(find.text('Điểm check-in mới')); await tester.pumpAndSettle();
     expect(find.text('Chưa đặt giờ · 45 phút'), findsOneWidget);
     expect(find.text('50.000 đ'), findsOneWidget);
-    await tester.tap(find.text('Hoàn tất')); await tester.pumpAndSettle();
+    await tester.tap(find.text('Lưu thay đổi')); await tester.pumpAndSettle();
     final day = (repo.submitted!['days'] as List).single as Map;
     final item = (day['items'] as List).single as Map;
     expect(item['destinationId'], 81);
@@ -124,7 +126,7 @@ void main() {
     expect(item.containsKey('estimatedCostVnd'), isFalse);
     expect(item['durationMinutes'], isNull);
     expect(find.text('Điểm check-in mới'), findsOneWidget);
-    expect(find.text('Máy chủ bận, hãy thử lại'), findsOneWidget);
+    expect(find.text('Chưa lưu được thay đổi. Bản sửa vẫn được giữ.'), findsOneWidget);
     expect(find.textContaining('thành công'), findsNothing);
     await tester.tap(find.byTooltip('Đóng')); await tester.pumpAndSettle();
     expect(find.text('Có thay đổi chưa lưu'), findsOneWidget);

@@ -54,7 +54,7 @@ class WizardFavorites extends ConsumerWidget {
                     CheckboxListTile(
                       contentPadding: EdgeInsets.zero,
                       title: Text(destinationName(
-                          item, user.travelerProfile?.language ?? 'vi')),
+                          item, AppLanguage.code(context))),
                       value: selected.contains(item.id),
                       onChanged: selected.length >= capacity &&
                               !selected.contains(item.id)

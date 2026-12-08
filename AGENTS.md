@@ -14,6 +14,8 @@ Tiers:
 2. **Mobile** (`mobile/`): Dart & Flutter (Material 3), Riverpod, GoRouter, Dio
 3. **Admin** (`admin/`): React 19, TypeScript, Vite
 
+Shared UI translations live in `shared/translations/en.json`. Mobile references the local Flutter package `smarttravel_shared` (`path: ../shared`); admin imports this JSON directly. Keep the full repository layout when building either client. Storage providers belong in mobile `core/storage`; admin feature hooks own form/data coordination, while HTTP belongs in `core/*Api.ts`.
+
 ## Role & Responsibilities
 
 Analyze user requirements, select the correct tier(s), and deliver cohesive features that meet specifications and architectural standards. Only edit code in the tier(s) requested by the user.

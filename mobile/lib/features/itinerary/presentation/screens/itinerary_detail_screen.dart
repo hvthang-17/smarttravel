@@ -6,7 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:smarttravel_mobile/core/theme/app_theme.dart';
 import 'package:smarttravel_mobile/features/itinerary/data/models/itinerary_model.dart';
-import 'package:smarttravel_mobile/features/itinerary/data/repositories/itinerary_repository.dart';
+import 'package:smarttravel_mobile/features/itinerary/presentation/providers/itinerary_repository_provider.dart';
+import 'package:smarttravel_mobile/features/itinerary/data/models/trip_failure.dart';
 import 'package:smarttravel_mobile/features/itinerary/presentation/providers/itinerary_provider.dart';
 import 'package:smarttravel_mobile/features/itinerary/presentation/widgets/itinerary/budget_health_meter.dart';
 import 'package:smarttravel_mobile/features/itinerary/presentation/widgets/itinerary/itinerary_bottom_bar.dart';
@@ -71,7 +72,7 @@ class _ItineraryDetailScreenState extends ConsumerState<ItineraryDetailScreen> {
     } catch (e) {
       if (mounted && ref.read(authNotifierProvider).token == token) {
         setState(() {
-          _errorMessage = e.toString().replaceFirst('Exception: ', '');
+          _errorMessage = tripFailureText(e, 'Không tải được lịch trình. Hãy thử lại.');
           _isLoading = false;
         });
       }
@@ -90,7 +91,7 @@ class _ItineraryDetailScreenState extends ConsumerState<ItineraryDetailScreen> {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: AppText('Đã lưu lịch trình')));
     } catch (error) {
       if (mounted && ref.read(authNotifierProvider).token == token) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: AppText(error.toString().replaceFirst('Exception: ', ''))));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: AppText(tripFailureText(error, 'Không thể lưu lịch trình. Hãy thử lại.'))));
       }
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -173,7 +174,7 @@ class _ItineraryDetailScreenState extends ConsumerState<ItineraryDetailScreen> {
     return Scaffold(
       backgroundColor: AppTheme.bgCanvas,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: AppTheme.primarySurface,
         elevation: 0,
         title: AppText(
           itinerary.title,
@@ -248,6 +249,7 @@ class _ItineraryDetailScreenState extends ConsumerState<ItineraryDetailScreen> {
                     key: ValueKey('map_view_day_${activeDay.id}'),
                     items: activeDay.items,
                     transport: itinerary.transport,
+                    onShowTimeline: () => setState(() => _activeViewIndex = 0),
                     onItemTap: (item) {
                       if (item.destination?.id != null) {
                         context.push('/destinations/${item.destination!.id}');

@@ -26,7 +26,7 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
   Widget build(BuildContext context) {
     final user = ref.watch(authNotifierProvider);
     final favorites = ref.watch(favoritesProvider);
-    final language = user.travelerProfile?.language ?? 'vi';
+    final language = AppLanguage.code(context);
     return Scaffold(
       appBar: AppBar(title: const AppText('Địa điểm đã lưu')),
       body: !user.isAuthenticated

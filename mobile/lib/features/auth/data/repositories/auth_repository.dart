@@ -1,4 +1,5 @@
 import '../models/traveler_profile.dart';
+import '../models/registration_failure.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -33,8 +34,25 @@ class AuthRepository {
         return _session(data, token);
       }
       throw Exception('Phản hồi không hợp lệ');
-    } catch (e) {
-      throw Exception('Đăng nhập thất bại: ${e.toString()}');
+    } on DioException catch (error) {
+      final status = error.response?.statusCode;
+      if (status == 401) {
+        throw Exception('Tài khoản hoặc mật khẩu không đúng.');
+      }
+      if (status == 429) {
+        throw Exception('Bạn đã thử đăng nhập quá nhiều lần. Vui lòng thử lại sau.');
+      }
+      if (error.type == DioExceptionType.connectionTimeout ||
+          error.type == DioExceptionType.sendTimeout ||
+          error.type == DioExceptionType.receiveTimeout) {
+        throw Exception('Kết nối quá thời gian chờ. Vui lòng thử lại.');
+      }
+      if (error.type == DioExceptionType.connectionError) {
+        throw Exception('Không thể kết nối máy chủ. Vui lòng kiểm tra kết nối mạng.');
+      }
+      throw Exception('Không thể đăng nhập lúc này. Vui lòng thử lại sau.');
+    } catch (_) {
+      throw Exception('Không thể đăng nhập lúc này. Vui lòng thử lại sau.');
     }
   }
 
@@ -53,8 +71,28 @@ class AuthRepository {
         return _session(data, token);
       }
       throw Exception('Phản hồi không hợp lệ');
-    } catch (e) {
-      throw Exception('Đăng ký thất bại: ${e.toString()}');
+    } on DioException catch (error) {
+      final status = error.response?.statusCode;
+      if (status == 409) {
+        throw const RegistrationFailure('Email đã được sử dụng.');
+      }
+      if (status == 400 || status == 422) {
+        throw const RegistrationFailure('Thông tin đăng ký chưa hợp lệ. Vui lòng kiểm tra lại.');
+      }
+      if (status == 429) {
+        throw const RegistrationFailure('Bạn đã thử đăng ký quá nhiều lần. Vui lòng thử lại sau.');
+      }
+      if (error.type == DioExceptionType.connectionTimeout ||
+          error.type == DioExceptionType.sendTimeout ||
+          error.type == DioExceptionType.receiveTimeout) {
+        throw const RegistrationFailure('Kết nối quá thời gian chờ. Vui lòng thử lại.');
+      }
+      if (error.type == DioExceptionType.connectionError) {
+        throw const RegistrationFailure('Không thể kết nối máy chủ. Vui lòng kiểm tra kết nối mạng.');
+      }
+      throw const RegistrationFailure('Không thể đăng ký lúc này. Vui lòng thử lại sau.');
+    } catch (_) {
+      throw const RegistrationFailure('Không thể đăng ký lúc này. Vui lòng thử lại sau.');
     }
   }
 

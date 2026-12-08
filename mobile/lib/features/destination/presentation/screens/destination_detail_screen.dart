@@ -1,5 +1,4 @@
 import 'package:smarttravel_mobile/core/localization/app_language.dart';
-import 'package:smarttravel_mobile/features/auth/presentation/providers/auth_provider.dart';
 import '../providers/favorite_provider.dart';
 import '../widgets/favorite_button.dart';
 import '../widgets/destination_display.dart';
@@ -20,7 +19,7 @@ class DestinationDetailScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final language = ref.watch(authNotifierProvider.select((user) => user.travelerProfile?.language)) ?? 'vi';
+    final language = AppLanguage.code(context);
     final saved = ref.watch(favoritesProvider).valueOrNull?.any((item) => item.id == id) ?? false;
     final detailAsync = ref.watch(destinationDetailProvider(id));
 

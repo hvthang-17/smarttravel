@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'package:smarttravel_mobile/core/storage/wizard_draft_store.dart';
 import 'package:smarttravel_mobile/features/auth/data/models/traveler_profile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:smarttravel_mobile/features/auth/data/models/user_model.dart';
@@ -5,7 +7,7 @@ import 'package:smarttravel_mobile/features/auth/data/repositories/auth_reposito
 import 'package:smarttravel_mobile/core/network/api_client.dart';
 
 final authNotifierProvider = StateNotifierProvider<AuthNotifier, UserState>((ref) {
-  final notifier = AuthNotifier(ref.read(authRepositoryProvider), ref.read(sessionWritesProvider));
+  final notifier = AuthNotifier(ref.read(authRepositoryProvider), ref.read(sessionWritesProvider), ref.read(wizardDraftStoreProvider));
   ref.listen(sessionInvalidationProvider, (_, __) => notifier.clearSession());
   return notifier;
 });
@@ -15,11 +17,20 @@ class AuthNotifier extends StateNotifier<UserState> {
 
   final SessionWrites _sessionWrites;
 
-  AuthNotifier(this._authRepository, this._sessionWrites) : super(UserState());
+  final WizardDraftStore? _drafts;
+  Future<void>? _draftCleanup;
+
+  AuthNotifier(this._authRepository, this._sessionWrites, [this._drafts]) : super(UserState());
 
   int _revision = 0;
+  bool ownsSession(int id, String token) => mounted && state.id == id && state.token == token;
   void clearSession() {
     _revision++;
+    final id = state.id;
+    if (id != null && _drafts != null) {
+      _draftCleanup = _drafts.revoke(id);
+      unawaited(_draftCleanup!.catchError((Object _) {}));
+    }
     state = UserState();
   }
 
@@ -27,6 +38,9 @@ class AuthNotifier extends StateNotifier<UserState> {
     final revision = ++_revision;
     final user = await action();
     await _sessionWrites.run(() async {
+      if (!mounted || revision != _revision) return;
+      if (state.id != null) await _drafts?.revoke(state.id!);
+      if (user.id != null) await _drafts?.newLogin(user.id!);
       if (!mounted || revision != _revision) return;
       await _authRepository.saveToken(user.token!);
       if (mounted && revision == _revision) state = user;
@@ -82,5 +96,6 @@ class AuthNotifier extends StateNotifier<UserState> {
   Future<void> logout() async {
     clearSession();
     await _sessionWrites.run(_authRepository.logout);
+    await _draftCleanup;
   }
 }

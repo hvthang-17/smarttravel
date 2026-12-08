@@ -1,21 +1,25 @@
-import 'package:smarttravel_mobile/core/localization/app_language.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:smarttravel_mobile/core/localization/app_language.dart';
+import 'package:smarttravel_mobile/core/theme/app_theme.dart';
 import 'package:smarttravel_mobile/features/weather/data/models/weather_model.dart';
 import 'package:smarttravel_mobile/features/weather/presentation/providers/weather_provider.dart';
-import 'package:smarttravel_mobile/features/weather/presentation/widgets/weather_7day_forecast_card.dart';
-import 'package:smarttravel_mobile/features/weather/presentation/widgets/weather_metrics_grid.dart';
+
+import 'weather_7day_forecast_card.dart';
+import 'weather_metrics_grid.dart';
 
 class WeatherDetailBottomSheet extends ConsumerWidget {
-  final WeatherData weather;
-
   const WeatherDetailBottomSheet({super.key, required this.weather});
+
+  final WeatherData weather;
 
   static Future<void> show(BuildContext context, WeatherData weather) {
     return showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.transparent,
+      useSafeArea: true,
+      showDragHandle: true,
+      backgroundColor: AppTheme.surfaceCard,
       builder: (_) => WeatherDetailBottomSheet(weather: weather),
     );
   }
@@ -23,251 +27,110 @@ class WeatherDetailBottomSheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final current = ref.watch(weatherProvider);
-    final weather = current.valueOrNull ?? this.weather;
-    if (!weather.available) {
-      return Material(
-        color: Colors.white,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-        child: SafeArea(top: false, child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            AppText('Chưa có dữ liệu thời tiết', style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 12),
-            TextButton(onPressed: current.isLoading ? null : () => ref.invalidate(weatherProvider),
-              child: AppText(current.isLoading ? 'Đang tải…' : 'Thử lại')),
-          ]),
-        )),
-      );
-    }
-    final maxSheetHeight = MediaQuery.of(context).size.height * 0.88;
+    final reading = current.valueOrNull ?? weather;
+    final text = Theme.of(context).textTheme;
+    final retry = current.isLoading ? null : () => ref.invalidate(weatherProvider);
 
-    return Container(
-      constraints: BoxConstraints(maxHeight: maxSheetHeight),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Center(
-            child: Container(
-              margin: const EdgeInsets.only(top: 12, bottom: 8),
-              width: 44,
-              height: 4,
-              decoration: BoxDecoration(
-                color: const Color(0xFFCBD5E1),
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-            child: Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFE0F2FE),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: const Icon(Icons.wb_sunny_rounded, color: Color(0xFF0077B6), size: 22),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const AppText(
-                        'Dự báo thời tiết',
-                        style: TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF0F172A),
-                        ),
-                      ),
-                      AppText(
-                        '${weather.stale ? 'Dữ liệu cũ · ' : ''}Mốc dự báo ${weather.modelTime} · Open-Meteo',
-                        style: const TextStyle(fontSize: 11, color: Color(0xFF64748B)),
-                      ),
-                    ],
-                  ),
-                ),
-                IconButton(
-                  tooltip: AppLanguage.text(context, 'Làm mới'),
-                  icon: const Icon(Icons.refresh_rounded, color: Color(0xFF0077B6)),
-                  onPressed: () {
-                    ref.invalidate(weatherProvider);
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: AppText('Đang cập nhật lại thời tiết Đà Nẵng...'),
-                        duration: Duration(seconds: 1),
-                        behavior: SnackBarBehavior.floating,
-                      ),
-                    );
-                    Navigator.of(context).pop();
-                  },
-                ),
-                IconButton(
-                  icon: const Icon(Icons.close, color: Color(0xFF64748B)),
-                  onPressed: () => Navigator.of(context).pop(),
-                ),
-              ],
-            ),
-          ),
-          const Divider(height: 1, color: Color(0xFFF1F5F9)),
-          Flexible(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .84),
+      child: SafeArea(
+        top: false,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
                 children: [
-                  Container(
-                    padding: const EdgeInsets.all(18),
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFF0077B6), Color(0xFF0096C7)],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                      borderRadius: BorderRadius.circular(20),
-                      boxShadow: [
-                        BoxShadow(
-                          color: const Color(0xFF0077B6).withValues(alpha: 0.25),
-                          blurRadius: 16,
-                          offset: const Offset(0, 8),
-                        ),
-                      ],
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                AppText(
-                                  '${weather.temperature?.round() ?? '—'}',
-                                  style: const TextStyle(
-                                    fontSize: 52,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white,
-                                    height: 1.0,
-                                  ),
-                                ),
-                                const AppText(
-                                  '°C',
-                                  style: TextStyle(
-                                    fontSize: 24,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white70,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 4),
-                            AppText(
-                              weather.condition,
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                                color: Colors.white,
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            AppText(
-                              'Cảm giác như ${weather.apparentTempFormatted}',
-                              style: const TextStyle(fontSize: 12, color: Color(0xFFE0F2FE)),
-                            ),
-                          ],
-                        ),
-                        Column(
-                          children: [
-                            Icon(weather.materialIcon, size: 54, color: Colors.white),
-                            const SizedBox(height: 6),
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                              decoration: BoxDecoration(
-                                color: Colors.white.withValues(alpha: 0.2),
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(
-                                    weather.isFromGps ? Icons.near_me : Icons.location_on,
-                                    size: 12,
-                                    color: Colors.white,
-                                  ),
-                                  const SizedBox(width: 3),
-                                  AppText(
-                                    weather.cityName,
-                                    style: const TextStyle(fontSize: 11, color: Colors.white, fontWeight: FontWeight.bold),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
+                  Expanded(child: AppText('Dự báo thời tiết', style: text.titleLarge)),
+                  IconButton(
+                    tooltip: AppLanguage.text(context, 'Đóng'),
+                    onPressed: () => Navigator.of(context).pop(),
+                    icon: const Icon(Icons.close),
                   ),
-                  const SizedBox(height: 18),
-                  WeatherMetricsGrid(weather: weather),
-                  const SizedBox(height: 20),
-                  Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFFFFBEB),
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: const Color(0xFFFDE68A)),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Row(
-                          children: [
-                            Icon(Icons.tips_and_updates, color: Color(0xFFD97706), size: 18),
-                            SizedBox(width: 8),
-                            AppText(
-                              'Gợi ý lịch trình theo thời tiết hôm nay',
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.bold,
-                                color: Color(0xFF92400E),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 8),
-                        AppText(
-                          weather.travelAdvice ?? 'Chưa có khuyến nghị.',
-                          style: const TextStyle(
-                            fontSize: 13,
-                            height: 1.5,
-                            color: Color(0xFF78350F),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  const AppText(
-                    'Dự báo thời tiết Đà Nẵng 7 ngày tới',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF0F172A),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Weather7DayForecastCard(dailyForecast: weather.dailyForecast),
                 ],
               ),
-            ),
+              if (current.isLoading) ...[
+                const LinearProgressIndicator(),
+                const SizedBox(height: 8),
+                const AppText('Đang tải dự báo…'),
+              ],
+              if (!reading.available) ...[
+                const AppText('Chưa có dữ liệu thời tiết'),
+                const SizedBox(height: 8),
+                TextButton(onPressed: retry, child: const AppText('Thử lại')),
+              ] else ...[
+                const SizedBox(height: 8),
+                _ForecastLead(weather: reading),
+                const SizedBox(height: 12),
+                AppText('Mốc dự báo: ${reading.modelTime}', style: text.bodySmall),
+                const Text('Open-Meteo', style: TextStyle(color: AppTheme.textSecondary)),
+                if (reading.stale)
+                  AppText('Dữ liệu cũ', style: text.bodyMedium?.copyWith(color: AppTheme.statusWarning)),
+                if (current.hasError)
+                  const AppText('Chưa tải được dự báo mới. Bạn đang xem dữ liệu gần nhất.'),
+                TextButton.icon(
+                  onPressed: retry,
+                  icon: const Icon(Icons.refresh),
+                  label: const AppText('Làm mới'),
+                ),
+                const SizedBox(height: 8),
+                WeatherMetricsGrid(weather: reading),
+                if (reading.travelAdvice?.trim().isNotEmpty == true) ...[
+                  const SizedBox(height: 20),
+                  AppText('Gợi ý theo thời tiết', style: text.titleMedium),
+                  const SizedBox(height: 4),
+                  AppText(reading.travelAdvice!),
+                ],
+                const SizedBox(height: 24),
+                AppText('Dự báo theo ngày', style: text.titleMedium),
+                const SizedBox(height: 12),
+                Weather7DayForecastCard(dailyForecast: reading.dailyForecast),
+              ],
+            ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ForecastLead extends StatelessWidget {
+  const _ForecastLead({required this.weather});
+
+  final WeatherData weather;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppTheme.seaDeep,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(weather.cityName, style: text.titleMedium?.copyWith(color: Colors.white)),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 12,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text('${weather.temperature!.round()}°C',
+                  style: text.headlineLarge?.copyWith(color: Colors.white, fontWeight: FontWeight.w700)),
+              Icon(weather.materialIcon, size: 28, color: AppTheme.primarySurface),
+            ],
+          ),
+          const SizedBox(height: 4),
+          AppText(weather.condition, style: text.bodyLarge?.copyWith(color: Colors.white)),
+          if (weather.apparentTemperature != null)
+            AppText('Cảm giác như ${weather.apparentTempFormatted}',
+                style: text.bodyMedium?.copyWith(color: AppTheme.primarySurface)),
         ],
       ),
     );

@@ -38,7 +38,7 @@ class DestinationVisitInfoCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: AppTheme.surfaceCard,
+        color: AppTheme.primarySurface,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: AppTheme.borderSubtle),
       ),
@@ -59,13 +59,13 @@ class DestinationVisitInfoCard extends StatelessWidget {
             'Địa chỉ',
             addressText,
           ),
-          const Divider(height: 20, color: AppTheme.surfaceSubtle),
+          const Divider(height: 20, color: AppTheme.borderSubtle),
           _buildInfoRow(
             Icons.schedule,
             'Thời lượng gợi ý',
             destination.visitDurationMinutes == null ? 'Chưa rõ' : '${destination.visitDurationMinutes} phút',
           ),
-          const Divider(height: 20, color: AppTheme.surfaceSubtle),
+          const Divider(height: 20, color: AppTheme.borderSubtle),
           _buildInfoRow(
             Icons.explore_outlined,
             'Tọa độ GPS',
@@ -76,8 +76,8 @@ class DestinationVisitInfoCard extends StatelessWidget {
             width: double.infinity,
             child: OutlinedButton.icon(
               style: OutlinedButton.styleFrom(
-                backgroundColor: AppTheme.primarySurface,
-                side: const BorderSide(color: Color(0xFFBAE6FD)),
+                backgroundColor: AppTheme.lagoonSurface,
+                side: const BorderSide(color: AppTheme.borderStrong),
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -110,24 +110,16 @@ class DestinationVisitInfoCard extends StatelessWidget {
       children: [
         Icon(icon, size: 18, color: AppTheme.primaryBlue),
         const SizedBox(width: 10),
-        SizedBox(
-          width: 110,
-          child: AppText(
-            label,
-            style: const TextStyle(
-              fontSize: 13,
-              color: AppTheme.textMuted,
-            ),
-          ),
-        ),
         Expanded(
-          child: AppText(
-            value,
-            style: const TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              color: AppTheme.textPrimary,
-            ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AppText(label, style: const TextStyle(fontSize: 12, color: AppTheme.textSecondary)),
+              const SizedBox(height: 4),
+              AppText(value, style: const TextStyle(
+                fontSize: 14, fontWeight: FontWeight.w600, color: AppTheme.textPrimary,
+              )),
+            ],
           ),
         ),
       ],

@@ -1,6 +1,6 @@
-import 'package:smarttravel_mobile/core/localization/app_language.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:smarttravel_mobile/core/localization/app_language.dart';
 import 'package:smarttravel_mobile/core/theme/app_theme.dart';
 
 class HomeCtaBanner extends StatelessWidget {
@@ -8,85 +8,35 @@ class HomeCtaBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+        width: double.infinity,
+        padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            colors: [AppTheme.primaryBlue, AppTheme.primaryHover],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          borderRadius: BorderRadius.circular(18),
-          boxShadow: [
-            BoxShadow(
-              color: AppTheme.primaryBlue.withValues(alpha: 0.3),
-              blurRadius: 12,
-              offset: const Offset(0, 4),
-            ),
-          ],
+          color: AppTheme.secondarySurface,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppTheme.secondaryCoral.withValues(alpha: .35)),
         ),
-        child: Row(
+        child: Column(
           children: [
-            Container(
-              width: 44,
-              height: 44,
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.18),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: const Icon(
-                Icons.auto_awesome,
-                color: Colors.white,
-                size: 24,
-              ),
-            ),
-            const SizedBox(width: 12),
-            const Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AppText(
-                    'Tạo lịch trình trong 3 phút',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 14,
-                    ),
-                  ),
-                  SizedBox(height: 2),
-                  AppText(
-                    'Tối ưu theo sở thích của bạn',
-                    style: TextStyle(
-                      color: AppTheme.primarySurface,
-                      fontSize: 12,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 8),
-            FilledButton(
+            AppText('Lịch trình Đà Nẵng',
+                textAlign: TextAlign.center,
+                style: text.headlineSmall?.copyWith(color: AppTheme.seaDeep, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 8),
+            AppText('Chọn ngày đi, sở thích và ngân sách của bạn.',
+                textAlign: TextAlign.center,
+                style: text.bodyMedium?.copyWith(color: AppTheme.textSecondary)),
+            const SizedBox(height: 16),
+            FilledButton.icon(
               style: FilledButton.styleFrom(
-                backgroundColor: AppTheme.secondaryCoral,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 10,
-                ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
+                backgroundColor: AppTheme.seaDeep,
+                foregroundColor: Colors.white,
               ),
               onPressed: () => context.push('/trip-wizard'),
-              child: const AppText(
-                'Tạo ngay',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 13,
-                ),
-              ),
+              icon: const Icon(Icons.event_available_outlined, size: 20),
+              label: const AppText('Tạo lịch trình', textAlign: TextAlign.center),
             ),
           ],
         ),

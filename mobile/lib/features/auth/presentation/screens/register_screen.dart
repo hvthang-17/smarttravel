@@ -1,8 +1,11 @@
+import 'package:smarttravel_mobile/core/theme/app_theme.dart';
 import 'package:smarttravel_mobile/core/localization/app_language.dart';
+import 'package:smarttravel_mobile/core/localization/language_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:smarttravel_mobile/features/auth/presentation/providers/auth_provider.dart';
+import 'package:smarttravel_mobile/features/auth/data/models/registration_failure.dart';
 
 class RegisterScreen extends ConsumerStatefulWidget {
   const RegisterScreen({super.key});
@@ -52,8 +55,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           );
       if (mounted) context.go('/');
     } catch (e) {
+      if (!mounted) return;
       setState(() {
-        _errorMessage = e.toString().replaceAll('Exception: ', '');
+        _errorMessage = e is RegistrationFailure ? e.message : 'Không thể đăng ký lúc này. Vui lòng thử lại sau.';
       });
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -63,7 +67,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
+      backgroundColor: AppTheme.bgCanvas,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
@@ -163,6 +167,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
             child: const Icon(Icons.arrow_back, size: 20, color: Color(0xFF0F172A)),
           ),
         ),
+        const LanguagePicker(),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
@@ -214,7 +219,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           controller: controller,
           keyboardType: keyboardType,
           decoration: _inputDecoration(hint),
-          validator: validator,
+          validator: (value) {
+            final message = validator?.call(value);
+            return message == null ? null : AppLanguage.text(context, message);
+          },
         ),
       ],
     );
@@ -237,7 +245,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               onPressed: onToggle,
             ),
           ),
-          validator: validator,
+          validator: (value) {
+            final message = validator?.call(value);
+            return message == null ? null : AppLanguage.text(context, message);
+          },
         ),
       ],
     );

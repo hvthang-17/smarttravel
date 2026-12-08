@@ -1,80 +1,34 @@
-import 'package:smarttravel_mobile/core/localization/app_language.dart';
-import 'package:smarttravel_mobile/features/auth/presentation/providers/auth_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:smarttravel_mobile/features/itinerary/data/repositories/itinerary_repository.dart';
-import 'package:smarttravel_mobile/features/itinerary/presentation/providers/itinerary_provider.dart';
-
-class ProfileStatsData {
-  final int total;
-  final int completed;
-  final int destinations;
-
-  const ProfileStatsData({
-    required this.total,
-    required this.completed,
-    required this.destinations,
-  });
-}
-
-final userItinerariesStatsProvider = FutureProvider.autoDispose<ProfileStatsData>((ref) async {
-  final token = ref.watch(authNotifierProvider.select((user) => user.token));
-  ref.watch(tripListsRevisionProvider);
-  if (token == null) return const ProfileStatsData(total: 0, completed: 0, destinations: 0);
-  try {
-    final itineraries = await ref.watch(itineraryRepositoryProvider).getMyItineraries();
-    final now = DateTime.now();
-    int completedCount = 0;
-    final Set<String> uniqueDestinations = {};
-
-    for (final trip in itineraries) {
-      final parsedEnd = DateTime.tryParse(trip.endDate);
-      if (parsedEnd != null && parsedEnd.isBefore(now)) {
-        completedCount++;
-      }
-      for (final day in trip.days) {
-        for (final item in day.items) {
-          final destName = item.destination?.name;
-          if (destName != null && destName.isNotEmpty) {
-            uniqueDestinations.add(destName);
-          }
-        }
-      }
-    }
-
-    return ProfileStatsData(
-      total: itineraries.length,
-      completed: completedCount,
-      destinations: uniqueDestinations.length,
-    );
-  } catch (_) {
-    return const ProfileStatsData(total: 0, completed: 0, destinations: 0);
-  }
-});
+import 'package:smarttravel_mobile/core/localization/app_language.dart';
+import 'package:smarttravel_mobile/core/theme/app_theme.dart';
+import 'package:smarttravel_mobile/features/profile/presentation/providers/profile_trip_stats_provider.dart';
 
 class ProfileStatsRow extends ConsumerWidget {
   const ProfileStatsRow({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final statsAsync = ref.watch(userItinerariesStatsProvider);
+    final statsAsync = ref.watch(profileTripStatsProvider);
 
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 16),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppTheme.surfaceCard,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppTheme.borderSubtle),
       ),
       child: statsAsync.when(skipLoadingOnReload: false,
-        data: (stats) => Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        data: (stats) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _buildStatItem('${stats.total}', 'Lịch trình đã tạo', const Color(0xFF0077B6)),
-            Container(height: 32, width: 1, color: const Color(0xFFE2E8F0)),
-            _buildStatItem('${stats.completed}', 'Chuyến đi xong', const Color(0xFF0F172A)),
-            Container(height: 32, width: 1, color: const Color(0xFFE2E8F0)),
-            _buildStatItem('${stats.destinations}', 'Điểm khám phá', const Color(0xFFF77F00)),
+            AppText('Thống kê chuyến đi', style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 8),
+            _buildStatItem(context, stats.total, 'Chuyến đã lưu'),
+            const Divider(height: 1, color: AppTheme.borderSubtle),
+            _buildStatItem(context, stats.completed, 'Chuyến đã kết thúc'),
+            const Divider(height: 1, color: AppTheme.borderSubtle),
+            _buildStatItem(context, stats.destinations, 'Điểm trong chuyến đã lưu'),
           ],
         ),
         loading: () => const Center(
@@ -87,36 +41,26 @@ class ProfileStatsRow extends ConsumerWidget {
             ),
           ),
         ),
-        error: (_, __) => Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            _buildStatItem('0', 'Lịch trình đã tạo', const Color(0xFF0077B6)),
-            Container(height: 32, width: 1, color: const Color(0xFFE2E8F0)),
-            _buildStatItem('0', 'Chuyến đi xong', const Color(0xFF0F172A)),
-            Container(height: 32, width: 1, color: const Color(0xFFE2E8F0)),
-            _buildStatItem('0', 'Điểm khám phá', const Color(0xFFF77F00)),
-          ],
+        error: (_, __) => Center(
+          child: TextButton(
+            onPressed: () => ref.invalidate(profileTripStatsProvider),
+            child: const AppText('Không tải được thống kê. Thử lại'),
+          ),
         ),
       ),
     );
   }
 
-  Widget _buildStatItem(String number, String label, Color numColor) {
-    return Expanded(
-      child: Column(
-        children: [
-          AppText(
-            number,
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: numColor),
-          ),
-          const SizedBox(height: 4),
-          AppText(
-            label,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
-          ),
-        ],
-      ),
+  Widget _buildStatItem(BuildContext context, int number, String label) {
+    final text = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Row(children: [
+        Expanded(child: AppText(label, style: text.bodyMedium?.copyWith(color: AppTheme.textSecondary))),
+        const SizedBox(width: 12),
+        Flexible(child: Text('$number', textAlign: TextAlign.end,
+          style: text.titleMedium?.copyWith(color: AppTheme.seaDeep, fontWeight: FontWeight.w700))),
+      ]),
     );
   }
 }

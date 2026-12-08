@@ -1,4 +1,5 @@
 import 'package:smarttravel_mobile/core/localization/app_language.dart';
+import 'package:smarttravel_mobile/core/utils/vietnamese_currency.dart';
 import 'package:flutter/material.dart';
 
 class WizardStep2Budget extends StatelessWidget {
@@ -25,19 +26,6 @@ class WizardStep2Budget extends StatelessWidget {
     12000000,
   ];
 
-  String _formatVnd(int amount) {
-    final str = amount.toString();
-    final buffer = StringBuffer();
-    int count = 0;
-    for (int i = str.length - 1; i >= 0; i--) {
-      buffer.write(str[i]);
-      count++;
-      if (count % 3 == 0 && i != 0) {
-        buffer.write('.');
-      }
-    }
-    return buffer.toString().split('').reversed.join('');
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -232,7 +220,7 @@ class WizardStep2Budget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             AppText(
-              'Ước tính: ~${_formatVnd(perPerson)} đ / người',
+              'Ước tính: ~${formatVndAmount(perPerson)} đ / người',
               style: const TextStyle(
                 fontSize: 12,
                 color: Color(0xFF64748B),
@@ -257,7 +245,7 @@ class WizardStep2Budget extends StatelessWidget {
           children: _presetBudgets.map((preset) {
             final isSelected = budgetVnd == preset;
             return ChoiceChip(
-              label: AppText('${_formatVnd(preset)} đ'),
+              label: AppText('${formatVndAmount(preset)} đ'),
               selected: isSelected,
               onSelected: (_) {
                 budgetController.text = preset.toString();

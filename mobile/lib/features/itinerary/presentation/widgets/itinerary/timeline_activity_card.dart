@@ -1,6 +1,9 @@
+import 'package:smarttravel_mobile/core/theme/app_theme.dart';
 import 'package:smarttravel_mobile/core/localization/app_language.dart';
+import 'package:smarttravel_mobile/core/utils/vietnamese_currency.dart';
 import 'package:smarttravel_mobile/core/utils/destination_categories.dart';
 import 'package:flutter/material.dart';
+import 'package:smarttravel_mobile/features/destination/presentation/widgets/destination_display.dart';
 import 'package:smarttravel_mobile/features/itinerary/data/models/itinerary_model.dart';
 
 class TimelineActivityCard extends StatelessWidget {
@@ -13,19 +16,6 @@ class TimelineActivityCard extends StatelessWidget {
     this.onTap,
   });
 
-  String _formatVnd(int amount) {
-    final str = amount.toString();
-    final buffer = StringBuffer();
-    int count = 0;
-    for (int i = str.length - 1; i >= 0; i--) {
-      buffer.write(str[i]);
-      count++;
-      if (count % 3 == 0 && i != 0) {
-        buffer.write('.');
-      }
-    }
-    return buffer.toString().split('').reversed.join('');
-  }
 
   IconData _getCategoryIcon(String? category) {
     switch (category) {
@@ -119,10 +109,10 @@ class TimelineActivityCard extends StatelessWidget {
 
             // Destination Icon & Category
             Container(
-              width: 48,
-              height: 48,
+              width: 36,
+              height: 36,
               decoration: BoxDecoration(
-                color: const Color(0xFFEDF6F9),
+                color: AppTheme.lagoonSurface,
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Icon(
@@ -138,40 +128,15 @@ class TimelineActivityCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: AppText(
-                          dest?.name ?? 'Điểm tham quan',
-                          style: const TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w600,
-                            color: Color(0xFF0F172A),
-                          ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      if (dest?.category != null) ...[
-                        const SizedBox(width: 8),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFF0F9FF),
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: AppText(
-                            categoryLabel(item.categoryCode ?? dest!.category),
-                            style: const TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w600,
-                              color: Color(0xFF0077B6),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ],
+                  AppText(
+                    dest == null ? 'Điểm tham quan' : destinationName(dest, AppLanguage.code(context)),
+                    style: const TextStyle(
+                      fontSize: 15, fontWeight: FontWeight.w600, color: AppTheme.textPrimary,
+                    ),
                   ),
+                  if (dest?.category != null)
+                    AppText(categoryLabel(item.categoryCode ?? dest!.category),
+                      style: const TextStyle(fontSize: 12, color: AppTheme.seaDeep)),
                   const SizedBox(height: 4),
 
                   // Time & Duration
@@ -184,43 +149,41 @@ class TimelineActivityCard extends StatelessWidget {
                           color: Color(0xFF64748B),
                         ),
                         const SizedBox(width: 4),
-                        AppText(
+                        Flexible(child: AppText(
                           timeStr,
                           style: const TextStyle(
                             fontSize: 12,
                             color: Color(0xFF64748B),
                           ),
-                        ),
+                        )),
                       ],
                     ),
                   const SizedBox(height: 6),
 
                   // Cost with "Ước tính" tag
-                  Row(
+                  Wrap(spacing: 4, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       const Icon(
                         Icons.payments_outlined,
                         size: 14,
                         color: Color(0xFF475569),
                       ),
-                      const SizedBox(width: 4),
                       AppText(
-                        cost == null ? 'Chưa rõ giá' : cost > 0 ? '${_formatVnd(cost)} VNĐ' : 'Miễn phí',
+                        cost == null ? 'Chưa rõ giá' : cost > 0 ? '${formatVndAmount(cost)} VNĐ' : 'Miễn phí',
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
                           color: cost == null || cost > 0
                               ? const Color(0xFF0F172A)
-                              : const Color(0xFF2A9D8F),
+                              : AppTheme.statusSuccess,
                         ),
                       ),
                       if (cost != null && cost > 0) ...[
-                        const SizedBox(width: 6),
                         Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 4, vertical: 1),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEDF2F7),
+                            color: AppTheme.secondarySurface,
                             borderRadius: BorderRadius.circular(3),
                           ),
                           child: const AppText(
@@ -228,7 +191,7 @@ class TimelineActivityCard extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 9,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFF64748B),
+                              color: AppTheme.secondaryCoral,
                             ),
                           ),
                         ),
