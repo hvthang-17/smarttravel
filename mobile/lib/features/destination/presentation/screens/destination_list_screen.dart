@@ -43,7 +43,7 @@ class _DestinationListScreenState extends ConsumerState<DestinationListScreen> {
     final text = raw?.trim() ?? '';
     if (text.isEmpty) return null;
     final value = int.tryParse(text);
-    return value == null || value < 0 ? 'Nhập số tiền từ 0 đ' : null;
+    return value == null || value < 0 ? AppLanguage.text(context, 'Nhập số tiền từ 0 đ') : null;
   }
 
   void _apply(String? codes) {
@@ -72,7 +72,7 @@ class _DestinationListScreenState extends ConsumerState<DestinationListScreen> {
   Widget build(BuildContext context) {
     final profile =
         ref.watch(authNotifierProvider.select((user) => user.travelerProfile));
-    final language = profile?.language ?? 'vi';
+    final language = AppLanguage.code(context);
     final catalog = ref.watch(destinationCatalogProvider);
     final categories = catalog.valueOrNull ?? const <DestinationCategory>[];
     final interests = categories
@@ -157,7 +157,7 @@ class _DestinationListScreenState extends ConsumerState<DestinationListScreen> {
                               final low = int.tryParse(_min.text.trim());
                               final high = int.tryParse(value?.trim() ?? '');
                               return low != null && high != null && high < low
-                                  ? 'Thấp hơn giá từ'
+                                    ? AppLanguage.text(context, 'Thấp hơn giá từ')
                                   : null;
                             })),
                   ]),

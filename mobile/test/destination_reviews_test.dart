@@ -22,7 +22,10 @@ class ReviewTestRepository extends DestinationReviewRepository {
   @override
   Future<ReviewPage> list(int destination, int page) async => (
         items: [
-          DestinationReview(8, 4, 'Nhận xét của người khác', null, _date),
+          DestinationReview.fromJson({
+            'id': 8, 'rating': 4, 'comment': 'Nhận xét của người khác',
+            'createdAt': _date.toIso8601String(), 'authorName': 'Ánh Mai',
+          }),
           if (own?.status == 'PUBLISHED') own!,
         ],
         hasNext: false,
@@ -81,6 +84,9 @@ void main() {
       (tester) async {
     final repo = ReviewTestRepository();
     await _open(tester, repo);
+    expect(find.text('Ánh Mai'), findsOneWidget);
+    expect(find.text('Á'), findsOneWidget);
+    expect(find.byIcon(Icons.star_rounded), findsNWidgets(4));
     await tester.tap(find.text('Viết đánh giá'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Số sao'));

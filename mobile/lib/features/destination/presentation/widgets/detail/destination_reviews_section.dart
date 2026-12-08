@@ -7,6 +7,7 @@ import 'package:smarttravel_mobile/features/auth/presentation/providers/auth_pro
 import '../../../data/models/destination_review.dart';
 import '../../providers/destination_provider.dart';
 import '../../providers/destination_reviews_provider.dart';
+import 'destination_review_card.dart';
 import 'review_form_dialog.dart';
 
 class DestinationReviewsSection extends ConsumerStatefulWidget {
@@ -152,7 +153,7 @@ class _DestinationReviewsSectionState
 
   @override
   Widget build(BuildContext context) {
-    final token = ref.watch(authNotifierProvider.select((user) => user.token));
+    final (token, fullName) = ref.watch(authNotifierProvider.select((user) => (user.token, user.fullName)));
     ref.listen(authNotifierProvider.select((user) => user.token), (_, __) {
       setState(() {
         _reported.clear();
@@ -174,7 +175,8 @@ class _DestinationReviewsSectionState
           border: Border.all(color: AppTheme.borderSubtle)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         AppText('Đánh giá SmartTravel',
-            style: Theme.of(context).textTheme.titleMedium),
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppTheme.seaDeep)),
+        const SizedBox(height: 8),
         if (token == null)
           TextButton(
               onPressed: () => context.push('/login'),
@@ -191,13 +193,15 @@ class _DestinationReviewsSectionState
                 child: AppText(
                     'Đánh giá của bạn đang bị ẩn khỏi danh sách công khai.')),
           Wrap(spacing: 8, children: [
-            FilledButton(
+            OutlinedButton.icon(
                 onPressed: _busy ? null : () => _edit(mine.valueOrNull),
-                child: AppText(mine.valueOrNull == null
+                icon: Icon(mine.valueOrNull == null ? Icons.rate_review_outlined : Icons.edit_outlined, size: 18),
+                label: AppText(mine.valueOrNull == null
                     ? 'Viết đánh giá'
                     : 'Sửa đánh giá của bạn')),
             if (mine.valueOrNull != null)
               TextButton(
+                  style: TextButton.styleFrom(foregroundColor: AppTheme.statusError),
                   onPressed: _busy ? null : _delete,
                   child: const AppText('Xóa đánh giá của bạn')),
           ]),
@@ -226,23 +230,24 @@ class _DestinationReviewsSectionState
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   if (rows.isEmpty) const AppText('Chưa có đánh giá SmartTravel.'),
-                  for (final review in rows.values) ...[
-                    const Divider(),
-                    AppText(
-                        '${review.rating}/5 sao · ${review.createdAt.toIso8601String().split('T').first}',
-                        style: Theme.of(context).textTheme.titleSmall),
-                    if (review.comment != null) AppText(review.comment!),
-                    if (token != null &&
-                        mine?.hasValue == true &&
-                        review.id != mine?.valueOrNull?.id)
-                      TextButton(
+                  for (final review in rows.values)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 12),
+                      child: DestinationReviewCard(
+                        review: review,
+                        ownerName: review.id == mine?.valueOrNull?.id
+                            ? fullName
+                            : null,
+                        reportAction: token != null && mine?.hasValue == true &&
+                            review.id != mine?.valueOrNull?.id ? TextButton(
                           onPressed: _busy || _reported.contains(review.id)
                               ? null
                               : () => _report(review.id),
                           child: AppText(_reported.contains(review.id)
                               ? 'Đã báo cáo'
-                              : 'Báo cáo đánh giá')),
-                  ],
+                              : 'Báo cáo đánh giá')) : null,
+                      ),
+                    ),
                   if (_hasNext ?? first.hasNext)
                     TextButton(
                         onPressed: _busy ? null : _more,

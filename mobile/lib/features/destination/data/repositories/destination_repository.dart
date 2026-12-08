@@ -63,24 +63,49 @@ class DestinationRepository {
   }
 
   Future<List<DestinationModel>> getDestinations({String? category}) async {
-    final Map<String, dynamic> queryParams = {};
-    if (category != null && category.isNotEmpty && category != 'Tất cả') {
-      queryParams['category'] = category;
+    final items = <int, DestinationModel>{};
+    var page = 0;
+    while (true) {
+      final response = await apiClient.dio.get<Map<String, dynamic>>(
+        '/destinations/discover',
+        queryParameters: {
+          if (category != null && category.isNotEmpty && category != 'Tất cả')
+            'category': category,
+          'page': page,
+          'size': 100,
+        },
+      );
+      final data = response.data?['data'];
+      if (response.data?['success'] != true || data is! Map<String, dynamic> ||
+          data['items'] is! List || data['hasNext'] is! bool) {
+        throw const FormatException('Không đọc được danh sách địa điểm');
+      }
+      final batch = _destinations(data['items']);
+      final previousCount = items.length;
+      for (final destination in batch) {
+        final id = destination.id;
+        if (id == null || id <= 0) {
+          throw const FormatException('Địa điểm thiếu định danh hợp lệ');
+        }
+        items[id] = destination;
+      }
+      if (data['hasNext'] == false) return items.values.toList();
+      if (items.length == previousCount) {
+        throw const FormatException('Trang địa điểm tiếp theo không hợp lệ');
+      }
+      page++;
     }
+  }
 
-    final response = await apiClient.dio.get<Map<String, dynamic>>(
-      '/destinations',
-      queryParameters: queryParams,
-    );
-
-    final responseData = response.data;
-    if (response.statusCode == 200 && responseData != null) {
-      final data = responseData['data'] as List<dynamic>? ?? [];
-      return data
-          .map((item) => DestinationModel.fromJson(item as Map<String, dynamic>))
-          .toList();
+  Future<DiscoveryPage> getDestinationPage({String search = '', int page = 0, CancelToken? cancelToken}) async {
+    final response = await apiClient.dio.get<Map<String, dynamic>>('/destinations/discover',
+      queryParameters: {'search': search.trim(), 'page': page, 'size': 24}, cancelToken: cancelToken);
+    final data = response.data?['data'];
+    if (response.data?['success'] != true || data is! Map<String, dynamic> ||
+        data['items'] is! List || data['hasNext'] is! bool) {
+      throw const FormatException('Không đọc được danh sách địa điểm');
     }
-    return [];
+    return DiscoveryPage(_destinations(data['items']), data['hasNext'] as bool);
   }
 
   Future<DestinationModel?> getDestinationById(int id) async {
