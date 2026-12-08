@@ -149,7 +149,7 @@ export const DestinationTableRow: React.FC<Props> = ({
           {t(formatVndPrice(d.priceMinVnd, d.priceMaxVnd))}
         </div>
         <div className="destination-price-hint">
-          {d.priceMinVnd == null && d.priceMaxVnd == null ? 'Chưa có dữ liệu giá' : t('Chi phí tham khảo / người')}
+          {d.priceMinVnd == null && d.priceMaxVnd == null ? t('Chưa có dữ liệu giá') : t('Chi phí tham khảo / người')}
         </div>
       </td>
 

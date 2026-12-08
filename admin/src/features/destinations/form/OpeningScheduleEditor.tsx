@@ -30,7 +30,7 @@ export const OpeningScheduleEditor: React.FC<Props> = ({ value, onChange, disabl
               <div className="destination-hours-period" key={periodIndex}>
                 {(['start', 'end'] as const).map(field => (
                   <label key={field} className="destination-hours-time-label">
-                    {field === 'start' ? 'Mở cửa' : t('Đóng cửa')}
+                    {t(field === 'start' ? 'Mở cửa' : 'Đóng cửa')}
                     <input type="text" className="user-form-input" value={period[field]} placeholder="HH:mm"
                       pattern={field === 'end' ? '([01][0-9]|2[0-3]):[0-5][0-9]|24:00' : '([01][0-9]|2[0-3]):[0-5][0-9]'}
                       maxLength={5} required aria-describedby="destination-hours-help"

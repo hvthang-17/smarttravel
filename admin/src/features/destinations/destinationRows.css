@@ -1,0 +1,103 @@
+/* Destination Table Row Utility Classes (R-11) */
+.destination-cell-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.destination-name-col {
+  min-width: 0;
+  flex: 1;
+}
+
+.destination-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.destination-address-text {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 240px;
+}
+
+.destination-badge-counter {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  background-color: rgba(15, 23, 42, 0.85);
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 3px;
+  line-height: 1;
+}
+
+.destination-price-text {
+  font-weight: 600;
+  color: #0f172a;
+  font-size: 13px;
+}
+
+.destination-price-hint {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.destination-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.destination-rating-score {
+  font-weight: 600;
+  color: #0f172a;
+  font-size: 13px;
+}
+
+.destination-rating-count {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.destination-status-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.destination-actions-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Skeleton Loading Shimmer (C-2) */
+.destination-skeleton-line {
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: userShimmer 1.5s infinite;
+}
+
+.destination-skeleton-thumb {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: userShimmer 1.5s infinite;
+}
