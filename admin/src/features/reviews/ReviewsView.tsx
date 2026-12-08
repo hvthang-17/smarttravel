@@ -1,5 +1,5 @@
 import { AdminPageHeader } from '../../components/AdminPageHeader';
-import { t } from '../../core/language';
+import { t, uiLocale } from '../../core/language';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { fetchReviewPage, reviewPageAfterLoad, updateReviewStatus } from '../../core/reviewApi';
@@ -13,10 +13,9 @@ const reasonLabels: Record<ReportReason, string> = {
   OTHER: 'Lý do khác',
 };
 
-const dateFormat = new Intl.DateTimeFormat('vi-VN', {
-  dateStyle: 'medium',
-  timeZone: 'Asia/Ho_Chi_Minh',
-});
+const dateFormat = { format: (date: Date) => new Intl.DateTimeFormat(uiLocale(), {
+  dateStyle: 'medium', timeZone: 'Asia/Ho_Chi_Minh',
+}).format(date) };
 
 export function ReviewsView() {
   const [params] = useSearchParams();
