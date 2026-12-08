@@ -1,4 +1,5 @@
 import 'package:smarttravel_mobile/features/itinerary/data/repositories/itinerary_repository.dart';
+import 'package:smarttravel_mobile/features/itinerary/presentation/providers/itinerary_repository_provider.dart';
 import 'dart:convert';
 import 'dart:typed_data';
 import 'package:dio/dio.dart';
@@ -18,11 +19,13 @@ class SessionAdapter implements HttpClientAdapter {
   Map<String, dynamic>? account;
   RequestOptions? lastRequest;
   bool offline = false;
+  DioExceptionType? failure;
 
   @override
   Future<ResponseBody> fetch(RequestOptions options, Stream<Uint8List>? requestStream,
       Future<void>? cancelFuture) async {
     lastRequest = options;
+    if (failure != null) throw DioException(requestOptions: options, type: failure!);
     if (offline) throw DioException(requestOptions: options, type: DioExceptionType.connectionError);
     await beforeResponse?.call();
     return ResponseBody.fromString(jsonEncode(status == 200
@@ -77,10 +80,35 @@ void main() {
 
   test('failed login does not clear an already authenticated session', () async {
     adapter.status = 401;
-    await expectLater(container.read(authNotifierProvider.notifier).login('user@example.test', 'wrong-password'), throwsException);
+    await expectLater(container.read(authNotifierProvider.notifier).login('user@example.test', 'wrong-password'),
+      throwsA(isA<Exception>().having((error) => error.toString(), 'message',
+        'Exception: Tài khoản hoặc mật khẩu không đúng.')));
     expect(container.read(authNotifierProvider).isAuthenticated, isTrue);
     expect(await container.read(secureStorageProvider).read(key: 'jwt_token'), 'test-token');
   });
+
+  for (final entry in {
+    429: 'Bạn đã thử đăng nhập quá nhiều lần. Vui lòng thử lại sau.',
+    500: 'Không thể đăng nhập lúc này. Vui lòng thử lại sau.',
+  }.entries) {
+    test('login maps HTTP ${entry.key} to a safe message', () async {
+      adapter.status = entry.key;
+      await expectLater(container.read(authRepositoryProvider).login('user@example.test', 'password'),
+        throwsA(isA<Exception>().having((error) => error.toString(), 'message', 'Exception: ${entry.value}')));
+    });
+  }
+
+  for (final type in [DioExceptionType.connectionTimeout, DioExceptionType.sendTimeout,
+    DioExceptionType.receiveTimeout, DioExceptionType.connectionError]) {
+    test('login maps $type to a connection message', () async {
+      adapter.failure = type;
+      final message = type == DioExceptionType.connectionError
+        ? 'Không thể kết nối máy chủ. Vui lòng kiểm tra kết nối mạng.'
+        : 'Kết nối quá thời gian chờ. Vui lòng thử lại.';
+      await expectLater(container.read(authRepositoryProvider).login('user@example.test', 'password'),
+        throwsA(isA<Exception>().having((error) => error.toString(), 'message', 'Exception: $message')));
+    });
+  }
 
   test('401 for an old request does not erase a newer token', () async {
     adapter.status = 401;
