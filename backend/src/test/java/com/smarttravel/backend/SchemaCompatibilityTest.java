@@ -24,6 +24,43 @@ class SchemaCompatibilityTest {
     @Autowired UserRepository users;
     @Autowired PasswordEncoder encoder;
     @Autowired DestinationReviewRepository reviews;
+    @Autowired org.springframework.jdbc.core.JdbcTemplate db;
+
+    @Test void databaseRejectsInvalidCatalogIdentityStatusAndJson() throws Exception {
+        var admin = account("ROLE_ADMIN");
+        long id = destination(admin.token(), null, true).path("id").asLong();
+        for (String value : List.of("", "123", "node/0", "way/-1", "Seed/example", "seed/has space")) {
+            rejectsDatabaseConstraint(
+                    () -> db.update("update destinations set osm_id=? where id=?", value, id));
+        }
+        db.update("update destinations set osm_id='node/987654321' where id=?", id);
+        long other = destination(admin.token(), null, true).path("id").asLong();
+        rejectsDatabaseConstraint(
+                () -> db.update("update destinations set osm_id='node/987654321' where id=?", other));
+        db.update("update destinations set osm_id='way/987654321' where id=?", other);
+        for (String value : List.of("{}", "[]", "{\"schema_version\":1,\"timezone\":\"UTC\",\"week\":{}}")) {
+            rejectsDatabaseConstraint(
+                    () -> db.update("update destinations set opening_hours=? where id=?", value, id));
+        }
+        for (String value : List.of("not json", "{}", "[123]", "[\"\"]", "[\"https://example.test/a.jpg\",\"https://example.test/a.jpg\"]")) {
+            rejectsDatabaseConstraint(
+                    () -> db.update("update destinations set sub_images=? where id=?", value, id));
+        }
+        rejectsDatabaseConstraint(
+                () -> db.update("update users set role='ROLE_OWNER' where id=?", admin.id()));
+        rejectsDatabaseConstraint(
+                () -> db.update("update users set status='active' where id=?", admin.id()));
+        rejectsDatabaseConstraint(
+                () -> db.update("update destinations set status='DELETED' where id=?", id));
+        rejectsDatabaseConstraint(
+                () -> db.update("update categories set status='DELETED' where code='FOOD'"));
+    }
+
+    private void rejectsDatabaseConstraint(Runnable write) {
+        var error = assertThrows(org.springframework.dao.DataAccessException.class, write::run);
+        var sql = assertInstanceOf(java.sql.SQLException.class, error.getMostSpecificCause());
+        assertTrue(Set.of(3819, 1062).contains(sql.getErrorCode()), sql::getMessage);
+    }
 
     private record Account(long id, String token) {}
     private Account account(String role) throws Exception {
@@ -36,7 +73,7 @@ class SchemaCompatibilityTest {
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
         if (token != null) headers.setBearerAuth(token);
-        var result = http.exchange("/api/v1" + path, method, new HttpEntity<>(body, headers), String.class);
+        var result = http.exchange("/api/v1" + path, method, new HttpEntity<>(CatalogTestPayload.current(http, json, method, path, body, headers), headers), String.class);
         assertEquals(expected, result.getStatusCode().value(), () -> path + " " + result.getBody());
         return json.readTree(result.getBody()).path("data");
     }
