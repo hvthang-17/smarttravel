@@ -1,6 +1,8 @@
+import 'package:smarttravel_mobile/core/theme/app_theme.dart';
 import 'package:smarttravel_mobile/core/localization/app_language.dart';
+import 'package:smarttravel_mobile/core/localization/language_picker.dart';
 import 'package:smarttravel_mobile/features/auth/data/repositories/auth_repository.dart';
-import 'password_reset_dialog.dart';
+import '../widgets/password_reset_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -65,7 +67,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
+      backgroundColor: AppTheme.bgCanvas,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
@@ -90,7 +92,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
                   decoration: _inputDecoration('email@example.com hoặc số điện thoại'),
-                  validator: (val) => val == null || val.trim().isEmpty ? 'Vui lòng nhập email hoặc số điện thoại' : null,
+                  validator: (val) => val == null || val.trim().isEmpty ? AppLanguage.text(context, 'Vui lòng nhập email hoặc số điện thoại') : null,
                 ),
                 const SizedBox(height: 18),
                 const AppText('Mật khẩu', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFF0F172A))),
@@ -108,7 +110,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
                     ),
                   ),
-                  validator: (val) => val == null || val.isEmpty ? 'Vui lòng nhập mật khẩu' : null,
+                  validator: (val) => val == null || val.isEmpty ? AppLanguage.text(context, 'Vui lòng nhập mật khẩu') : null,
                 ),
                 Align(
                   alignment: Alignment.centerRight,
@@ -167,6 +169,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             child: const Icon(Icons.arrow_back, size: 20, color: Color(0xFF0F172A)),
           ),
         ),
+        const LanguagePicker(),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(

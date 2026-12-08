@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:smarttravel_mobile/features/auth/data/models/user_model.dart';
 import 'package:smarttravel_mobile/features/auth/data/repositories/auth_repository.dart';
 import 'package:smarttravel_mobile/features/auth/presentation/providers/auth_provider.dart';
-import 'package:smarttravel_mobile/features/auth/presentation/screens/password_reset_dialog.dart';
+import 'package:smarttravel_mobile/features/auth/presentation/widgets/password_reset_dialog.dart';
 import 'package:smarttravel_mobile/features/profile/presentation/widgets/delete_account_dialog.dart';
 
 class AccountDialogRepository extends AuthRepository {
@@ -48,6 +48,7 @@ class AccountDialogRepository extends AuthRepository {
 }
 
 void main() {
+  setUp(() => FlutterSecureStorage.setMockInitialValues({}));
   testWidgets('reset dialog reports connection failure and submits email then code', (tester) async {
     final repo = AccountDialogRepository()..offline = true;
     await tester.pumpWidget(MaterialApp(home: Scaffold(
