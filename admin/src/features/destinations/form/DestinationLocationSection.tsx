@@ -8,8 +8,9 @@ import {
   CheckCircleIcon,
   AlertTriangleIcon,
 } from '../../../components/Icons';
-import { parseCoordinatesFromInput, geocodeAddressOsm } from '../destinationUtils';
-import type { GeocodeResult } from '../destinationUtils';
+import { parseCoordinatesFromInput } from '../destinationUtils';
+import { geocodeAddressOsm } from '../../../core/geocodingApi';
+import type { GeocodeResult } from '../../../core/geocodingApi';
 
 interface Props {
   address: string;
