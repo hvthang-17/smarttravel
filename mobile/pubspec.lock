@@ -626,6 +626,13 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  smarttravel_shared:
+    dependency: "direct main"
+    description:
+      path: "../shared"
+      relative: true
+    source: path
+    version: "1.0.0"
   source_span:
     dependency: transitive
     description:
