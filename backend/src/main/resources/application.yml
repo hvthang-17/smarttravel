@@ -1,6 +1,23 @@
 spring:
+  config:
+    import: "optional:file:./.env[.properties],optional:file:../.env[.properties]"
   application:
     name: smarttravel-backend
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    default-encoding: UTF-8
+    properties:
+      "[mail.smtp.auth]": true
+      "[mail.smtp.starttls.enable]": true
+      "[mail.smtp.starttls.required]": true
+      "[mail.smtp.ssl.checkserveridentity]": true
+      "[mail.smtp.connectiontimeout]": 5000
+      "[mail.smtp.timeout]": 5000
+      "[mail.smtp.writetimeout]": 5000
+      "[mail.debug]": false
   servlet:
     multipart:
       max-file-size: 5MB
@@ -25,12 +42,21 @@ app:
   share:
     base-url: ${APP_SHARE_BASE_URL:}
   routing:
+    provider: ${APP_ROUTING_PROVIDER:osrm}
+    graphhopper:
+      endpoint: ${APP_GRAPHHOPPER_ENDPOINT:https://graphhopper.com/api/1}
+      api-key: ${APP_GRAPHHOPPER_API_KEY:}
+      requests-per-day: ${APP_GRAPHHOPPER_REQUESTS_PER_DAY:450}
+      min-interval-ms: ${APP_GRAPHHOPPER_MIN_INTERVAL_MS:1000}
+      connect-timeout-ms: ${APP_GRAPHHOPPER_CONNECT_TIMEOUT_MS:500}
+      read-timeout-ms: ${APP_GRAPHHOPPER_READ_TIMEOUT_MS:800}
     car-url: ${APP_ROUTING_CAR_URL:}
     foot-url: ${APP_ROUTING_FOOT_URL:}
     motorbike-url: ${APP_ROUTING_MOTORBIKE_URL:}
     token: ${APP_ROUTING_TOKEN:}
     requests-per-minute: ${APP_ROUTING_REQUESTS_PER_MINUTE:30}
   reset:
+    email-provider: ${APP_RESET_EMAIL_PROVIDER:resend}
     email-endpoint: ${APP_RESET_EMAIL_ENDPOINT:https://api.resend.com/emails}
     email-api-key: ${APP_RESET_EMAIL_API_KEY:}
     email-from: ${APP_RESET_EMAIL_FROM:}

@@ -1,4 +1,9 @@
 spring:
+  mail:
+    host: 127.0.0.1
+    port: 1
+    username: ""
+    password: ""
   datasource:
     url: jdbc:mysql://localhost:3306/smarttravel_test?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
     username: ${SMARTTRAVEL_TEST_DB_USERNAME:smarttravel_test}
@@ -7,5 +12,16 @@ spring:
     hibernate:
       ddl-auto: validate
 app:
+  reset:
+    email-provider: resend
+  routing:
+    provider: osrm
+    car-url: ""
+    foot-url: ""
+    motorbike-url: ""
+    token: ""
+    graphhopper:
+      endpoint: http://127.0.0.1:1
+      api-key: ""
   upload:
     directory: target/test-uploads
