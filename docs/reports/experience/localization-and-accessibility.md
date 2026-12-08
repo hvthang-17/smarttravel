@@ -1,5 +1,7 @@
 # Việt/Anh, xử lý lỗi và khả năng tiếp cận
 
+[Mục lục báo cáo](../README.md) · [Trạng thái hiện tại](../../planning/requirements-status.md)
+
 Đã bổ sung tài nguyên dịch dùng chung, language theo hồ sơ và bảo vệ bản sửa khi thao tác lỗi. Mốc UX chưa đóng nghiệm thu vì thiếu Android native và E2E đầy đủ; không công bố iOS/Flutter web từ widget test.
 
 | Thông tin | Nội dung |
@@ -8,10 +10,17 @@
 | Công việc liên quan | Mốc 13: UX-01–03 |
 | Tính chất báo cáo | Biên tập lại ngày 16/11/2026 từ các kết quả đã ghi nhận; không chạy kiểm thử mới |
 
+## Kiểm chứng bổ sung ngày 08/12/2026
+
+- Bổ sung dịch lỗi đăng nhập/reset, nhãn biểu mẫu, cảnh báo lịch trình động, giá và giờ mở cửa. Sai mật khẩu hiển thị thông báo nghiệp vụ thay nguyên DioException. Tên địa điểm ưu tiên `nameEn` ở danh sách chọn và timeline khi có.
+- Admin dashboard/nhật ký/đánh giá định dạng số hoặc ngày theo ngôn ngữ; giữ múi giờ Đà Nẵng cho dữ liệu thời gian liên quan.
+- `flutter analyze` sạch, `flutter test` **87 test đạt** (`.tmp-language-analyze.log`, `.tmp-language-tests.log`); admin TypeScript/Vite build đạt (`.tmp-language-admin-build.log`), **16 test ngôn ngữ/bảo mật đạt** (`.tmp-language-admin-tests.log`). Không cộng các số này với test lịch sử bên dưới.
+- Chưa build/cài APK mới sau thay đổi ngôn ngữ; chưa nghiệm thu toàn bộ màn hình/native/TalkBack. Chuỗi backend chưa nhận diện, snapshot cũ và nội dung tự do vẫn giữ nguyên. Chưa triển khai hợp đồng lỗi/cảnh báo `code + params` trên backend theo IMP-13.
+
 ## Ngôn ngữ
 
-- Mobile dùng `AppLanguage` và tài nguyên `mobile/assets/translations/en.json`; Material cũng nhận locale Việt/Anh qua dependency SDK `flutter_localizations`.
-- Ngôn ngữ của tài khoản lấy từ traveler profile. Mobile giữ luồng GET/PUT hồ sơ hiện có; admin bổ sung bộ chọn và PUT `/auth/profile`. Chỉ đổi giao diện sau khi server xác nhận; login/refresh nhận lại ngôn ngữ của hồ sơ. Lựa chọn của khách chưa đăng nhập chỉ có hiệu lực trong phiên giao diện.
+- Mobile dùng `AppLanguage` và tài nguyên `shared/translations/en.json`, đóng gói bằng package nội bộ `smarttravel_shared`; Material cũng nhận locale Việt/Anh qua dependency SDK `flutter_localizations`. Admin import cùng JSON; không còn phụ thuộc thư mục asset nội bộ mobile.
+- Ngôn ngữ của tài khoản lấy từ traveler profile. Mobile giữ luồng GET/PUT hồ sơ hiện có; admin bổ sung bộ chọn và PUT `/auth/profile`. Chỉ đổi giao diện sau khi server xác nhận; login/refresh nhận lại ngôn ngữ của hồ sơ. Từ 08/12/2026, khách mobile chọn ngôn ngữ trên màn đăng nhập/đăng ký/hồ sơ khách, lưu bằng secure storage; admin lưu `smarttravel_admin_language` trong localStorage. Đăng xuất không ép về tiếng Việt. Ngôn ngữ hồ sơ được ưu tiên khi đăng nhập.
 - Admin dùng chung tài nguyên dịch với mobile, không cần dependency dịch bên thứ ba. Dữ liệu tên/mô tả địa điểm và category ưu tiên bản Anh khi có, nếu thiếu giữ tiếng Việt. Giá trị form và mã gửi API không đổi theo nhãn hiển thị.
 - Nội dung người dùng được giữ nguyên. Thông điệp từ server hoặc nội dung chưa có trong tài nguyên dịch giữ nguyên để không mất ý nghĩa; cần rà tiếp các thông báo động trong E2E trước khi nghiệm thu đầy đủ UX-01.
 - Category không xác định hiển thị nhãn chung thay vì dùng mã kỹ thuật như tên. Form admin vẫn hiển thị code ở trường quản trị code theo hợp đồng catalog.

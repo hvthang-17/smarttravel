@@ -1,5 +1,7 @@
 # Giao diện quản trị: thiết kế và kiểm chứng
 
+[Mục lục báo cáo](../README.md) · [Trạng thái hiện tại](../../planning/requirements-status.md)
+
 Báo cáo này gộp hai đợt cải tiến: khung giao diện và nội dung từng trang. Thiết kế đổi bố cục/chữ/màu/focus, giữ API, quyền và logic nghiệp vụ.
 
 | Thông tin | Nội dung |
